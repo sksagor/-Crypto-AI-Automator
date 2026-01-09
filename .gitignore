@@ -1,0 +1,35 @@
+# Virtual Environment - MOST IMPORTANT!
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Large files
+*.dylib
+*.so
+*.pkl
+*.h5
+*.zip
+*.tar.gz
