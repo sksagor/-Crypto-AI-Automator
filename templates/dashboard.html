@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Crypto AI Automator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        /* Compact Navigation */
+        .nav-compact {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand i {
+            font-size: 1.6rem;
+        }
+        
+        .nav-compact .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: var(--radius);
+            margin: 0 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-compact .nav-link:hover,
+        .nav-compact .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            transform: translateY(-1px);
+        }
+        
+        .nav-compact .nav-link i {
+            font-size: 1rem;
+            margin-right: 6px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dashboard-header h1 i {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Button Styles */
+        .btn-compact {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary-compact {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+        
+        .btn-outline-compact {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-compact:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+        
+        .stat-value.total { color: var(--primary); }
+        .stat-value.published { color: var(--success); }
+        .stat-value.scheduled { color: var(--warning); }
+        .stat-value.draft { color: #64748b; }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        /* Posts Container */
+        .posts-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow);
+        }
+        
+        .posts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .posts-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+        
+        .posts-header h2 i {
+            color: var(--primary);
+        }
+        
+        .posts-count {
+            font-size: 0.9rem;
+            color: #64748b;
+            background: var(--gray-100);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        /* Post Card */
+        .post-card-compact {
+            background: white;
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .post-card-compact:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .post-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-right: 8px;
+        }
+        
+        .post-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .status-published { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .status-scheduled { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .status-draft { background: rgba(156, 163, 175, 0.15); color: #6b7280; }
+        
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .post-meta i {
+            font-size: 0.9rem;
+        }
+        
+        .post-platforms {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        
+        .platform-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--gray-100);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--dark);
+        }
+        
+        .platform-tag i {
+            font-size: 0.9rem;
+        }
+        
+        .platform-tag .fa-wordpress { color: #21759b; }
+        .platform-tag .fa-twitter { color: #1da1f2; }
+        .platform-tag .fa-linkedin { color: #0077b5; }
+        .platform-tag .fa-facebook { color: #4267b2; }
+        
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .post-id {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .btn-icon:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-edit:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 24px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Filters */
+        .filters-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            background: var(--gray-100);
+            border: none;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .filter-btn:hover {
+            background: var(--gray-200);
+            color: var(--dark);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 12px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-compact .nav-link span {
+                display: none;
+            }
+            
+            .nav-compact .nav-link i {
+                margin-right: 0;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+        
+        /* Quick Actions */
+        .quick-actions-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .action-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            color: var(--dark);
+        }
+        
+        .action-item i {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Navigation -->
+    <nav class="navbar navbar-expand-lg nav-compact">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="/">
+                <i class="fas fa-bolt"></i>
+                <span>Crypto AI Automator</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/create-post">
+                            <i class="fas fa-plus"></i>
+                            <span>Create</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header fade-in">
+            <h1>
+                <i class="fas fa-tachometer-alt"></i>
+                Content Dashboard
+            </h1>
+            <div class="header-actions">
+                <a href="/create-post" class="btn btn-primary-compact btn-compact">
+                    <i class="fas fa-plus"></i>
+                    New Post
+                </a>
+                <button class="btn btn-outline-compact btn-compact" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions-bar fade-in">
+            <a href="/create-post" class="action-item">
+                <i class="fas fa-edit"></i>
+                <span>Create Post</span>
+            </a>
+            <a href="/analytics" class="action-item">
+                <i class="fas fa-chart-line"></i>
+                <span>View Analytics</span>
+            </a>
+            <a href="#" class="action-item" onclick="exportData()">
+                <i class="fas fa-download"></i>
+                <span>Export Data</span>
+            </a>
+            <a href="#" class="action-item" onclick="bulkActions()">
+                <i class="fas fa-cogs"></i>
+                <span>Bulk Actions</span>
+            </a>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid fade-in">
+            <div class="stat-item">
+                <div class="stat-value total">{{ posts|length }}</div>
+                <div class="stat-label">Total Posts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value published">{{ posts|selectattr('status', 'equalto', 'published')|list|length }}</div>
+                <div class="stat-label">Published</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value scheduled">{{ posts|selectattr('status', 'equalto', 'scheduled')|list|length }}</div>
+                <div class="stat-label">Scheduled</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value draft">{{ posts|selectattr('status', 'equalto', 'draft')|list|length }}</div>
+                <div class="stat-label">Drafts</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar fade-in">
+            <button class="filter-btn active" data-filter="all">All Posts</button>
+            <button class="filter-btn" data-filter="published">Published</button>
+            <button class="filter-btn" data-filter="scheduled">Scheduled</button>
+            <button class="filter-btn" data-filter="draft">Drafts</button>
+        </div>
+
+        <!-- Posts Container -->
+        <div class="posts-container fade-in">
+            <div class="posts-header">
+                <h2>
+                    <i class="fas fa-newspaper"></i>
+                    All Content Posts
+                </h2>
+                <div class="posts-count">
+                    {{ posts|length }} posts
+                </div>
+            </div>
+
+            {% if posts|length > 0 %}
+            <div class="posts-grid" id="postsGrid">
+                {% for post in posts %}
+                <div class="post-card-compact" data-status="{{ post.status }}">
+                    <div class="post-header">
+                        <div class="post-title">{{ post.title }}</div>
+                        <span class="post-status status-{{ post.status }}">
+                            {{ post.status|title }}
+                        </span>
+                    </div>
+                    
+                    <div class="post-meta">
+                        <span><i class="far fa-clock me-1"></i>{{ post.publish_date }}</span>
+                        <span><i class="fas fa-hashtag me-1"></i>ID: {{ post.id }}</span>
+                    </div>
+                    
+                    <div class="post-platforms">
+                        {% for platform in post.platforms %}
+                        <span class="platform-tag">
+                            <i class="fab fa-{{ platform }}"></i>
+                            {{ platform|title }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="post-footer">
+                        <div class="post-id">Created: {{ post.created_at[:10] if post.created_at else 'N/A' }}</div>
+                        <div class="post-actions">
+                            <button class="btn-icon btn-edit" onclick="editPost({{ post.id }})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deletePost({{ post.id }})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No posts yet</h3>
+                <p>Start creating content to manage your crypto posts across platforms.</p>
+                <a href="/create-post" class="btn btn-primary-compact btn-compact">
+                    <i class="fas fa-plus me-2"></i>
+                    Create First Post
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter posts by status
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const posts = document.querySelectorAll('.post-card-compact');
+                
+                posts.forEach(post => {
+                    if (filter === 'all' || post.dataset.status === filter) {
+                        post.style.display = 'block';
+                        setTimeout(() => {
+                            post.style.opacity = '1';
+                            post.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        post.style.opacity = '0';
+                        post.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            post.style.display = 'none';
+                        }, 200);
+                    }
+                });
+                
+                // Update count
+                const visibleCount = document.querySelectorAll(`.post-card-compact${filter === 'all' ? '' : `[data-status="${filter}"]`}`).length;
+                document.querySelector('.posts-count').textContent = `${visibleCount} posts`;
+            });
+        });
+        
+        function editPost(postId) {
+            // In a real implementation, this would open a modal or redirect to edit page
+            showNotification(`Editing post #${postId}`, 'info');
+            
+            // For demo purposes, we'll just highlight the post
+            const postCard = document.querySelector(`.post-card-compact .post-footer .btn-edit[onclick="editPost(${postId})"]`)?.closest('.post-card-compact');
+            if (postCard) {
+                postCard.style.borderColor = 'var(--primary)';
+                postCard.style.boxShadow = '0 0 0 3px rgba(99, 102, 241, 0.2)';
+                setTimeout(() => {
+                    postCard.style.borderColor = '';
+                    postCard.style.boxShadow = '';
+                }, 2000);
+            }
+        }
+        
+        async function deletePost(postId) {
+            if (confirm(`Are you sure you want to delete post #${postId}? This action cannot be undone.`)) {
+                try {
+                    // Show loading state
+                    const deleteBtn = document.querySelector(`.post-card-compact .post-footer .btn-delete[onclick="deletePost(${postId})"]`);
+                    if (deleteBtn) {
+                        deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                        deleteBtn.disabled = true;
+                    }
+                    
+                    // In a real implementation, this would call your API
+                    // const response = await fetch(`/posts/${postId}`, { method: 'DELETE' });
+                    // const result = await response.json();
+                    
+                    // For demo, simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    
+                    // Simulate successful deletion
+                    const result = { success: true };
+                    
+                    if (result.success) {
+                        showNotification('Post deleted successfully', 'success');
+                        
+                        // Remove the post card with animation
+                        const postCard = deleteBtn?.closest('.post-card-compact');
+                        if (postCard) {
+                            postCard.style.opacity = '0';
+                            postCard.style.transform = 'scale(0.9)';
+                            setTimeout(() => {
+                                postCard.remove();
+                                updateStats();
+                            }, 300);
+                        }
+                    } else {
+                        showNotification('Failed to delete post', 'error');
+                        if (deleteBtn) {
+                            deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                            deleteBtn.disabled = false;
+                        }
+                    }
+                } catch (error) {
+                    showNotification('Network error. Please try again.', 'error');
+                    const deleteBtn = document.querySelector(`.post-card-compact .post-footer .btn-delete[onclick="deletePost(${postId})"]`);
+                    if (deleteBtn) {
+                        deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                        deleteBtn.disabled = false;
+                    }
+                }
+            }
+        }
+        
+        function refreshData() {
+            showNotification('Refreshing data...', 'info');
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+        
+        function exportData() {
+            showNotification('Exporting data...', 'info');
+            // In a real implementation, this would trigger a file download
+            setTimeout(() => {
+                showNotification('Data exported successfully!', 'success');
+            }, 1500);
+        }
+        
+        function bulkActions() {
+            showNotification('Bulk actions modal would open here', 'info');
+        }
+        
+        function updateStats() {
+            // Update the stats counts
+            const allPosts = document.querySelectorAll('.post-card-compact');
+            const publishedCount = document.querySelectorAll('.post-card-compact[data-status="published"]').length;
+            const scheduledCount = document.querySelectorAll('.post-card-compact[data-status="scheduled"]').length;
+            const draftCount = document.querySelectorAll('.post-card-compact[data-status="draft"]').length;
+            
+            document.querySelector('.stat-value.total').textContent = allPosts.length;
+            document.querySelector('.stat-value.published').textContent = publishedCount;
+            document.querySelector('.stat-value.scheduled').textContent = scheduledCount;
+            document.querySelector('.stat-value.draft').textContent = draftCount;
+            
+            // Update posts count
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const visibleCount = activeFilter === 'all' ? allPosts.length : 
+                document.querySelectorAll(`.post-card-compact[data-status="${activeFilter}"]`).length;
+            document.querySelector('.posts-count').textContent = `${visibleCount} posts`;
+        }
+        
+        function showNotification(message, type) {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
+            notification.style.zIndex = '9999';
+            
+            const bgColor = type === 'success' ? 'bg-success' : 
+                            type === 'error' ? 'bg-danger' : 
+                            type === 'info' ? 'bg-primary' : 'bg-secondary';
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas ${icon} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Add animation to cards on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Add hover effect to post cards
+            const postCards = document.querySelectorAll('.post-card-compact');
+            postCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-3px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // Search functionality (placeholder)
+        function searchPosts() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            
+            const searchTerm = searchInput.value.toLowerCase();
+            const posts = document.querySelectorAll('.post-card-compact');
+            
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                const content = post.textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    post.style.display = 'block';
+                    post.style.opacity = '1';
+                } else {
+                    post.style.display = 'none';
+                    post.style.opacity = '0';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

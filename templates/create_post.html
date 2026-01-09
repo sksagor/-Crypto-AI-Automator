@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post - Crypto AI Automator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        /* Compact Navigation */
+        .nav-compact {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand i {
+            font-size: 1.6rem;
+        }
+        
+        .nav-compact .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: var(--radius);
+            margin: 0 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-compact .nav-link:hover,
+        .nav-compact .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            transform: translateY(-1px);
+        }
+        
+        .nav-compact .nav-link i {
+            font-size: 1rem;
+            margin-right: 6px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Create Card */
+        .create-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .page-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .page-header h1 i {
+            color: var(--primary);
+        }
+        
+        .page-header p {
+            color: #64748b;
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Form Elements */
+        .form-compact {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-label i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border: 2px solid var(--gray-200);
+            background: white;
+            transition: all 0.2s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+        
+        .form-control::placeholder {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Editor Toolbar */
+        .editor-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .editor-btn {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-100);
+            border: none;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .editor-btn:hover {
+            background: var(--gray-200);
+            color: var(--dark);
+        }
+        
+        .editor-btn i {
+            font-size: 0.9rem;
+        }
+        
+        /* Platforms Section */
+        .platforms-section {
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 8px;
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+        }
+        
+        .platform-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 16px;
+            background: white;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .platform-option:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .platform-option.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .platform-icon {
+            font-size: 1.5rem;
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+        
+        .platform-wordpress .platform-icon { color: #21759b; }
+        .platform-twitter .platform-icon { color: #1da1f2; }
+        .platform-linkedin .platform-icon { color: #0077b5; }
+        .platform-facebook .platform-icon { color: #4267b2; }
+        
+        .platform-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .platform-type {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        /* Schedule Row */
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .schedule-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .schedule-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 6px;
+        }
+        
+        /* AI Suggestions */
+        .ai-suggestions {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .ai-header h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+        
+        .ai-header i {
+            color: var(--warning);
+            font-size: 1.1rem;
+        }
+        
+        .ai-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        /* Button Styles */
+        .btn-compact {
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .btn-primary-compact {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+        
+        .btn-success-compact {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+        }
+        
+        .btn-success-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+        
+        .btn-outline-compact {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-compact:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        @media (max-width: 576px) {
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 6px;
+        }
+        
+        .char-counter.warning {
+            color: var(--warning);
+        }
+        
+        .char-counter.danger {
+            color: var(--danger);
+        }
+        
+        /* Preview Area */
+        .preview-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .preview-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .preview-toggle i {
+            transition: transform 0.2s ease;
+        }
+        
+        .preview-toggle.active i {
+            transform: rotate(180deg);
+        }
+        
+        .preview-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 16px;
+        }
+        
+        .preview-content.show {
+            max-height: 300px;
+        }
+        
+        .preview-card {
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 12px;
+            }
+            
+            .create-card {
+                padding: 16px;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .ai-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-compact .nav-link span {
+                display: none;
+            }
+            
+            .nav-compact .nav-link i {
+                margin-right: 0;
+                font-size: 1.1rem;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Loading State */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+        
+        /* Scrollbar */
+        textarea {
+            resize: vertical;
+            min-height: 200px;
+            max-height: 400px;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Navigation -->
+    <nav class="navbar navbar-expand-lg nav-compact">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="/">
+                <i class="fas fa-bolt"></i>
+                <span>Crypto AI Automator</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/create-post">
+                            <i class="fas fa-plus"></i>
+                            <span>Create</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="create-card fade-in">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>
+                    <i class="fas fa-plus-circle"></i>
+                    Create New Content
+                </h1>
+                <p>Craft and schedule crypto content across multiple platforms</p>
+            </div>
+            
+            <!-- Create Form -->
+            <form id="postForm" class="form-compact">
+                <!-- Title -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-heading"></i>
+                        Post Title
+                    </label>
+                    <input type="text" class="form-control" id="postTitle" placeholder="Enter a compelling title..." required>
+                </div>
+                
+                <!-- Content -->
+                <div class="form-group">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="form-label">
+                            <i class="fas fa-align-left"></i>
+                            Content
+                        </label>
+                        <div class="char-counter" id="charCounter">0/5000</div>
+                    </div>
+                    <textarea class="form-control" id="postContent" rows="8" 
+                              placeholder="Write your content here or let AI generate it for you..." 
+                              required
+                              oninput="updateCharCounter()"></textarea>
+                    
+                    <!-- Editor Toolbar -->
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-btn" onclick="formatText('bold')">
+                            <i class="fas fa-bold"></i>
+                            <span>Bold</span>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="formatText('italic')">
+                            <i class="fas fa-italic"></i>
+                            <span>Italic</span>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="formatText('link')">
+                            <i class="fas fa-link"></i>
+                            <span>Link</span>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="formatText('list')">
+                            <i class="fas fa-list"></i>
+                            <span>List</span>
+                        </button>
+                        <button type="button" class="editor-btn" onclick="formatText('code')">
+                            <i class="fas fa-code"></i>
+                            <span>Code</span>
+                        </button>
+                        <button type="button" class="editor-btn btn-outline-compact" onclick="generateWithAI()">
+                            <i class="fas fa-magic"></i>
+                            <span>AI Generate</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Schedule & Category -->
+                <div class="schedule-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Schedule
+                        </label>
+                        <input type="datetime-local" class="form-control" id="publishDate">
+                        <div class="schedule-hint">Leave empty to publish immediately</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-tag"></i>
+                            Category
+                        </label>
+                        <select class="form-select" id="postCategory">
+                            <option value="analysis">Market Analysis</option>
+                            <option value="news">News Update</option>
+                            <option value="tutorial">Tutorial</option>
+                            <option value="opinion">Opinion</option>
+                            <option value="research">Research</option>
+                            <option value="technical">Technical Analysis</option>
+                            <option value="educational">Educational</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Platforms -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-share-alt"></i>
+                        Publishing Platforms
+                    </label>
+                    <div class="platforms-section">
+                        <div class="platforms-grid">
+                            <div class="platform-option platform-wordpress active" data-platform="wordpress">
+                                <div class="platform-icon">
+                                    <i class="fab fa-wordpress"></i>
+                                </div>
+                                <div class="platform-name">WordPress</div>
+                                <div class="platform-type">Blog</div>
+                            </div>
+                            <div class="platform-option platform-twitter active" data-platform="twitter">
+                                <div class="platform-icon">
+                                    <i class="fab fa-twitter"></i>
+                                </div>
+                                <div class="platform-name">Twitter</div>
+                                <div class="platform-type">Micro-blog</div>
+                            </div>
+                            <div class="platform-option platform-linkedin active" data-platform="linkedin">
+                                <div class="platform-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <div class="platform-name">LinkedIn</div>
+                                <div class="platform-type">Professional</div>
+                            </div>
+                            <div class="platform-option platform-facebook active" data-platform="facebook">
+                                <div class="platform-icon">
+                                    <i class="fab fa-facebook"></i>
+                                </div>
+                                <div class="platform-name">Facebook</div>
+                                <div class="platform-type">Social</div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedPlatforms" value="wordpress,twitter,linkedin,facebook">
+                </div>
+                
+                <!-- AI Suggestions -->
+                <div class="ai-suggestions">
+                    <div class="ai-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h5>AI Content Assistant</h5>
+                    </div>
+                    <div class="ai-buttons">
+                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestTitle()">
+                            <i class="fas fa-heading"></i>
+                            Suggest Title
+                        </button>
+                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestOutline()">
+                            <i class="fas fa-list-ol"></i>
+                            Generate Outline
+                        </button>
+                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestTags()">
+                            <i class="fas fa-tags"></i>
+                            Suggest Tags
+                        </button>
+                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="optimizeSEO()">
+                            <i class="fas fa-search"></i>
+                            SEO Optimize
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Preview Toggle -->
+                <div class="preview-section">
+                    <div class="preview-toggle" onclick="togglePreview()">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Preview Post</span>
+                    </div>
+                    <div class="preview-content" id="previewContent">
+                        <div class="preview-card">
+                            <h5 id="previewTitle">Post Title Preview</h5>
+                            <div id="previewBody" class="mt-2">
+                                Post content will appear here...
+                            </div>
+                            <div class="d-flex gap-2 mt-3" id="previewPlatforms">
+                                <span class="badge bg-primary">Platforms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary-compact btn-compact" onclick="schedulePost()">
+                        <i class="far fa-calendar-check"></i>
+                        Schedule Post
+                    </button>
+                    <button type="button" class="btn btn-success-compact btn-compact" onclick="publishNow()">
+                        <i class="fas fa-paper-plane"></i>
+                        Publish Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedPlatforms = ['wordpress', 'twitter', 'linkedin', 'facebook'];
+        let isLoading = false;
+        
+        // Platform selection
+        document.querySelectorAll('.platform-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const platform = this.dataset.platform;
+                const index = selectedPlatforms.indexOf(platform);
+                
+                if (index === -1) {
+                    selectedPlatforms.push(platform);
+                    this.classList.add('active');
+                } else {
+                    selectedPlatforms.splice(index, 1);
+                    this.classList.remove('active');
+                }
+                
+                document.getElementById('selectedPlatforms').value = selectedPlatforms.join(',');
+                updatePreview();
+            });
+        });
+        
+        // Character counter
+        function updateCharCounter() {
+            const content = document.getElementById('postContent').value;
+            const counter = document.getElementById('charCounter');
+            const charCount = content.length;
+            
+            counter.textContent = `${charCount}/5000`;
+            
+            if (charCount > 4500) {
+                counter.classList.add('warning');
+                counter.classList.remove('danger');
+            } else if (charCount > 4900) {
+                counter.classList.add('danger');
+                counter.classList.remove('warning');
+            } else {
+                counter.classList.remove('warning', 'danger');
+            }
+            
+            updatePreview();
+        }
+        
+        // Text formatting
+        function formatText(type) {
+            const textarea = document.getElementById('postContent');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            let formattedText = '';
+            switch(type) {
+                case 'bold':
+                    formattedText = `**${selectedText}**`;
+                    break;
+                case 'italic':
+                    formattedText = `*${selectedText}*`;
+                    break;
+                case 'link':
+                    const url = prompt('Enter URL:', 'https://');
+                    if (url) {
+                        formattedText = `[${selectedText}](${url})`;
+                    }
+                    break;
+                case 'list':
+                    formattedText = `\n• ${selectedText}\n`;
+                    break;
+                case 'code':
+                    formattedText = `\`${selectedText}\``;
+                    break;
+            }
+            
+            if (formattedText) {
+                textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+                textarea.focus();
+                textarea.selectionStart = textarea.selectionEnd = start + formattedText.length;
+                updateCharCounter();
+            }
+        }
+        
+        // Preview toggle
+        function togglePreview() {
+            const previewToggle = document.querySelector('.preview-toggle');
+            const previewContent = document.getElementById('previewContent');
+            
+            previewToggle.classList.toggle('active');
+            previewContent.classList.toggle('show');
+            
+            if (previewContent.classList.contains('show')) {
+                updatePreview();
+            }
+        }
+        
+        // Update preview
+        function updatePreview() {
+            const title = document.getElementById('postTitle').value || 'Post Title Preview';
+            const content = document.getElementById('postContent').value || 'Post content will appear here...';
+            
+            document.getElementById('previewTitle').textContent = title;
+            document.getElementById('previewBody').textContent = content.length > 200 ? content.substring(0, 200) + '...' : content;
+            
+            // Update platforms preview
+            const platformsPreview = document.getElementById('previewPlatforms');
+            platformsPreview.innerHTML = selectedPlatforms.map(platform => 
+                `<span class="badge bg-primary">${platform.charAt(0).toUpperCase() + platform.slice(1)}</span>`
+            ).join('');
+        }
+        
+        // Loading state
+        function setLoading(state) {
+            isLoading = state;
+            const form = document.getElementById('postForm');
+            const buttons = document.querySelectorAll('.btn-compact');
+            
+            if (state) {
+                form.classList.add('loading');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    const originalHTML = btn.innerHTML;
+                    btn.setAttribute('data-original', originalHTML);
+                    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
+                });
+            } else {
+                form.classList.remove('loading');
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    const originalHTML = btn.getAttribute('data-original');
+                    if (originalHTML) {
+                        btn.innerHTML = originalHTML;
+                    }
+                });
+            }
+        }
+        
+        // Schedule post
+        async function schedulePost() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const publishDate = document.getElementById('publishDate').value;
+            const category = document.getElementById('postCategory').value;
+            
+            if (!title || !content) {
+                showNotification('Please enter title and content', 'error');
+                return;
+            }
+            
+            setLoading(true);
+            
+            try {
+                const response = await fetch('/api/create-post', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        title, 
+                        content, 
+                        publish_date: publishDate, 
+                        platforms: selectedPlatforms,
+                        category
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Post scheduled successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    showNotification(result.error || 'Failed to schedule post', 'error');
+                    setLoading(false);
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+                setLoading(false);
+            }
+        }
+        
+        // Publish now
+        async function publishNow() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const category = document.getElementById('postCategory').value;
+            
+            if (!title || !content) {
+                showNotification('Please enter title and content', 'error');
+                return;
+            }
+            
+            if (!confirm('Are you sure you want to publish this post immediately?')) {
+                return;
+            }
+            
+            setLoading(true);
+            
+            try {
+                const response = await fetch('/api/publish-now', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        title, 
+                        content, 
+                        platforms: selectedPlatforms,
+                        category
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    const successCount = result.results.filter(r => r.success).length;
+                    showNotification(`Published to ${successCount} platforms!`, 'success');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    showNotification(result.error || 'Failed to publish post', 'error');
+                    setLoading(false);
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+                setLoading(false);
+            }
+        }
+        
+        // AI Functions
+        function generateWithAI() {
+            const topics = [
+                "Bitcoin's Market Outlook for 2024",
+                "Ethereum Layer 2 Solutions Comparison",
+                "DeFi Yield Farming Strategies in Bull Market",
+                "NFT Market Trends and Opportunities",
+                "Crypto Regulatory Updates Worldwide",
+                "The Rise of Real-World Assets in DeFi",
+                "Layer 2 Scaling Solutions Battle",
+                "AI and Blockchain Convergence Trends"
+            ];
+            
+            const topic = topics[Math.floor(Math.random() * topics.length)];
+            const intro = "This AI-generated content provides an in-depth analysis of current market trends...";
+            const points = [
+                "• Market analysis and current sentiment",
+                "• Technical insights and price predictions",
+                "• Risk assessment and investment strategies",
+                "• Future predictions and growth opportunities",
+                "• Comparative analysis with traditional finance"
+            ];
+            
+            document.getElementById('postTitle').value = topic;
+            document.getElementById('postContent').value = `${intro}\n\n${points.join('\n')}\n\nGenerated by AI on ${new Date().toLocaleDateString()}.`;
+            updateCharCounter();
+            showNotification('AI content generated! Review and edit as needed.', 'info');
+        }
+        
+        function suggestTitle() {
+            const titles = [
+                "The Future of Decentralized Finance in 2024",
+                "Bitcoin Halving: What to Expect Next",
+                "Ethereum's Roadmap to Mass Adoption",
+                "Top 5 Crypto Projects to Watch This Year",
+                "Navigating Crypto Regulations in 2024",
+                "The Impact of Institutional Adoption on Crypto Markets",
+                "Web3 Gaming: The Next Frontier",
+                "Sustainable Blockchain Solutions"
+            ];
+            
+            const title = titles[Math.floor(Math.random() * titles.length)];
+            document.getElementById('postTitle').value = title;
+            updatePreview();
+            showNotification('Title suggested!', 'info');
+        }
+        
+        function suggestOutline() {
+            const outline = `# Key Points Outline:\n\n1. Introduction & Market Context\n2. Current Trends & Analysis\n3. Technical Insights & Data\n4. Risk Assessment & Mitigation\n5. Future Predictions & Opportunities\n6. Conclusion & Recommendations\n\n*Generated by AI assistant*`;
+            
+            const content = document.getElementById('postContent');
+            content.value = content.value ? content.value + '\n\n' + outline : outline;
+            updateCharCounter();
+            showNotification('Outline generated!', 'info');
+        }
+        
+        function suggestTags() {
+            const tags = "#crypto #blockchain #bitcoin #ethereum #defi #nft #web3 #trading #investment #technology";
+            const content = document.getElementById('postContent');
+            content.value = content.value ? content.value + '\n\n' + tags : tags;
+            updateCharCounter();
+            showNotification('Tags added!', 'info');
+        }
+        
+        function optimizeSEO() {
+            const title = document.getElementById('postTitle').value;
+            if (!title) {
+                showNotification('Please enter a title first', 'warning');
+                return;
+            }
+            
+            // Add SEO improvements
+            const seoTips = `\n\n---\n*SEO Optimized*\n• Primary Keyword: "${title.toLowerCase().split(' ').slice(0, 3).join(' ')}"\n• Meta Description: "${title.substring(0, 120)}..."\n• Keywords: cryptocurrency, blockchain, digital assets\n• Readability: Grade 8 level\n• Internal Links: 3+ recommended`;
+            
+            const content = document.getElementById('postContent');
+            content.value = content.value ? content.value + '\n' + seoTips : seoTips;
+            updateCharCounter();
+            showNotification('SEO optimization applied!', 'success');
+        }
+        
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
+            notification.style.zIndex = '9999';
+            
+            const bgColor = type === 'success' ? 'bg-success' : 
+                            type === 'error' ? 'bg-danger' : 
+                            type === 'warning' ? 'bg-warning' : 'bg-primary';
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas ${icon} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Auto-update preview when typing
+        document.getElementById('postTitle').addEventListener('input', updatePreview);
+        document.getElementById('postContent').addEventListener('input', updatePreview);
+        document.getElementById('postCategory').addEventListener('change', updatePreview);
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCharCounter();
+            updatePreview();
+            
+            // Set default datetime to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(12, 0, 0, 0);
+            document.getElementById('publishDate').value = tomorrow.toISOString().slice(0, 16);
+        });
+    </script>
+</body>
+</html>

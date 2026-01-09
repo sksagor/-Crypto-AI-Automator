@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Crypto AI Automator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        /* Compact Navigation */
+        .nav-compact {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand i {
+            font-size: 1.6rem;
+        }
+        
+        .nav-compact .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: var(--radius);
+            margin: 0 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-compact .nav-link:hover,
+        .nav-compact .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            transform: translateY(-1px);
+        }
+        
+        .nav-compact .nav-link i {
+            font-size: 1rem;
+            margin-right: 6px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Analytics Header */
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .analytics-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .analytics-header h1 i {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Button Styles */
+        .btn-compact {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .btn-primary-compact {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+        
+        .btn-outline-compact {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-compact:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Enhanced Stats Grid with Insights */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .insight-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .insight-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .insight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .insight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .insight-trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .trend-up {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+        
+        .trend-down {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+        
+        .trend-neutral {
+            background: rgba(156, 163, 175, 0.15);
+            color: #6b7280;
+        }
+        
+        .insight-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+        
+        .insight-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .insight-subtext {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        
+        /* Time Range Selector - Enhanced */
+        .time-range {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .time-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            background: var(--gray-100);
+            border: none;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .time-btn:hover {
+            background: var(--gray-200);
+            color: var(--dark);
+        }
+        
+        .time-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Quick Metrics Bar */
+        .quick-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .metric-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+        
+        .metric-badge i {
+            color: var(--primary);
+        }
+        
+        /* ========= ENHANCED REPORT SECTION ========= */
+        /* Chart Container */
+        .report-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .chart-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .chart-type-selector {
+            display: flex;
+            gap: 5px;
+            background: var(--gray-100);
+            padding: 5px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .chart-type-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .chart-type-btn:hover {
+            background: var(--gray-200);
+            color: var(--dark);
+        }
+        
+        .chart-type-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Chart Wrapper - Improved */
+        .chart-wrapper {
+            position: relative;
+            height: 420px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        /* Platform Distribution */
+        .distribution-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+        }
+        
+        .distribution-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+        }
+        
+        /* Platform Badges */
+        .platform-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--gray-100);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--dark);
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Data Table */
+        .data-table-container {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        
+        .data-table th {
+            background: var(--gray-100);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .data-table tr:hover {
+            background: var(--gray-100);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-container {
+                padding: 16px;
+            }
+            
+            .insights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .analytics-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .chart-wrapper {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .chart-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .chart-wrapper {
+                height: 300px;
+            }
+            
+            .nav-compact .nav-link span {
+                display: none;
+            }
+            
+            .nav-compact .nav-link i {
+                margin-right: 0;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .quick-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .time-range {
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+            
+            .time-btn {
+                flex-shrink: 0;
+            }
+            
+            .chart-wrapper {
+                height: 250px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Loading States */
+        .loading {
+            opacity: 0.7;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Navigation -->
+    <nav class="navbar navbar-expand-lg nav-compact">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="/">
+                <i class="fas fa-bolt"></i>
+                <span>Crypto AI Automator</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/create-post">
+                            <i class="fas fa-plus"></i>
+                            <span>Create</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Analytics Header -->
+        <div class="analytics-header fade-in">
+            <h1>
+                <i class="fas fa-chart-network"></i>
+                Performance Analytics
+            </h1>
+            <div class="header-actions">
+                <button class="btn btn-primary-compact btn-compact" onclick="refreshAnalytics()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+                <button class="btn btn-outline-compact btn-compact" onclick="exportAnalytics()">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Metrics Bar -->
+        <div class="quick-metrics fade-in">
+            <div class="metric-badge">
+                <i class="fas fa-rocket"></i>
+                <span>Avg. Views/Post: 240</span>
+            </div>
+            <div class="metric-badge">
+                <i class="fas fa-trend-up"></i>
+                <span>Engagement Rate: 4.2%</span>
+            </div>
+            <div class="metric-badge">
+                <i class="fas fa-clock"></i>
+                <span>Avg. Post Time: 12:30 PM</span>
+            </div>
+            <div class="metric-badge">
+                <i class="fas fa-calendar"></i>
+                <span>Posts This Week: 7</span>
+            </div>
+        </div>
+
+        <!-- Time Range Selector -->
+        <div class="time-range fade-in">
+            <button class="time-btn active" data-range="7d">
+                <i class="fas fa-calendar-week"></i>
+                7 Days
+            </button>
+            <button class="time-btn" data-range="30d">
+                <i class="fas fa-calendar-alt"></i>
+                30 Days
+            </button>
+            <button class="time-btn" data-range="90d">
+                <i class="fas fa-calendar"></i>
+                90 Days
+            </button>
+            <button class="time-btn" data-range="1y">
+                <i class="fas fa-calendar-star"></i>
+                1 Year
+            </button>
+            <button class="time-btn" data-range="all">
+                <i class="fas fa-infinity"></i>
+                All Time
+            </button>
+        </div>
+
+        <!-- Enhanced Insights Grid -->
+        <div class="insights-grid fade-in">
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <span class="insight-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        12.5%
+                    </span>
+                </div>
+                <div class="insight-value" id="totalViews">1,845</div>
+                <div class="insight-label">Total Views</div>
+                <div class="insight-subtext">↑ 240 avg per post</div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-icon" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <span class="insight-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        8.3%
+                    </span>
+                </div>
+                <div class="insight-value" id="totalEngagement">248</div>
+                <div class="insight-label">Total Engagement</div>
+                <div class="insight-subtext">4.2% engagement rate</div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <span class="insight-trend trend-neutral">
+                        <i class="fas fa-minus"></i>
+                        0%
+                    </span>
+                </div>
+                <div class="insight-value">17</div>
+                <div class="insight-label">Total Posts</div>
+                <div class="insight-subtext">7 published this week</div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-icon" style="background: linear-gradient(135deg, var(--danger), #ef4444);">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <span class="insight-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        25%
+                    </span>
+                </div>
+                <div class="insight-value">4</div>
+                <div class="insight-label">Active Platforms</div>
+                <div class="insight-subtext">WordPress leads with 65%</div>
+            </div>
+        </div>
+
+        <!-- ========= ENHANCED REPORT SECTION ========= -->
+        <!-- Performance Chart -->
+        <div class="report-container fade-in">
+            <div class="chart-header">
+                <h2>
+                    <i class="fas fa-chart-line"></i>
+                    Performance Trends
+                </h2>
+                
+                <div class="chart-actions">
+                    <div class="chart-type-selector">
+                        <button class="chart-type-btn active" data-type="line">Line</button>
+                        <button class="chart-type-btn" data-type="bar">Bar</button>
+                        <button class="chart-type-btn" data-type="area">Area</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-wrapper">
+                <canvas id="performanceChart"></canvas>
+            </div>
+            
+            <div class="chart-legend" style="display: flex; gap: 20px; justify-content: center;">
+                <div class="legend-item">
+                    <i class="fas fa-circle" style="color: #6366f1;"></i>
+                    <span>Views</span>
+                </div>
+                <div class="legend-item">
+                    <i class="fas fa-circle" style="color: #10b981;"></i>
+                    <span>Engagement</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Platform Distribution -->
+            <div class="col-lg-6 mb-4">
+                <div class="distribution-container fade-in">
+                    <div class="chart-header" style="margin-bottom: 15px;">
+                        <h2 style="margin: 0; font-size: 1rem;">
+                            <i class="fas fa-chart-pie"></i>
+                            Platform Distribution
+                        </h2>
+                        <button class="btn btn-outline-compact btn-compact btn-sm" onclick="toggleChartView()">
+                            <i class="fas fa-exchange-alt"></i>
+                            Toggle View
+                        </button>
+                    </div>
+                    
+                    <div class="distribution-wrapper">
+                        <canvas id="platformChart"></canvas>
+                    </div>
+                    
+                    <div class="platform-badges">
+                        <div class="platform-badge">
+                            <i class="fab fa-wordpress" style="color: #21759b;"></i>
+                            <span>WordPress: 45%</span>
+                        </div>
+                        <div class="platform-badge">
+                            <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                            <span>Twitter: 30%</span>
+                        </div>
+                        <div class="platform-badge">
+                            <i class="fab fa-linkedin" style="color: #0077b5;"></i>
+                            <span>LinkedIn: 15%</span>
+                        </div>
+                        <div class="platform-badge">
+                            <i class="fab fa-facebook" style="color: #4267b2;"></i>
+                            <span>Facebook: 10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Platform Performance Table -->
+            <div class="col-lg-6 mb-4">
+                <div class="distribution-container fade-in">
+                    <div class="chart-header" style="margin-bottom: 15px;">
+                        <h2 style="margin: 0; font-size: 1rem;">
+                            <i class="fas fa-table"></i>
+                            Platform Performance
+                        </h2>
+                        <button class="btn btn-outline-compact btn-compact btn-sm" onclick="downloadTableData()">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Platform</th>
+                                    <th>Views</th>
+                                    <th>Engagement</th>
+                                    <th>Growth</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="platform-badge" style="background: transparent; border: none; padding: 0;">
+                                            <i class="fab fa-wordpress" style="color: #21759b;"></i>
+                                            <span>WordPress</span>
+                                        </div>
+                                    </td>
+                                    <td>1,240</td>
+                                    <td>168</td>
+                                    <td>
+                                        <span class="insight-trend trend-up" style="font-size: 0.75rem;">
+                                            <i class="fas fa-arrow-up"></i>
+                                            15.2%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="platform-badge" style="background: transparent; border: none; padding: 0;">
+                                            <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                                            <span>Twitter</span>
+                                        </div>
+                                    </td>
+                                    <td>356</td>
+                                    <td>42</td>
+                                    <td>
+                                        <span class="insight-trend trend-up" style="font-size: 0.75rem;">
+                                            <i class="fas fa-arrow-up"></i>
+                                            8.5%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="platform-badge" style="background: transparent; border: none; padding: 0;">
+                                            <i class="fab fa-linkedin" style="color: #0077b5;"></i>
+                                            <span>LinkedIn</span>
+                                        </div>
+                                    </td>
+                                    <td>185</td>
+                                    <td>28</td>
+                                    <td>
+                                        <span class="insight-trend trend-up" style="font-size: 0.75rem;">
+                                            <i class="fas fa-arrow-up"></i>
+                                            5.3%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="platform-badge" style="background: transparent; border: none; padding: 0;">
+                                            <i class="fab fa-facebook" style="color: #4267b2;"></i>
+                                            <span>Facebook</span>
+                                        </div>
+                                    </td>
+                                    <td>64</td>
+                                    <td>10</td>
+                                    <td>
+                                        <span class="insight-trend trend-down" style="font-size: 0.75rem;">
+                                            <i class="fas fa-arrow-down"></i>
+                                            2.1%
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Panel -->
+        <div class="insights-panel fade-in">
+            <div class="insights-header">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Key Insights</h3>
+            </div>
+            <div class="insights-list">
+                <div class="insight-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="insight-text">
+                        <strong>Best Performing Time:</strong> Posts published between 12-2 PM receive 35% more engagement
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <i class="fab fa-wordpress"></i>
+                    <div class="insight-text">
+                        <strong>Top Platform:</strong> WordPress drives 65% of total views with long-form content
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <i class="fas fa-hashtag"></i>
+                    <div class="insight-text">
+                        <strong>Trending Topics:</strong> #DeFi and #Layer2 content receives 2x more engagement
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="insight-text">
+                        <strong>Optimal Schedule:</strong> Wednesday posts perform 20% better than weekend posts
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Chart instances
+        let performanceChart = null;
+        let platformChart = null;
+        let currentTimeRange = '7d';
+        let currentChartType = 'line';
+        let isPieView = false;
+        
+        // Sample data for different time ranges
+        const chartData = {
+            '7d': {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                views: [120, 145, 180, 167, 210, 195, 230],
+                engagement: [8, 12, 15, 15, 22, 20, 25],
+                platforms: ['WordPress', 'Twitter', 'LinkedIn', 'Facebook'],
+                platformViews: [45, 30, 15, 10]
+            },
+            '30d': {
+                labels: Array.from({length: 6}, (_, i) => `Week ${i+1}`),
+                views: [650, 720, 810, 760, 890, 920],
+                engagement: [45, 52, 58, 50, 62, 68],
+                platforms: ['WordPress', 'Twitter', 'LinkedIn', 'Facebook'],
+                platformViews: [48, 28, 16, 8]
+            },
+            '90d': {
+                labels: Array.from({length: 12}, (_, i) => `Week ${i+1}`),
+                views: [600, 650, 720, 680, 750, 800, 850, 820, 780, 820, 850, 900],
+                engagement: [40, 45, 52, 48, 55, 58, 62, 60, 55, 58, 62, 65],
+                platforms: ['WordPress', 'Twitter', 'LinkedIn', 'Facebook'],
+                platformViews: [50, 25, 15, 10]
+            },
+            '1y': {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                views: [1200, 1450, 1800, 1670, 2100, 1950, 2300, 2500, 2200, 2400, 2600, 2800],
+                engagement: [80, 120, 150, 150, 220, 200, 250, 270, 230, 250, 270, 300],
+                platforms: ['WordPress', 'Twitter', 'LinkedIn', 'Facebook'],
+                platformViews: [55, 25, 12, 8]
+            }
+        };
+        
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            setupEventListeners();
+            startLiveUpdates();
+        });
+        
+        function initCharts() {
+            renderPerformanceChart();
+            renderPlatformChart();
+        }
+        
+        function renderPerformanceChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+            
+            const data = chartData[currentTimeRange];
+            const isArea = currentChartType === 'area';
+            
+            // Create gradients
+            const gradient1 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient1.addColorStop(0, 'rgba(99, 102, 241, 0.3)');
+            gradient1.addColorStop(1, 'rgba(99, 102, 241, 0)');
+            
+            const gradient2 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient2.addColorStop(0, 'rgba(16, 185, 129, 0.3)');
+            gradient2.addColorStop(1, 'rgba(16, 185, 129, 0)');
+            
+            performanceChart = new Chart(ctx, {
+                type: currentChartType === 'bar' ? 'bar' : 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: 'Views',
+                            data: data.views,
+                            borderColor: '#6366f1',
+                            backgroundColor: isArea ? gradient1 : 'rgba(99, 102, 241, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: isArea,
+                            pointBackgroundColor: '#6366f1',
+                            pointBorderColor: 'white',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 8
+                        },
+                        {
+                            label: 'Engagement',
+                            data: data.engagement,
+                            borderColor: '#10b981',
+                            backgroundColor: isArea ? gradient2 : 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: isArea,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: 'white',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 12, family: 'Inter' },
+                            bodyFont: { size: 12, family: 'Inter' },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    let value = context.raw;
+                                    let suffix = label === 'Views' ? ' views' : ' engagements';
+                                    return `${label}: ${value.toLocaleString()}${suffix}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false,
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                padding: 10,
+                                font: { size: 11, family: 'Inter' },
+                                callback: function(value) {
+                                    return value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                padding: 10,
+                                font: { size: 11, family: 'Inter' }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    elements: {
+                        line: {
+                            tension: 0.4
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderPlatformChart() {
+            const ctx = document.getElementById('platformChart').getContext('2d');
+            
+            if (platformChart) {
+                platformChart.destroy();
+            }
+            
+            const data = chartData[currentTimeRange];
+            const colors = ['#21759b', '#1da1f2', '#0077b5', '#4267b2'];
+            
+            platformChart = new Chart(ctx, {
+                type: isPieView ? 'pie' : 'doughnut',
+                data: {
+                    labels: data.platforms,
+                    datasets: [{
+                        data: data.platformViews,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: 'white',
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                font: { size: 11, family: 'Inter' },
+                                color: '#64748b'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 12, family: 'Inter' },
+                            bodyFont: { size: 12, family: 'Inter' },
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value}% (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: isPieView ? 0 : '65%'
+                }
+            });
+        }
+        
+        function setupEventListeners() {
+            // Time range buttons
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentTimeRange = this.dataset.range;
+                    
+                    // Update stats
+                    updateStatsForRange();
+                    
+                    // Update charts
+                    renderPerformanceChart();
+                    renderPlatformChart();
+                    
+                    showNotification(`Showing ${this.textContent.trim()} data`, 'info');
+                });
+            });
+            
+            // Chart type buttons
+            document.querySelectorAll('.chart-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentChartType = this.dataset.type;
+                    renderPerformanceChart();
+                });
+            });
+        }
+        
+        function updateStatsForRange() {
+            const data = chartData[currentTimeRange];
+            const totalViews = data.views.reduce((a, b) => a + b, 0);
+            const totalEngagement = data.engagement.reduce((a, b) => a + b, 0);
+            
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+            document.getElementById('totalEngagement').textContent = totalEngagement.toLocaleString();
+        }
+        
+        function toggleChartView() {
+            isPieView = !isPieView;
+            renderPlatformChart();
+        }
+        
+        // Refresh analytics data
+        async function refreshAnalytics() {
+            const refreshBtn = document.querySelector('.btn-primary-compact');
+            const originalHTML = refreshBtn.innerHTML;
+            
+            // Show loading state
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            refreshBtn.disabled = true;
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Update stats with simulated data
+                updateStatsWithSimulatedData();
+                
+                // Update charts
+                renderPerformanceChart();
+                renderPlatformChart();
+                
+                showNotification('Analytics refreshed successfully!', 'success');
+                
+                // Pulse animation for updated cards
+                document.querySelectorAll('.insight-card').forEach(card => {
+                    card.classList.add('pulse');
+                    setTimeout(() => card.classList.remove('pulse'), 2000);
+                });
+            } catch (error) {
+                showNotification('Error refreshing analytics', 'error');
+                console.error('Error:', error);
+            } finally {
+                // Restore button
+                refreshBtn.innerHTML = originalHTML;
+                refreshBtn.disabled = false;
+            }
+        }
+        
+        function updateStatsWithSimulatedData() {
+            const views = parseInt(document.getElementById('totalViews').textContent.replace(/,/g, '')) || 0;
+            const engagement = parseInt(document.getElementById('totalEngagement').textContent.replace(/,/g, '')) || 0;
+            
+            // Add random growth
+            const newViews = views + Math.floor(Math.random() * 50) + 10;
+            const newEngagement = engagement + Math.floor(Math.random() * 5) + 2;
+            
+            // Update display
+            document.getElementById('totalViews').textContent = newViews.toLocaleString();
+            document.getElementById('totalEngagement').textContent = newEngagement.toLocaleString();
+            
+            // Update trend indicators
+            const viewTrend = ((newViews - views) / views * 100).toFixed(1);
+            const engagementTrend = ((newEngagement - engagement) / engagement * 100).toFixed(1);
+            
+            document.querySelectorAll('.insight-trend').forEach((trend, index) => {
+                if (index === 0) { // Views trend
+                    trend.innerHTML = `<i class="fas fa-arrow-up"></i> ${viewTrend}%`;
+                } else if (index === 1) { // Engagement trend
+                    trend.innerHTML = `<i class="fas fa-arrow-up"></i> ${engagementTrend}%`;
+                }
+            });
+        }
+        
+        // Export analytics
+        function exportAnalytics() {
+            showNotification('Preparing export package...', 'info');
+            
+            // Simulate export process
+            setTimeout(() => {
+                showNotification('Export package downloaded successfully!', 'success');
+                
+                // Show download animation
+                const exportBtn = document.querySelector('[onclick="exportAnalytics()"]');
+                exportBtn.innerHTML = '<i class="fas fa-check"></i> Exported!';
+                setTimeout(() => {
+                    exportBtn.innerHTML = '<i class="fas fa-download"></i> Export';
+                }, 2000);
+            }, 2000);
+        }
+        
+        function downloadTableData() {
+            showNotification('Preparing CSV download...', 'info');
+            setTimeout(() => {
+                showNotification('CSV file downloaded successfully', 'success');
+            }, 1000);
+        }
+        
+        // Live updates simulation
+        function startLiveUpdates() {
+            // Simulate live data updates every 30 seconds
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    // Small random updates to simulate live data
+                    const views = document.getElementById('totalViews');
+                    const engagement = document.getElementById('totalEngagement');
+                    
+                    if (views && engagement) {
+                        const currentViews = parseInt(views.textContent.replace(/,/g, '')) || 0;
+                        const currentEngagement = parseInt(engagement.textContent.replace(/,/g, '')) || 0;
+                        
+                        // Add small random increment
+                        views.textContent = (currentViews + Math.floor(Math.random() * 3)).toLocaleString();
+                        engagement.textContent = (currentEngagement + Math.floor(Math.random() * 1)).toLocaleString();
+                    }
+                }
+            }, 30000);
+        }
+        
+        // Notification system
+        function showNotification(message, type) {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
+            notification.style.zIndex = '9999';
+            
+            const bgColor = type === 'success' ? 'bg-success' : 
+                            type === 'error' ? 'bg-danger' : 
+                            type === 'warning' ? 'bg-warning' : 'bg-primary';
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas ${icon} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Auto-refresh every 5 minutes
+        setInterval(refreshAnalytics, 300000);
+    </script>
+</body>
+</html>

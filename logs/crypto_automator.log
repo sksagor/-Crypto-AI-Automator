@@ -1,0 +1,474 @@
+2026-01-09 03:56:57,762 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,762 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,763 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,763 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,764 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,764 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:56:57,765 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 03:56:57,818 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 03:56:59,404 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 03:57:04,415 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.5:5000
+2026-01-09 03:57:04,415 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 03:57:17,991 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:57:17] "[33mGET /dashboard HTTP/1.1[0m" 404 -
+2026-01-09 03:57:18,214 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:57:18] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-09 03:58:13 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 03:58:14 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 03:58:14,209 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,209 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,209 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,210 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,210 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,210 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 03:58:14,210 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 03:58:14 - crypto_ai_automator - INFO - Scheduler initialized successfully
+2026-01-09 03:58:14 - crypto_ai_automator - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 03:58:14 - crypto_ai_automator - INFO - Database tables created
+2026-01-09 03:58:14,220 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 03:58:15,800 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 03:58:15 - crypto_ai_automator - INFO - Connected to WordPress with 10 categories
+2026-01-09 03:58:20,809 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.5:5000
+2026-01-09 03:58:20,810 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 03:58:23 - crypto_ai_automator - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py", line 74, in index
+    return redirect(url_for('dashboard.dashboard_view'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/helpers.py", line 225, in url_for
+    return current_app.url_for(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/venv/lib/python3.12/site-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashboard.dashboard_view'. Did you mean 'test_wordpress' instead?
+2026-01-09 03:58:23 - crypto_ai_automator - ERROR - Internal server error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2026-01-09 03:58:23,980 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:58:23] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-01-09 03:58:24,017 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:58:24] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-09 03:58:24,019 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:58:24] "[33mGET /apple-touch-icon-precomposed.png HTTP/1.1[0m" 404 -
+2026-01-09 03:58:24,263 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 03:58:24] "[33mGET /apple-touch-icon.png HTTP/1.1[0m" 404 -
+2026-01-09 04:09:00,496 - __main__ - INFO - Database initialized
+2026-01-09 04:10:49,733 - __main__ - INFO - Database initialized
+2026-01-09 04:10:49,747 - __main__ - INFO - Sample post created
+2026-01-09 04:10:49,755 - __main__ - INFO - Sample WordPress site added
+2026-01-09 04:10:54,829 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.5:5000
+2026-01-09 04:10:54,829 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 04:10:54,831 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:10:55,599 - __main__ - INFO - Database initialized
+2026-01-09 04:10:55,659 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:10:55,672 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:10:55,800 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:10:55] "GET / HTTP/1.1" 200 -
+2026-01-09 04:13:17,007 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py', reloading
+2026-01-09 04:13:17,111 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:15:50 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:15:50,888 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,888 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,888 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,889 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,889 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,889 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:15:50,891 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:15:50,891 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:15:50,891 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:15:50,891 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:15:50,891 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:15:50,892 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:15:50,892 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:15:50,892 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:15:50,892 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:15:50,894 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:15:50,918 - __main__ - INFO - Database tables recreated
+2026-01-09 04:15:50,925 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:15:50,926 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:15:50,927 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:15:54,658 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:15:54,660 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:15:59,708 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.5:5000
+2026-01-09 04:15:59,708 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 04:15:59,710 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:16:00 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:16:00,624 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,625 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,625 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,625 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,625 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,625 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:16:00,626 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:16:00,627 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:16:00,628 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:16:00,628 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:16:00,628 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:16:00,655 - __main__ - INFO - Database tables recreated
+2026-01-09 04:16:00,662 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:16:00,663 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:16:00,664 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:16:01,923 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:16:01,925 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:16:01,957 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:16:01,966 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:16:16,254 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:16:16] "[33mGET /dashboard HTTP/1.1[0m" 404 -
+2026-01-09 04:16:39,210 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:16:40,524 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:16:40,528 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:16:40] "GET /test-wordpress HTTP/1.1" 200 -
+2026-01-09 04:17:08,741 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:17:09,565 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:09] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-01-09 04:17:09,590 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:09] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-01-09 04:17:09,591 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:09] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-01-09 04:17:09,600 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:09] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=ukcJBEl1htMqH5MAbV6p HTTP/1.1" 200 -
+2026-01-09 04:17:09,619 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:09] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-01-09 04:17:10,106 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:17:10,109 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:17:10] "GET /test-wordpress HTTP/1.1" 200 -
+2026-01-09 04:18:27,306 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:18:27,469 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:18:28 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:18:28,895 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,896 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,896 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,896 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,896 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,897 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:28,899 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:28,899 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:28,900 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:28,900 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:18:28,900 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:18:28,900 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:18:28,900 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:18:28,901 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:18:28,901 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:18:28,904 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:18:28,931 - __main__ - INFO - Database tables recreated
+2026-01-09 04:18:28,939 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:18:28,941 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:18:28,941 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:18:30,074 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:18:30,077 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:18:30,114 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:18:30,126 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:18:42,078 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:18:42,234 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:18:42 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:18:43,183 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,184 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,184 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,184 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,184 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,185 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:18:43,186 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:43,186 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:43,186 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:18:43,186 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:18:43,186 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:18:43,187 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:18:43,187 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:18:43,187 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:18:43,187 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:18:43,198 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:18:43,219 - __main__ - INFO - Database tables recreated
+2026-01-09 04:18:43,226 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:18:43,228 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:18:43,229 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:18:44,382 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:18:44,385 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:18:44,416 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:18:44,427 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:21:54,761 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:21:54,909 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:21:55 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:21:56,041 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,041 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,042 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,042 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,042 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,042 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:21:56,043 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:21:56,043 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:21:56,044 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:21:56,044 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:21:56,044 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:21:56,044 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:21:56,044 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:21:56,045 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:21:56,045 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:21:56,056 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:21:56,079 - __main__ - INFO - Database tables recreated
+2026-01-09 04:21:56,087 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:21:56,088 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:21:56,089 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:21:57,292 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:21:57,295 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:21:57,328 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:21:57,338 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:22:57,259 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:22:57] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-01-09 04:22:57,280 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:22:57] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:22:57,280 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:22:57] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:22:57,291 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:22:57] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=wJjhhXNeuKd3RaeZYSTZ HTTP/1.1" 200 -
+2026-01-09 04:25:50,892 - apscheduler.executors.default - INFO - Running job "register_jobs.<locals>.check_scheduled_posts_job (trigger: interval[0:10:00], next run at: 2026-01-08 22:25:50 UTC)" (scheduled at 2026-01-08 22:25:50.888977+00:00)
+2026-01-09 04:25:50,893 - scheduler - INFO - Checking for scheduled posts to publish
+2026-01-09 04:25:50,907 - scheduler - INFO - No posts to publish
+2026-01-09 04:25:50,907 - apscheduler.executors.default - INFO - Job "register_jobs.<locals>.check_scheduled_posts_job (trigger: interval[0:10:00], next run at: 2026-01-08 22:35:50 UTC)" executed successfully
+2026-01-09 04:26:06,360 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:26:06,533 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:26:07 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:26:07,442 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,442 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,442 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,443 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,443 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,443 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:07,444 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:07,444 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:07,445 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:07,445 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:26:07,445 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:26:07,445 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:26:07,445 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:26:07,446 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:26:07,446 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:26:07,448 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:26:07,474 - __main__ - INFO - Database tables recreated
+2026-01-09 04:26:07,481 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:26:07,482 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:26:07,482 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:26:09,006 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:26:09,009 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:26:09,040 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:26:09,050 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:26:20 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:26:21,015 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,015 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,016 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,016 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,016 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,016 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:21,017 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:21,017 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:21,018 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:21,018 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:26:21,018 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:26:21,018 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:26:21,018 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:26:21,019 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:26:21,019 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:26:21,020 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:26:21,044 - __main__ - INFO - Database tables recreated
+2026-01-09 04:26:21,051 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:26:21,053 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:26:21,053 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:26:22,454 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:26:22,457 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:26:27,495 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.5:5000
+2026-01-09 04:26:27,496 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-09 04:26:27,498 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:26:28 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:26:28,429 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,429 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,429 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,430 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,430 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,430 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:26:28,431 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:28,431 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:28,432 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:26:28,432 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:26:28,432 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:26:28,432 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:26:28,432 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:26:28,433 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:26:28,433 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:26:28,434 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:26:28,460 - __main__ - INFO - Database tables recreated
+2026-01-09 04:26:28,468 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:26:28,470 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:26:28,470 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:26:29,683 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:26:29,685 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:26:29,717 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:26:29,729 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:26:29,801 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:29] "[32mGET /dashboard HTTP/1.1[0m" 308 -
+2026-01-09 04:26:29,834 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:29] "[35m[1mGET /dashboard/ HTTP/1.1[0m" 500 -
+2026-01-09 04:26:29,854 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:29] "GET /dashboard/?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-01-09 04:26:29,855 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:29] "GET /dashboard/?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-01-09 04:26:29,866 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:29] "GET /dashboard/?__debugger__=yes&cmd=resource&f=console.png&s=iBl6QIM5JkxVl90ifcUL HTTP/1.1" 200 -
+2026-01-09 04:26:35,792 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-09 04:26:35,813 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[35m[1mGET /dashboard/ HTTP/1.1[0m" 500 -
+2026-01-09 04:26:35,818 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,820 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,821 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,823 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=ukcJBEl1htMqH5MAbV6p HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,827 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /dashboard/?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,828 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /dashboard/?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:26:35,835 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:26:35] "[36mGET /dashboard/?__debugger__=yes&cmd=resource&f=console.png&s=iBl6QIM5JkxVl90ifcUL HTTP/1.1[0m" 304 -
+2026-01-09 04:28:26,462 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:28:26,611 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:28:27 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:28:28,019 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,019 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,020 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,020 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,020 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,021 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:28:28,022 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:28:28,023 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:28:28,023 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:28:28,023 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:28:28,023 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:28:28,023 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:28:28,024 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:28:28,024 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:28:28,024 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:28:28,026 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:28:28,052 - __main__ - INFO - Database tables recreated
+2026-01-09 04:28:28,058 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:28:28,059 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:28:28,060 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:28:29,379 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:28:29,381 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:28:29,424 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:28:29,434 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:30:25,050 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py', reloading
+2026-01-09 04:30:25,215 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:30:26 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:30:26,579 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,580 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,580 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,581 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,581 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,581 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:30:26,583 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:30:26,583 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:30:26,584 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:30:26,584 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:30:26,584 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:30:26,584 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:30:26,584 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:30:26,585 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:30:26,585 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:30:26,587 - __main__ - INFO - Dashboard blueprint registered
+2026-01-09 04:30:26,611 - __main__ - INFO - Database tables recreated
+2026-01-09 04:30:26,620 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:30:26,621 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:30:26,621 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:30:29,189 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:30:29,192 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:30:29,231 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:30:29,243 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:30:32,045 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:32] "[32mGET /dashboard HTTP/1.1[0m" 308 -
+2026-01-09 04:30:32,056 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:32] "GET /dashboard/ HTTP/1.1" 200 -
+2026-01-09 04:30:36,890 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:36] "GET /dashboard/ HTTP/1.1" 200 -
+2026-01-09 04:30:37,595 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-09 04:30:37,607 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "GET /dashboard/ HTTP/1.1" 200 -
+2026-01-09 04:30:37,625 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:30:37,625 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-01-09 04:30:37,627 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=ukcJBEl1htMqH5MAbV6p HTTP/1.1[0m" 304 -
+2026-01-09 04:30:37,630 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:37] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:30:55,499 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:30:56,841 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:30:56,846 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:30:56] "GET /test-wordpress HTTP/1.1" 200 -
+2026-01-09 04:31:37,972 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/dashboard/routes.py', reloading
+2026-01-09 04:31:38,145 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:31:39 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:31:39,540 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,540 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,540 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,541 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,541 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,541 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:31:39,543 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:31:39,543 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:31:39,543 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:31:39,544 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:31:39,544 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:31:39,544 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:31:39,544 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:31:39,544 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:31:39,544 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:31:39,556 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:31:39,578 - __main__ - INFO - Database tables recreated
+2026-01-09 04:31:39,584 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:31:39,585 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:31:39,585 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:31:40,790 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:31:40,793 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:31:40,831 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:31:40,841 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:31:44,776 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:31:46,017 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:31:46,022 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:46] "GET /test-wordpress HTTP/1.1" 200 -
+2026-01-09 04:31:51,042 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:31:51,830 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-01-09 04:31:51,846 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:31:51,849 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:31:51,849 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png&s=ukcJBEl1htMqH5MAbV6p HTTP/1.1[0m" 304 -
+2026-01-09 04:31:51,851 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-01-09 04:31:51,858 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:51] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=c2X14XTYhQd7iliq40uT HTTP/1.1" 200 -
+2026-01-09 04:31:52,651 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:31:52,654 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:31:52] "GET /test-wordpress HTTP/1.1" 200 -
+2026-01-09 04:33:30,344 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py', reloading
+2026-01-09 04:33:30,522 - werkzeug - INFO -  * Restarting with stat
+2026-01-09 04:46:01 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-09 04:46:01,787 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,787 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,787 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,788 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,788 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,788 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-09 04:46:01,790 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:46:01,790 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:46:01,790 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.scheduled_post_job" to job store "default"
+2026-01-09 04:46:01,790 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.check_scheduled_posts_job" to job store "default"
+2026-01-09 04:46:01,791 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.daily_content_test" to job store "default"
+2026-01-09 04:46:01,791 - apscheduler.scheduler - INFO - Added job "register_jobs.<locals>.weekly_analytics" to job store "default"
+2026-01-09 04:46:01,791 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-09 04:46:01,791 - scheduler - INFO - Scheduler initialized and started
+2026-01-09 04:46:01,791 - __main__ - INFO - Scheduler initialized successfully
+2026-01-09 04:46:01,793 - __main__ - WARNING - Dashboard routes not available: cannot import name 'delete_scheduled_post' from 'database.db_handler' (/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/database/db_handler.py)
+2026-01-09 04:46:01,824 - __main__ - INFO - Database tables recreated
+2026-01-09 04:46:01,832 - __main__ - ERROR - Error initializing database: 'categories' is an invalid keyword argument for ScheduledPost
+2026-01-09 04:46:01,833 - __main__ - INFO - Database tables created (no sample data)
+2026-01-09 04:46:01,833 - publishers.wordpress_poster - INFO - WordPress poster initialized for CryptoCoinVenture (oceanwp theme)
+2026-01-09 04:46:05,923 - publishers.wordpress_poster - INFO - Retrieved 10 categories from CryptoCoinVenture
+2026-01-09 04:46:05,926 - __main__ - INFO - Connected to WordPress with 10 categories
+2026-01-09 04:46:05,966 - werkzeug - WARNING -  * Debugger is active!
+2026-01-09 04:46:05,976 - werkzeug - INFO -  * Debugger PIN: 669-160-190
+2026-01-09 04:46:10,348 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:10] "[33mGET /dashboard HTTP/1.1[0m" 404 -
+2026-01-09 04:46:18,958 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-01-09 04:46:18,972 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-01-09 04:46:18,972 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-01-09 04:46:18,982 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=AXXU9KCdQiwTd3wWJFUT HTTP/1.1" 200 -
+2026-01-09 04:46:26,436 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py', reloading

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto AI Automator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        /* Compact Navigation */
+        .nav-compact {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand i {
+            font-size: 1.6rem;
+        }
+        
+        .nav-compact .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: var(--radius);
+            margin: 0 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-compact .nav-link:hover,
+        .nav-compact .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            transform: translateY(-1px);
+        }
+        
+        .nav-compact .nav-link i {
+            font-size: 1rem;
+            margin-right: 6px;
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Compact Hero */
+        .compact-hero {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(139, 92, 246, 0.9));
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .compact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,50 C150,100 350,0 500,50 S800,0 1000,50 V100 H0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .compact-hero h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .compact-hero p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        /* Compact Stats */
+        .compact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-compact {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .stat-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-compact h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-compact p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0;
+        }
+        
+        /* Compact Cards */
+        .card-compact {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s ease;
+        }
+        
+        .card-compact:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--dark);
+        }
+        
+        .card-header i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Form Elements */
+        .form-compact .form-control {
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            border: 2px solid var(--gray-200);
+            background: var(--light);
+            transition: all 0.2s ease;
+        }
+        
+        .form-compact .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        /* Platform Selector */
+        .platform-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .platform-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .platform-option:hover {
+            background: var(--gray-200);
+        }
+        
+        .platform-option.active {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .platform-option i {
+            font-size: 1.1rem;
+        }
+        
+        .platform-option .fab.fa-wordpress { color: #21759b; }
+        .platform-option .fab.fa-twitter { color: #1da1f2; }
+        .platform-option .fab.fa-linkedin { color: #0077b5; }
+        .platform-option .fab.fa-facebook { color: #4267b2; }
+        
+        /* Button Styles */
+        .btn-compact {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary-compact {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary-compact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+        
+        .btn-success-compact {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+        }
+        
+        /* Action Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        /* Post Cards */
+        .post-compact {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.2s ease;
+        }
+        
+        .post-compact:hover {
+            transform: translateX(4px);
+            background: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .post-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+        
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-published { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .status-scheduled { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .status-draft { background: rgba(156, 163, 175, 0.15); color: #6b7280; }
+        
+        /* Research Results */
+        .research-results {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        
+        /* Floating Button */
+        .floating-action {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+            text-decoration: none;
+        }
+        
+        .floating-action:hover {
+            transform: scale(1.1) rotate(90deg);
+            color: white;
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 12px;
+            }
+            
+            .compact-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .compact-hero {
+                padding: 20px;
+            }
+            
+            .card-compact {
+                padding: 16px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .compact-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-compact .nav-link span {
+                display: none;
+            }
+            
+            .nav-compact .nav-link i {
+                margin-right: 0;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Navigation -->
+    <nav class="navbar navbar-expand-lg nav-compact">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="/">
+                <i class="fas fa-bolt"></i>
+                <span>Crypto AI Automator</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/create-post">
+                            <i class="fas fa-plus"></i>
+                            <span>Create</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analytics">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Compact Hero Section -->
+        <div class="compact-hero fade-in">
+            <div class="position-relative">
+                <h1 class="text-white mb-3">
+                    <i class="fas fa-bolt me-2"></i>
+                    AI-Powered Crypto Content Automation
+                </h1>
+                <p class="text-white mb-4 opacity-90">
+                    Automatically generate, schedule, and publish crypto content across multiple platforms with cutting-edge AI technology.
+                </p>
+                <div class="hero-actions">
+                    <a href="/create-post" class="btn btn-primary-compact btn-compact">
+                        <i class="fas fa-plus"></i>
+                        Create New Post
+                    </a>
+                    <a href="/analytics" class="btn btn-success-compact btn-compact">
+                        <i class="fas fa-chart-bar"></i>
+                        View Analytics
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact Stats -->
+        <div class="compact-stats fade-in">
+            <div class="stat-compact">
+                <h3>{{ posts|length }}</h3>
+                <p>Total Posts</p>
+            </div>
+            <div class="stat-compact">
+                <h3>{{ posts|selectattr('status', 'equalto', 'published')|list|length }}</h3>
+                <p>Published</p>
+            </div>
+            <div class="stat-compact">
+                <h3>{{ posts|selectattr('status', 'equalto', 'scheduled')|list|length }}</h3>
+                <p>Scheduled</p>
+            </div>
+            <div class="stat-compact">
+                <h3>4</h3>
+                <p>Platforms</p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Left Column: Create Post -->
+            <div class="col-lg-6">
+                <div class="card-compact fade-in">
+                    <div class="card-header">
+                        <i class="fas fa-edit"></i>
+                        <h3>Create New Post</h3>
+                    </div>
+                    
+                    <div class="form-compact">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="postTitle" placeholder="Post title...">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <textarea class="form-control" id="postContent" rows="5" placeholder="Write your content here..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-medium mb-2">Schedule Publishing</label>
+                            <input type="datetime-local" class="form-control" id="publishDate">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label small fw-medium mb-2">Select Platforms</label>
+                            <div class="platform-selector">
+                                <div class="platform-option active" data-platform="wordpress">
+                                    <i class="fab fa-wordpress"></i>
+                                    <span>WordPress</span>
+                                </div>
+                                <div class="platform-option" data-platform="twitter">
+                                    <i class="fab fa-twitter"></i>
+                                    <span>Twitter</span>
+                                </div>
+                                <div class="platform-option" data-platform="linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                    <span>LinkedIn</span>
+                                </div>
+                                <div class="platform-option" data-platform="facebook">
+                                    <i class="fab fa-facebook"></i>
+                                    <span>Facebook</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-grid">
+                            <button class="btn btn-primary-compact btn-compact" onclick="createPost()">
+                                <i class="far fa-calendar-check"></i>
+                                Schedule Post
+                            </button>
+                            <button class="btn btn-success-compact btn-compact" onclick="publishNow()">
+                                <i class="fas fa-paper-plane"></i>
+                                Publish Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: AI Tools & Posts -->
+            <div class="col-lg-6">
+                <!-- AI Research Tools -->
+                <div class="card-compact fade-in">
+                    <div class="card-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Research Tools</h3>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="btn btn-primary-compact btn-compact flex-grow-1" onclick="getTrends()">
+                            <i class="fas fa-chart-line"></i>
+                            Market Trends
+                        </button>
+                        <button class="btn btn-primary-compact btn-compact flex-grow-1" onclick="getNews()">
+                            <i class="fas fa-newspaper"></i>
+                            Latest News
+                        </button>
+                    </div>
+                    
+                    <div id="researchResults" class="research-results mt-3">
+                        <!-- Results will appear here -->
+                        <p class="text-center text-muted small mb-0">
+                            Click buttons above to get AI insights
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Recent Posts -->
+                <div class="card-compact fade-in">
+                    <div class="card-header">
+                        <i class="fas fa-history"></i>
+                        <h3>Recent Posts</h3>
+                        <span class="ms-auto small text-muted">{{ posts|length }} total</span>
+                    </div>
+                    
+                    <div id="postsList">
+                        {% for post in posts[:3] %}
+                        <div class="post-compact">
+                            <div class="post-title">{{ post.title }}</div>
+                            <div class="post-meta">
+                                <span><i class="far fa-clock me-1"></i>{{ post.publish_date }}</span>
+                                <span class="status-badge status-{{ post.status }}">
+                                    {{ post.status|title }}
+                                </span>
+                                <span class="ms-auto">
+                                    {% for platform in post.platforms %}
+                                    <i class="fab fa-{{ platform }} me-1"></i>
+                                    {% endfor %}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if posts|length > 3 %}
+                    <div class="text-center mt-3">
+                        <a href="/dashboard" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-eye me-1"></i>
+                            View All Posts
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <a href="/create-post" class="floating-action">
+        <i class="fas fa-plus"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Platform selection
+        document.querySelectorAll('.platform-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Get selected platforms
+        function getSelectedPlatforms() {
+            return Array.from(document.querySelectorAll('.platform-option.active'))
+                .map(el => el.dataset.platform);
+        }
+        
+        async function createPost() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const publishDate = document.getElementById('publishDate').value;
+            const platforms = getSelectedPlatforms();
+            
+            if (!title || !content) {
+                showNotification('Please enter title and content', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/create-post', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({title, content, publish_date: publishDate, platforms})
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Post scheduled successfully!', 'success');
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    showNotification(result.error || 'Error creating post', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+        
+        async function publishNow() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const platforms = getSelectedPlatforms();
+            
+            if (!title || !content) {
+                showNotification('Please enter title and content', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/publish-now', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({title, content, platforms})
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    const successCount = result.results.filter(r => r.success).length;
+                    showNotification(`Published to ${successCount} platforms!`, 'success');
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    showNotification(result.error || 'Error publishing post', 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+        
+        async function getTrends() {
+            const resultsDiv = document.getElementById('researchResults');
+            resultsDiv.innerHTML = `
+                <div class="text-center py-3">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    <span>Analyzing market trends...</span>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch('/api/research/trends');
+                const trends = await response.json();
+                
+                resultsDiv.innerHTML = `
+                    <div class="mb-2">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            <strong>Market Analysis</strong>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="small text-muted me-2">Sentiment:</span>
+                            <span class="badge ${getSentimentClass(trends.sentiment)}">${trends.sentiment}</span>
+                        </div>
+                        <p class="small mb-2">${trends.market_summary}</p>
+                        <div class="small">
+                            <span class="text-muted">Top Gainers:</span>
+                            ${trends.top_gainers.map(g => 
+                                `<span class="badge bg-success me-1">${g.token} ${g.change}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="text-center text-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Failed to load trends
+                    </div>
+                `;
+            }
+        }
+        
+        async function getNews() {
+            const resultsDiv = document.getElementById('researchResults');
+            resultsDiv.innerHTML = `
+                <div class="text-center py-3">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    <span>Fetching latest news...</span>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch('/api/research/news');
+                const news = await response.json();
+                
+                resultsDiv.innerHTML = `
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-newspaper me-2 text-warning"></i>
+                            <strong>Latest News</strong>
+                        </div>
+                        ${news.summary.split('\n').map(line => 
+                            `<p class="small mb-2">${line}</p>`
+                        ).join('')}
+                        <div class="small text-muted mt-2">
+                            <i class="fas fa-source me-1"></i>
+                            Sources: ${news.sources.join(', ')}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="text-center text-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Failed to load news
+                    </div>
+                `;
+            }
+        }
+        
+        function getSentimentClass(sentiment) {
+            const classes = {
+                'bullish': 'bg-success',
+                'bearish': 'bg-danger',
+                'neutral': 'bg-secondary',
+                'volatile': 'bg-warning text-dark'
+            };
+            return classes[sentiment] || 'bg-secondary';
+        }
+        
+        function showNotification(message, type) {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
+            notification.style.zIndex = '9999';
+            
+            const bgColor = type === 'success' ? 'bg-success' : 'bg-danger';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+            
+            notification.innerHTML = `
+                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas ${icon} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Auto-clear form fields after submission
+        function clearForm() {
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            document.getElementById('publishDate').value = '';
+        }
+        
+        // Add animation to cards on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
