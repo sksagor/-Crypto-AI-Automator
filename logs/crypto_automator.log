@@ -472,3 +472,464 @@ werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashbo
 2026-01-09 04:46:18,972 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
 2026-01-09 04:46:18,982 - werkzeug - INFO - 127.0.0.1 - - [09/Jan/2026 04:46:18] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=AXXU9KCdQiwTd3wWJFUT HTTP/1.1" 200 -
 2026-01-09 04:46:26,436 - werkzeug - INFO -  * Detected change in '/Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/app.py', reloading
+2026-01-10 03:51:57 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 03:56:32 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:17:55 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:17:55 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:17:55 - autoposter - ERROR - Failed to initialize AutoPoster: 'ContentGenerator' object has no attribute 'news_summary_template'
+2026-01-10 04:23:15 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:23:15 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:23:15 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 04:23:15 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 04:23:19 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 04:23:21 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 04:23:23 - autoposter - INFO - Testing AI generation...
+2026-01-10 04:23:23 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 04:29:46 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:29:46 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:29:46 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 04:29:46 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 04:29:48 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 04:29:51 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 04:29:51 - autoposter - WARNING - AI API key not configured
+2026-01-10 04:32:37 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:32:37 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 04:32:37 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 04:32:37 - autoposter - INFO - ============================================================
+2026-01-10 04:32:37 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 04:32:37 - autoposter - INFO - ============================================================
+2026-01-10 04:32:37 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 04:32:37 - autoposter - INFO - ------------------------------
+2026-01-10 04:32:37 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 04:32:39 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 04:32:40 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 04:32:40 - autoposter - WARNING - AI API key not configured
+2026-01-10 04:32:40 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 04:32:40 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 04:32:40 - autoposter - INFO - ❌ newsapi: Failed
+2026-01-10 04:32:40 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 04:32:40 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 04:32:40 - autoposter - INFO - ------------------------------
+2026-01-10 04:32:40 - autoposter - INFO - Generating daily content...
+2026-01-10 04:32:40 - autoposter - INFO - Analyzing market trends...
+2026-01-10 04:32:41 - autoposter - INFO - Using mock news data...
+2026-01-10 04:32:41 - autoposter - INFO - Generating AI content...
+2026-01-10 04:32:41 - autoposter - INFO - Building post...
+2026-01-10 04:32:41 - autoposter - WARNING - Post validation issues: ['Content is too short (minimum 300 words)']
+2026-01-10 04:32:41 - autoposter - INFO - Content generated: Crypto Market Update: News Summary and Investor Insights
+2026-01-10 04:32:41 - autoposter - INFO - Word count: 282
+2026-01-10 04:32:41 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 04:32:41 - autoposter - INFO - ------------------------------
+2026-01-10 04:32:41 - autoposter - INFO - Posting to WordPress: Crypto Market Update: News Summary and Investor In...
+2026-01-10 04:32:41 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1516245834210-8f...
+2026-01-10 04:32:42 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 04:32:53 - autoposter - ERROR - Failed to create WordPress post
+2026-01-10 04:32:53 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 04:32:53 - autoposter - INFO - ------------------------------
+2026-01-10 04:32:53 - autoposter - ERROR - ❌ WORKFLOW FAILED
+2026-01-10 04:32:53 - autoposter - ERROR -    Error: Failed to create WordPress post
+2026-01-10 04:32:53 - autoposter - INFO - 
+============================================================
+2026-01-10 15:35:29 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 15:38:46 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 15:38:46 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 15:38:46 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 15:38:46 - autoposter - INFO - ============================================================
+2026-01-10 15:38:46 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 15:38:46 - autoposter - INFO - ============================================================
+2026-01-10 15:38:46 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 15:38:46 - autoposter - INFO - ------------------------------
+2026-01-10 15:38:46 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 15:38:50 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 15:38:52 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 15:38:52 - autoposter - WARNING - AI API key not configured
+2026-01-10 15:38:52 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 15:38:52 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 15:38:52 - autoposter - INFO - ❌ newsapi: Failed
+2026-01-10 15:38:52 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 15:38:52 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 15:38:52 - autoposter - INFO - ------------------------------
+2026-01-10 15:38:52 - autoposter - INFO - Generating daily content...
+2026-01-10 15:38:52 - autoposter - INFO - Analyzing market trends...
+2026-01-10 15:38:52 - autoposter - INFO - Using mock news data...
+2026-01-10 15:38:52 - autoposter - INFO - Generating AI content...
+2026-01-10 15:38:52 - autoposter - INFO - Building post...
+2026-01-10 15:38:52 - autoposter - WARNING - Post validation issues: ['Content is too short (minimum 300 words)']
+2026-01-10 15:38:52 - autoposter - INFO - Content generated: Crypto Market Update: News Summary and Investor Insights
+2026-01-10 15:38:52 - autoposter - INFO - Word count: 282
+2026-01-10 15:38:52 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 15:38:52 - autoposter - INFO - ------------------------------
+2026-01-10 15:38:52 - autoposter - INFO - Posting to WordPress: Crypto Market Update: News Summary and Investor In...
+2026-01-10 15:38:52 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1620336655055-bd...
+2026-01-10 15:38:52 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 15:38:58 - autoposter - ERROR - Failed to create WordPress post
+2026-01-10 15:38:58 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 15:38:58 - autoposter - INFO - ------------------------------
+2026-01-10 15:38:58 - autoposter - ERROR - ❌ WORKFLOW FAILED
+2026-01-10 15:38:58 - autoposter - ERROR -    Error: Failed to create WordPress post
+2026-01-10 15:38:58 - autoposter - INFO - 
+============================================================
+2026-01-10 15:52:18 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 15:52:18 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 15:52:18 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 15:52:18 - autoposter - INFO - ============================================================
+2026-01-10 15:52:18 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 15:52:18 - autoposter - INFO - ============================================================
+2026-01-10 15:52:18 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 15:52:18 - autoposter - INFO - ------------------------------
+2026-01-10 15:52:18 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 15:52:18 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 15:52:20 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 15:52:20 - autoposter - WARNING - AI API key not configured
+2026-01-10 15:52:20 - autoposter - INFO - ❌ wordpress: Failed
+2026-01-10 15:52:20 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 15:52:20 - autoposter - INFO - ❌ newsapi: Failed
+2026-01-10 15:52:20 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 15:52:20 - autoposter - ERROR - WordPress connection failed. Cannot proceed.
+2026-01-10 16:01:56 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:01:56 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:01:56 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:01:56 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:02:09 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:02:12 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 16:02:12 - autoposter - WARNING - AI API key not configured
+2026-01-10 16:03:01 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:03:01 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:03:01 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:03:01 - autoposter - INFO - ============================================================
+2026-01-10 16:03:01 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:03:01 - autoposter - INFO - ============================================================
+2026-01-10 16:03:01 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:03:01 - autoposter - INFO - ------------------------------
+2026-01-10 16:03:01 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:03:16 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:05:13 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 16:05:13 - autoposter - WARNING - AI API key not configured
+2026-01-10 16:05:13 - autoposter - INFO - ❌ wordpress: Failed
+2026-01-10 16:05:13 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:05:13 - autoposter - INFO - ❌ newsapi: Failed
+2026-01-10 16:05:13 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:05:13 - autoposter - ERROR - WordPress connection failed. Cannot proceed.
+2026-01-10 16:10:53 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:10:53 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:10:53 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:10:53 - autoposter - INFO - ============================================================
+2026-01-10 16:10:53 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:10:53 - autoposter - INFO - ============================================================
+2026-01-10 16:10:53 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:10:53 - autoposter - INFO - ------------------------------
+2026-01-10 16:10:53 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:10:55 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:10:57 - autoposter - WARNING - NewsAPI key not configured
+2026-01-10 16:10:57 - autoposter - WARNING - AI API key not configured
+2026-01-10 16:10:57 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 16:10:57 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:10:57 - autoposter - INFO - ❌ newsapi: Failed
+2026-01-10 16:10:57 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:10:57 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 16:10:57 - autoposter - INFO - ------------------------------
+2026-01-10 16:10:57 - autoposter - INFO - Generating daily content...
+2026-01-10 16:10:57 - autoposter - INFO - Analyzing market trends...
+2026-01-10 16:10:57 - autoposter - INFO - Using mock news data...
+2026-01-10 16:10:57 - autoposter - INFO - Generating AI content...
+2026-01-10 16:10:57 - autoposter - INFO - Building post...
+2026-01-10 16:10:57 - autoposter - WARNING - Post validation issues: ['Content is too short (minimum 300 words)']
+2026-01-10 16:10:57 - autoposter - INFO - Content generated: Today's Crypto News: Analysis and Market Implications
+2026-01-10 16:10:57 - autoposter - INFO - Word count: 282
+2026-01-10 16:10:57 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 16:10:57 - autoposter - INFO - ------------------------------
+2026-01-10 16:10:57 - autoposter - INFO - Posting to WordPress: Today's Crypto News: Analysis and Market Implicati...
+2026-01-10 16:10:57 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1620336655055-bd...
+2026-01-10 16:10:58 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 16:11:05 - autoposter - INFO - Post created successfully: ID 848
+2026-01-10 16:11:05 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 16:11:05 - autoposter - INFO - ------------------------------
+2026-01-10 16:11:05 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 16:11:05 - autoposter - INFO -    Title: Today's Crypto News: Analysis and Market Implicati...
+2026-01-10 16:11:05 - autoposter - INFO -    Post ID: 848
+2026-01-10 16:11:05 - autoposter - INFO -    Status: draft
+2026-01-10 16:11:05 - autoposter - INFO - 
+============================================================
+2026-01-10 16:38:12 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:38:12 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:38:12 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:38:12 - autoposter - INFO - ============================================================
+2026-01-10 16:38:12 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:38:12 - autoposter - INFO - ============================================================
+2026-01-10 16:38:12 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:38:12 - autoposter - INFO - ------------------------------
+2026-01-10 16:38:12 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:38:15 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:38:17 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 16:38:18 - autoposter - INFO - Testing AI generation...
+2026-01-10 16:38:18 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 16:38:18 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 16:38:18 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:38:18 - autoposter - INFO - ✅ newsapi: Connected
+2026-01-10 16:38:18 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:38:18 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 16:38:18 - autoposter - INFO - ------------------------------
+2026-01-10 16:38:18 - autoposter - INFO - Generating daily content...
+2026-01-10 16:38:18 - autoposter - INFO - Analyzing market trends...
+2026-01-10 16:38:18 - autoposter - INFO - Collecting news...
+2026-01-10 16:38:19 - autoposter - INFO - Generating AI content...
+2026-01-10 16:38:19 - autoposter - INFO - Building post...
+2026-01-10 16:38:19 - autoposter - INFO - Content generated: Breaking Crypto News: Analysis and Trading Implications
+2026-01-10 16:38:19 - autoposter - INFO - Word count: 408
+2026-01-10 16:38:19 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 16:38:19 - autoposter - INFO - ------------------------------
+2026-01-10 16:38:19 - autoposter - INFO - Posting to WordPress: Breaking Crypto News: Analysis and Trading Implica...
+2026-01-10 16:38:19 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1620336655055-bd...
+2026-01-10 16:38:22 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 16:38:31 - autoposter - INFO - Post created successfully: ID 850
+2026-01-10 16:38:33 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 16:38:33 - autoposter - INFO - ------------------------------
+2026-01-10 16:38:33 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 16:38:33 - autoposter - INFO -    Title: Breaking Crypto News: Analysis and Trading Implica...
+2026-01-10 16:38:33 - autoposter - INFO -    Post ID: 850
+2026-01-10 16:38:33 - autoposter - INFO -    Status: publish
+2026-01-10 16:38:33 - autoposter - INFO - 
+============================================================
+2026-01-10 16:43:19 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:43:19 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:43:19 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:43:19 - autoposter - INFO - ============================================================
+2026-01-10 16:43:19 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:43:19 - autoposter - INFO - ============================================================
+2026-01-10 16:43:19 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:43:19 - autoposter - INFO - ------------------------------
+2026-01-10 16:43:19 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:43:21 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:43:24 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 16:43:25 - autoposter - INFO - Testing AI generation...
+2026-01-10 16:43:25 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 16:43:25 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 16:43:25 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:43:25 - autoposter - INFO - ✅ newsapi: Connected
+2026-01-10 16:43:25 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:43:25 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 16:43:25 - autoposter - INFO - ------------------------------
+2026-01-10 16:43:25 - autoposter - INFO - Generating daily content...
+2026-01-10 16:43:25 - autoposter - INFO - Analyzing market trends...
+2026-01-10 16:43:25 - autoposter - INFO - Collecting news...
+2026-01-10 16:43:26 - autoposter - INFO - Generating AI content...
+2026-01-10 16:43:26 - autoposter - INFO - Building post...
+2026-01-10 16:43:26 - autoposter - INFO - Content generated: Crypto Market Update: News Summary and Investor Insights
+2026-01-10 16:43:26 - autoposter - INFO - Word count: 400
+2026-01-10 16:43:26 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 16:43:26 - autoposter - INFO - ------------------------------
+2026-01-10 16:43:26 - autoposter - INFO - Posting to WordPress: Crypto Market Update: News Summary and Investor In...
+2026-01-10 16:43:26 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1620336655055-bd...
+2026-01-10 16:43:27 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 16:43:37 - autoposter - INFO - Post created successfully: ID 852
+2026-01-10 16:43:37 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 16:43:37 - autoposter - INFO - ------------------------------
+2026-01-10 16:43:37 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 16:43:37 - autoposter - INFO -    Title: Crypto Market Update: News Summary and Investor In...
+2026-01-10 16:43:37 - autoposter - INFO -    Post ID: 852
+2026-01-10 16:43:37 - autoposter - INFO -    Status: draft
+2026-01-10 16:43:37 - autoposter - INFO - 
+============================================================
+2026-01-10 16:50:49 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:50:49 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:50:49 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:50:49 - autoposter - INFO - ============================================================
+2026-01-10 16:50:49 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:50:49 - autoposter - INFO - ============================================================
+2026-01-10 16:50:49 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:50:49 - autoposter - INFO - ------------------------------
+2026-01-10 16:50:49 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:50:51 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:50:53 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 16:50:55 - autoposter - INFO - Testing AI generation...
+2026-01-10 16:50:55 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 16:50:55 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 16:50:55 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:50:55 - autoposter - INFO - ✅ newsapi: Connected
+2026-01-10 16:50:55 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:50:55 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 16:50:55 - autoposter - INFO - ------------------------------
+2026-01-10 16:50:55 - autoposter - INFO - Generating daily content...
+2026-01-10 16:50:55 - autoposter - INFO - Analyzing market trends...
+2026-01-10 16:50:55 - autoposter - INFO - Collecting news...
+2026-01-10 16:50:55 - autoposter - INFO - Generating AI content...
+2026-01-10 16:50:55 - autoposter - INFO - Building post...
+2026-01-10 16:50:55 - autoposter - INFO - Content generated: Crypto News Roundup: Market Analysis and Outlook
+2026-01-10 16:50:55 - autoposter - INFO - Word count: 400
+2026-01-10 16:50:55 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 16:50:55 - autoposter - INFO - ------------------------------
+2026-01-10 16:50:55 - autoposter - INFO - Posting to WordPress: Crypto News Roundup: Market Analysis and Outlook...
+2026-01-10 16:50:55 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1620336655055-bd...
+2026-01-10 16:50:56 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 16:51:06 - autoposter - INFO - Post created successfully: ID 853
+2026-01-10 16:51:06 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 16:51:06 - autoposter - INFO - ------------------------------
+2026-01-10 16:51:06 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 16:51:06 - autoposter - INFO -    Title: Crypto News Roundup: Market Analysis and Outlook...
+2026-01-10 16:51:06 - autoposter - INFO -    Post ID: 853
+2026-01-10 16:51:06 - autoposter - INFO -    Status: draft
+2026-01-10 16:51:06 - autoposter - INFO - 
+============================================================
+2026-01-10 16:56:07 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:56:07 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 16:56:07 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 16:56:07 - autoposter - INFO - ============================================================
+2026-01-10 16:56:07 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 16:56:07 - autoposter - INFO - ============================================================
+2026-01-10 16:56:07 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 16:56:07 - autoposter - INFO - ------------------------------
+2026-01-10 16:56:07 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 16:56:08 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 16:56:12 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 16:56:14 - autoposter - INFO - Testing AI generation...
+2026-01-10 16:56:14 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 16:56:14 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 16:56:14 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 16:56:14 - autoposter - INFO - ✅ newsapi: Connected
+2026-01-10 16:56:14 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 16:56:14 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 16:56:14 - autoposter - INFO - ------------------------------
+2026-01-10 16:56:14 - autoposter - INFO - Generating daily content...
+2026-01-10 16:56:14 - autoposter - INFO - Analyzing market trends...
+2026-01-10 16:56:15 - autoposter - INFO - Collecting news...
+2026-01-10 16:56:16 - autoposter - INFO - Generating AI content...
+2026-01-10 16:56:16 - autoposter - INFO - Building post...
+2026-01-10 16:56:16 - autoposter - INFO - Content generated: Today's Crypto News: Analysis and Market Implications
+2026-01-10 16:56:16 - autoposter - INFO - Word count: 390
+2026-01-10 16:56:16 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 16:56:16 - autoposter - INFO - ------------------------------
+2026-01-10 16:56:16 - autoposter - INFO - Posting to WordPress: Today's Crypto News: Analysis and Market Implicati...
+2026-01-10 16:56:17 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1516245834210-8f...
+2026-01-10 16:56:17 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 16:56:29 - autoposter - INFO - ✅ Post created successfully: ID 854
+2026-01-10 16:56:29 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 16:56:29 - autoposter - INFO - ------------------------------
+2026-01-10 16:56:29 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 16:56:29 - autoposter - INFO -    Title: Today's Crypto News: Analysis and Market Implicati...
+2026-01-10 16:56:29 - autoposter - INFO -    Post ID: 854
+2026-01-10 16:56:29 - autoposter - INFO -    Status: draft
+2026-01-10 16:56:29 - autoposter - INFO - 
+============================================================
+2026-01-10 17:00:03 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 17:00:03 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 17:00:03 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 17:00:03 - autoposter - INFO - ============================================================
+2026-01-10 17:00:03 - autoposter - INFO - CRYPTO AI AUTOMATOR - COMPLETE WORKFLOW
+2026-01-10 17:00:03 - autoposter - INFO - ============================================================
+2026-01-10 17:00:03 - autoposter - INFO - 
+1. TESTING CONNECTIONS
+2026-01-10 17:00:03 - autoposter - INFO - ------------------------------
+2026-01-10 17:00:03 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 17:00:04 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 17:00:07 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 17:00:09 - autoposter - INFO - Testing AI generation...
+2026-01-10 17:00:09 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 17:00:09 - autoposter - INFO - ✅ wordpress: Connected
+2026-01-10 17:00:09 - autoposter - INFO - ✅ coingecko: Connected
+2026-01-10 17:00:09 - autoposter - INFO - ✅ newsapi: Connected
+2026-01-10 17:00:09 - autoposter - INFO - ❌ ai_generation: Failed
+2026-01-10 17:00:09 - autoposter - INFO - 
+2. GENERATING CONTENT
+2026-01-10 17:00:09 - autoposter - INFO - ------------------------------
+2026-01-10 17:00:09 - autoposter - INFO - Generating daily content...
+2026-01-10 17:00:09 - autoposter - INFO - Analyzing market trends...
+2026-01-10 17:00:09 - autoposter - INFO - Collecting news...
+2026-01-10 17:00:09 - autoposter - INFO - Generating AI content...
+2026-01-10 17:00:09 - autoposter - INFO - Building post...
+2026-01-10 17:00:09 - autoposter - INFO - Content generated: Crypto News Digest: Key Developments and Market Impact
+2026-01-10 17:00:09 - autoposter - INFO - Word count: 390
+2026-01-10 17:00:09 - autoposter - INFO - 
+3. POSTING TO WORDPRESS
+2026-01-10 17:00:09 - autoposter - INFO - ------------------------------
+2026-01-10 17:00:09 - autoposter - INFO - Posting to WordPress: Crypto News Digest: Key Developments and Market Im...
+2026-01-10 17:00:09 - autoposter - INFO - Uploading featured image: https://images.unsplash.com/photo-1516245834210-8f...
+2026-01-10 17:00:10 - autoposter - WARNING - Failed to upload featured image
+2026-01-10 17:00:21 - autoposter - INFO - Post created successfully: ID 856
+2026-01-10 17:00:23 - autoposter - INFO - 
+4. WORKFLOW SUMMARY
+2026-01-10 17:00:23 - autoposter - INFO - ------------------------------
+2026-01-10 17:00:23 - autoposter - INFO - ✅ WORKFLOW COMPLETED SUCCESSFULLY
+2026-01-10 17:00:23 - autoposter - INFO -    Title: Crypto News Digest: Key Developments and Market Im...
+2026-01-10 17:00:23 - autoposter - INFO -    Post ID: 856
+2026-01-10 17:00:23 - autoposter - INFO -    Status: publish
+2026-01-10 17:00:23 - autoposter - INFO - 
+============================================================
+2026-01-10 19:13:56 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 19:13:56 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 19:13:56 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 19:13:56 - autoposter - INFO - Testing WordPress connection...
+2026-01-10 19:14:00 - autoposter - INFO - Testing Coingecko API...
+2026-01-10 19:14:08 - autoposter - INFO - Testing NewsAPI...
+2026-01-10 19:14:09 - autoposter - INFO - Testing AI generation...
+2026-01-10 19:14:09 - autoposter - ERROR - AI generation test failed: 'str' object has no attribute 'lower()'
+2026-01-10 19:14:09 - autoposter - INFO - Testing Image Generator...
+2026-01-10 19:14:09 - autoposter - INFO - Image Generator available
+2026-01-10 23:37:02 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:37:02 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:37:02 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 23:37:02 - autoposter - INFO - Posting to WordPress: Bitcoin Technical Analysis: Current Trends and Pre...
+2026-01-10 23:37:08 - autoposter - ERROR - Failed to create WordPress post
+2026-01-10 23:44:28 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:44:28 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:44:28 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 23:44:28 - autoposter - INFO - Posting to WordPress: Market Consolidation: What to Expect Next...
+2026-01-10 23:44:35 - autoposter - ERROR - Failed to create WordPress post
+2026-01-10 23:57:05 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:57:05 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-10 23:57:05 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-10 23:57:05 - autoposter - INFO - Posting to WordPress: Optimistic Outlook: Crypto Market Analysis...
+2026-01-10 23:57:12 - autoposter - ERROR - Failed to create WordPress post
+2026-01-11 00:19:49 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 00:19:49 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 00:19:49 - autoposter - INFO - AutoPoster initialized successfully
+2026-01-11 00:19:49 - autoposter - INFO - Posting to WordPress: Rising Markets: Top Picks for Growth...
+2026-01-11 00:19:56 - autoposter - ERROR - Failed to create WordPress post
+2026-01-11 00:34:03 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 00:34:03 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 00:34:03 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 00:34:05 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 00:34:12 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 00:34:13 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 00:34:15 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:47:51 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:47:51 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:47:51 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:49:44 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:52:29 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:52:29 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:52:29 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:52:36 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:53:47 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'
+2026-01-11 13:54:20 - crypto_ai_automator - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:54:20 - autoposter - INFO - Logger initialized. Log file: /Users/sam/Documents/SAM Task/Python Projects/20.Flask/crypto_ai_automator/logs/crypto_automator.log
+2026-01-11 13:54:20 - autoposter - ERROR - Failed to initialize AutoPoster: WordPressPoster.__init__() missing 2 required positional arguments: 'username' and 'password'

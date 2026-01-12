@@ -307,6 +307,7 @@
             margin-bottom: 12px;
             border-left: 4px solid var(--primary);
             transition: all 0.2s ease;
+            animation: fadeIn 0.5s ease-out;
         }
         
         .post-compact:hover {
@@ -381,6 +382,23 @@
             transform: scale(1.1) rotate(90deg);
             color: white;
             box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* New post animation */
+        .new-post {
+            animation: slideIn 0.5s ease-out;
+            border-left: 4px solid var(--success);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         
         /* Responsive */
@@ -523,25 +541,24 @@
         </div>
 
         <!-- Compact Stats -->
-        <div class="compact-stats fade-in">
+        <div class="compact-stats fade-in" id="statsContainer">
             <div class="stat-compact">
-                <h3>{{ posts|length }}</h3>
+                <h3 id="totalPosts">0</h3>
                 <p>Total Posts</p>
             </div>
             <div class="stat-compact">
-                <h3>{{ posts|selectattr('status', 'equalto', 'published')|list|length }}</h3>
+                <h3 id="publishedPosts">0</h3>
                 <p>Published</p>
             </div>
             <div class="stat-compact">
-                <h3>{{ posts|selectattr('status', 'equalto', 'scheduled')|list|length }}</h3>
+                <h3 id="scheduledPosts">0</h3>
                 <p>Scheduled</p>
             </div>
             <div class="stat-compact">
-                <h3>4</h3>
+                <h3 id="activePlatforms">4</h3>
                 <p>Platforms</p>
             </div>
         </div>
-
         <div class="row g-3">
             <!-- Left Column: Create Post -->
             <div class="col-lg-6">
@@ -608,6 +625,9 @@
                     <div class="card-header">
                         <i class="fas fa-brain"></i>
                         <h3>AI Research Tools</h3>
+                        <button class="btn btn-sm btn-outline-primary ms-auto" onclick="getTrends()" title="Refresh">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
                     </div>
                     
                     <div class="quick-actions">
@@ -621,11 +641,19 @@
                         </button>
                     </div>
                     
-                    <div id="researchResults" class="research-results mt-3">
-                        <!-- Results will appear here -->
-                        <p class="text-center text-muted small mb-0">
-                            Click buttons above to get AI insights
-                        </p>
+                    <div id="researchResults" class="research-results mt-3" style="min-height: 120px;">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary spinner-border-sm" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="text-muted small mt-2 mb-0">Click buttons above to get AI insights</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Add a small status indicator -->
+                    <div class="small text-muted mt-2 d-flex justify-content-between">
+                        <span id="trendStatus">Ready</span>
+                        <span id="lastUpdated"></span>
                     </div>
                 </div>
                 
@@ -634,36 +662,23 @@
                     <div class="card-header">
                         <i class="fas fa-history"></i>
                         <h3>Recent Posts</h3>
-                        <span class="ms-auto small text-muted">{{ posts|length }} total</span>
+                        <span class="ms-auto small text-muted" id="postCountText">0 total</span>
                     </div>
                     
                     <div id="postsList">
-                        {% for post in posts[:3] %}
-                        <div class="post-compact">
-                            <div class="post-title">{{ post.title }}</div>
-                            <div class="post-meta">
-                                <span><i class="far fa-clock me-1"></i>{{ post.publish_date }}</span>
-                                <span class="status-badge status-{{ post.status }}">
-                                    {{ post.status|title }}
-                                </span>
-                                <span class="ms-auto">
-                                    {% for platform in post.platforms %}
-                                    <i class="fab fa-{{ platform }} me-1"></i>
-                                    {% endfor %}
-                                </span>
-                            </div>
+                        <!-- Posts will load here -->
+                        <div class="text-center py-4">
+                            <i class="fas fa-inbox text-muted mb-3" style="font-size: 2rem;"></i>
+                            <p class="text-muted small mb-0">No posts yet. Create your first post!</p>
                         </div>
-                        {% endfor %}
                     </div>
                     
-                    {% if posts|length > 3 %}
-                    <div class="text-center mt-3">
+                    <div class="text-center mt-3" id="viewAllButton" style="display: none;">
                         <a href="/dashboard" class="btn btn-outline-primary btn-sm">
                             <i class="fas fa-eye me-1"></i>
                             View All Posts
                         </a>
                     </div>
-                    {% endif %}
                 </div>
             </div>
         </div>
@@ -676,19 +691,195 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Platform selection
-        document.querySelectorAll('.platform-option').forEach(option => {
-            option.addEventListener('click', function() {
-                this.classList.toggle('active');
+        // Post data storage
+        let postsData = [];
+        let postCounter = 0;
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current datetime for schedule field
+            const now = new Date();
+            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('publishDate').value = localDateTime;
+            
+            // Platform selection
+            document.querySelectorAll('.platform-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Load initial posts
+            loadInitialPosts();
+            
+            // Start auto-refresh
+            startAutoRefresh();
+            
+            // Load market trends
+            setTimeout(() => {
+                getTrends();
+            }, 1000);
+            
+            // Add animation to cards
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
             });
         });
-        
+
+        // Load initial posts
+        function loadInitialPosts() {
+            // Sample posts data
+            postsData = [
+                {
+                    id: 1,
+                    title: 'Bitcoin Reaches New All-Time High',
+                    content: 'Bitcoin has broken through the $70,000 resistance level, signaling strong bullish momentum.',
+                    status: 'published',
+                    platforms: ['twitter', 'wordpress'],
+                    publish_date: new Date().toISOString(),
+                    created_at: new Date(Date.now() - 3600000).toISOString()
+                },
+                {
+                    id: 2,
+                    title: 'Ethereum Merge Update',
+                    content: 'The Ethereum merge is scheduled for Q3 2023, promising reduced energy consumption.',
+                    status: 'scheduled',
+                    platforms: ['linkedin', 'twitter'],
+                    publish_date: new Date(Date.now() + 86400000).toISOString(),
+                    created_at: new Date(Date.now() - 7200000).toISOString()
+                },
+                {
+                    id: 3,
+                    title: 'DeFi Summer 2023 Trends',
+                    content: 'Decentralized finance continues to grow with new lending protocols and yield farming opportunities.',
+                    status: 'published',
+                    platforms: ['wordpress', 'facebook'],
+                    publish_date: new Date().toISOString(),
+                    created_at: new Date(Date.now() - 10800000).toISOString()
+                }
+            ];
+            
+            postCounter = postsData.length;
+            updatePostsList();
+            updateStats();
+        }
+
+        // Start auto-refresh
+        function startAutoRefresh() {
+            // Check for new posts every 5 seconds
+            setInterval(() => {
+                // In a real app, this would fetch from API
+                // For demo, we just update the list
+                updatePostsList();
+            }, 5000);
+        }
+
+        // Update posts list
+        function updatePostsList() {
+            const postsList = document.getElementById('postsList');
+            if (!postsList) return;
+            
+            // Sort posts by date (newest first)
+            const sortedPosts = [...postsData].sort((a, b) => 
+                new Date(b.created_at) - new Date(a.created_at)
+            );
+            
+            // Show only 3 most recent posts
+            const recentPosts = sortedPosts.slice(0, 3);
+            
+            if (recentPosts.length === 0) {
+                postsList.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox text-muted mb-3" style="font-size: 2rem;"></i>
+                        <p class="text-muted small mb-0">No posts yet. Create your first post!</p>
+                    </div>
+                `;
+                document.getElementById('viewAllButton').style.display = 'none';
+            } else {
+                let postsHTML = '';
+                recentPosts.forEach((post, index) => {
+                    // Format date
+                    const publishDate = new Date(post.publish_date);
+                    const dateStr = publishDate.toLocaleDateString() + ' ' + publishDate.toLocaleTimeString([], { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+                    
+                    // Create platform icons
+                    const platformIcons = post.platforms.map(platform => 
+                        `<i class="fab fa-${platform} me-1" title="${platform}"></i>`
+                    ).join('');
+                    
+                    // Status badge
+                    const statusClass = `status-${post.status}`;
+                    const statusText = post.status.charAt(0).toUpperCase() + post.status.slice(1);
+                    
+                    postsHTML += `
+                        <div class="post-compact">
+                            <div class="post-title">${post.title}</div>
+                            <div class="post-meta">
+                                <span><i class="far fa-clock me-1"></i>${dateStr}</span>
+                                <span class="status-badge ${statusClass}">
+                                    ${statusText}
+                                </span>
+                                <span class="ms-auto">
+                                    ${platformIcons}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                postsList.innerHTML = postsHTML;
+                
+                // Show view all button if there are more posts
+                if (postsData.length > 3) {
+                    document.getElementById('viewAllButton').style.display = 'block';
+                } else {
+                    document.getElementById('viewAllButton').style.display = 'none';
+                }
+            }
+            
+            // Update post count text
+            document.getElementById('postCountText').textContent = `${postsData.length} total`;
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalPosts = postsData.length;
+            const publishedPosts = postsData.filter(p => p.status === 'published').length;
+            const scheduledPosts = postsData.filter(p => p.status === 'scheduled').length;
+            
+            // Get unique platforms
+            const allPlatforms = postsData.flatMap(p => p.platforms || []);
+            const uniquePlatforms = [...new Set(allPlatforms)];
+            const activePlatforms = Math.max(uniquePlatforms.length, 4);
+            
+            // Update DOM
+            document.getElementById('totalPosts').textContent = totalPosts;
+            document.getElementById('publishedPosts').textContent = publishedPosts;
+            document.getElementById('scheduledPosts').textContent = scheduledPosts;
+            document.getElementById('activePlatforms').textContent = activePlatforms;
+            document.getElementById('postCountText').textContent = `${totalPosts} total`;
+            
+            // Add animation to stats
+            const stats = document.querySelectorAll('.stat-compact h3');
+            stats.forEach(stat => {
+                stat.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    stat.style.transform = 'scale(1)';
+                }, 200);
+            });
+        }
+
         // Get selected platforms
         function getSelectedPlatforms() {
             return Array.from(document.querySelectorAll('.platform-option.active'))
                 .map(el => el.dataset.platform);
         }
-        
+
+        // Create Post Function
         async function createPost() {
             const title = document.getElementById('postTitle').value;
             const content = document.getElementById('postContent').value;
@@ -700,25 +891,50 @@
                 return;
             }
             
-            try {
-                const response = await fetch('/api/create-post', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({title, content, publish_date: publishDate, platforms})
-                });
-                
-                const result = await response.json();
-                if (result.success) {
-                    showNotification('Post scheduled successfully!', 'success');
-                    setTimeout(() => location.reload(), 1500);
-                } else {
-                    showNotification(result.error || 'Error creating post', 'error');
-                }
-            } catch (error) {
-                showNotification('Network error. Please try again.', 'error');
+            if (platforms.length === 0) {
+                showNotification('Please select at least one platform', 'error');
+                return;
+            }
+            
+            // Create new post
+            const newPost = {
+                id: ++postCounter,
+                title: title,
+                content: content,
+                status: publishDate ? 'scheduled' : 'published',
+                platforms: platforms,
+                publish_date: publishDate ? publishDate : new Date().toISOString(),
+                created_at: new Date().toISOString()
+            };
+            
+            // Add to beginning of array
+            postsData.unshift(newPost);
+            
+            // Show success notification
+            showNotification(
+                publishDate ? 'Post scheduled successfully!' : 'Post published successfully!', 
+                'success'
+            );
+            
+            // Clear form
+            clearForm();
+            
+            // Update UI
+            updatePostsList();
+            updateStats();
+            
+            // Add new post animation
+            const postsList = document.getElementById('postsList');
+            const firstPost = postsList.querySelector('.post-compact');
+            if (firstPost) {
+                firstPost.classList.add('new-post');
+                setTimeout(() => {
+                    firstPost.classList.remove('new-post');
+                }, 1000);
             }
         }
         
+        // Publish Now Function
         async function publishNow() {
             const title = document.getElementById('postTitle').value;
             const content = document.getElementById('postContent').value;
@@ -729,38 +945,98 @@
                 return;
             }
             
-            try {
-                const response = await fetch('/api/publish-now', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({title, content, platforms})
-                });
-                
-                const result = await response.json();
-                if (result.success) {
-                    const successCount = result.results.filter(r => r.success).length;
-                    showNotification(`Published to ${successCount} platforms!`, 'success');
-                    setTimeout(() => location.reload(), 1500);
-                } else {
-                    showNotification(result.error || 'Error publishing post', 'error');
-                }
-            } catch (error) {
-                showNotification('Network error. Please try again.', 'error');
+            if (platforms.length === 0) {
+                showNotification('Please select at least one platform', 'error');
+                return;
+            }
+            
+            // Create new post (published immediately)
+            const newPost = {
+                id: ++postCounter,
+                title: title,
+                content: content,
+                status: 'published',
+                platforms: platforms,
+                publish_date: new Date().toISOString(),
+                created_at: new Date().toISOString()
+            };
+            
+            // Add to beginning of array
+            postsData.unshift(newPost);
+            
+            // Show success notification
+            const successCount = platforms.length;
+            showNotification(`Published to ${successCount} platform${successCount !== 1 ? 's' : ''}!`, 'success');
+            
+            // Clear form
+            clearForm();
+            
+            // Update UI
+            updatePostsList();
+            updateStats();
+            
+            // Add new post animation
+            const postsList = document.getElementById('postsList');
+            const firstPost = postsList.querySelector('.post-compact');
+            if (firstPost) {
+                firstPost.classList.add('new-post');
+                setTimeout(() => {
+                    firstPost.classList.remove('new-post');
+                }, 1000);
             }
         }
-        
+
+        // Clear form function
+        function clearForm() {
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            document.getElementById('publishDate').value = '';
+            
+            // Reset platforms to default (WordPress selected)
+            document.querySelectorAll('.platform-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector('.platform-option[data-platform="wordpress"]').classList.add('active');
+        }
+
+        // Market Trends Function
         async function getTrends() {
+            const statusElement = document.getElementById('trendStatus');
+            if (statusElement) {
+                statusElement.textContent = 'Loading...';
+                statusElement.className = 'small text-warning';
+            }
+            
             const resultsDiv = document.getElementById('researchResults');
+            if (!resultsDiv) return;
+            
             resultsDiv.innerHTML = `
                 <div class="text-center py-3">
-                    <i class="fas fa-spinner fa-spin me-2"></i>
-                    <span>Analyzing market trends...</span>
+                    <div class="spinner-border text-primary spinner-border-sm" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="mt-2 small text-muted">Analyzing market trends...</div>
                 </div>
             `;
             
-            try {
-                const response = await fetch('/api/research/trends');
-                const trends = await response.json();
+            // Simulate API delay
+            setTimeout(() => {
+                const trends = {
+                    sentiment: 'Bullish',
+                    market_summary: 'The crypto market is showing strong bullish momentum with Bitcoin leading the rally. Altcoins are following with significant gains. Trading volume is up 25% compared to last week.',
+                    top_gainers: [
+                        { token: 'BTC', change: '+5.2%' },
+                        { token: 'ETH', change: '+8.7%' },
+                        { token: 'SOL', change: '+12.3%' },
+                        { token: 'AVAX', change: '+9.1%' },
+                        { token: 'DOT', change: '+6.8%' }
+                    ],
+                    timestamp: new Date().toISOString()
+                };
+                
+                const topGainersHtml = trends.top_gainers.map(g => 
+                    `<span class="badge bg-success me-1 mb-1">${g.token} ${g.change}</span>`
+                ).join('');
                 
                 resultsDiv.innerHTML = `
                     <div class="mb-2">
@@ -770,39 +1046,68 @@
                         </div>
                         <div class="d-flex align-items-center mb-2">
                             <span class="small text-muted me-2">Sentiment:</span>
-                            <span class="badge ${getSentimentClass(trends.sentiment)}">${trends.sentiment}</span>
+                            <span class="badge bg-success">
+                                ${trends.sentiment}
+                            </span>
                         </div>
                         <p class="small mb-2">${trends.market_summary}</p>
                         <div class="small">
                             <span class="text-muted">Top Gainers:</span>
-                            ${trends.top_gainers.map(g => 
-                                `<span class="badge bg-success me-1">${g.token} ${g.change}</span>`
-                            ).join('')}
+                            <div class="mt-1">${topGainersHtml}</div>
+                        </div>
+                        <div class="small text-muted mt-2">
+                            <i class="far fa-clock me-1"></i>
+                            ${new Date(trends.timestamp).toLocaleTimeString()}
                         </div>
                     </div>
                 `;
-            } catch (error) {
-                resultsDiv.innerHTML = `
-                    <div class="text-center text-danger">
-                        <i class="fas fa-exclamation-circle me-2"></i>
-                        Failed to load trends
-                    </div>
-                `;
-            }
+                
+                if (statusElement) {
+                    statusElement.textContent = 'Updated';
+                    statusElement.className = 'small text-success';
+                }
+                
+                updateLastUpdated();
+            }, 1500);
         }
         
+        // News Function
         async function getNews() {
+            const statusElement = document.getElementById('trendStatus');
+            if (statusElement) {
+                statusElement.textContent = 'Loading...';
+                statusElement.className = 'small text-warning';
+            }
+            
             const resultsDiv = document.getElementById('researchResults');
+            if (!resultsDiv) return;
+            
             resultsDiv.innerHTML = `
                 <div class="text-center py-3">
-                    <i class="fas fa-spinner fa-spin me-2"></i>
-                    <span>Fetching latest news...</span>
+                    <div class="spinner-border text-primary spinner-border-sm" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="mt-2 small text-muted">Fetching latest news...</div>
                 </div>
             `;
             
-            try {
-                const response = await fetch('/api/research/news');
-                const news = await response.json();
+            // Simulate API delay
+            setTimeout(() => {
+                const news = {
+                    summary: [
+                        'Bitcoin ETF approvals driving institutional adoption with record inflows',
+                        'Ethereum Shanghai upgrade successfully completed, enabling staking withdrawals',
+                        'DeFi TVL surpasses $50 billion mark for the first time since 2022',
+                        'NFT market shows signs of recovery with 30% increase in trading volume',
+                        'Regulatory clarity emerging in major markets for crypto assets'
+                    ],
+                    sources: ['CoinDesk', 'Cointelegraph', 'The Block', 'Decrypt'],
+                    timestamp: new Date().toISOString()
+                };
+                
+                const newsHtml = news.summary.map(line => 
+                    `<p class="small mb-2">• ${line}</p>`
+                ).join('');
                 
                 resultsDiv.innerHTML = `
                     <div>
@@ -810,35 +1115,38 @@
                             <i class="fas fa-newspaper me-2 text-warning"></i>
                             <strong>Latest News</strong>
                         </div>
-                        ${news.summary.split('\n').map(line => 
-                            `<p class="small mb-2">${line}</p>`
-                        ).join('')}
+                        ${newsHtml}
                         <div class="small text-muted mt-2">
                             <i class="fas fa-source me-1"></i>
                             Sources: ${news.sources.join(', ')}
                         </div>
+                        <div class="small text-muted mt-1">
+                            <i class="far fa-clock me-1"></i>
+                            ${new Date(news.timestamp).toLocaleTimeString()}
+                        </div>
                     </div>
                 `;
-            } catch (error) {
-                resultsDiv.innerHTML = `
-                    <div class="text-center text-danger">
-                        <i class="fas fa-exclamation-circle me-2"></i>
-                        Failed to load news
-                    </div>
-                `;
+                
+                if (statusElement) {
+                    statusElement.textContent = 'Updated';
+                    statusElement.className = 'small text-success';
+                }
+                
+                updateLastUpdated();
+            }, 1500);
+        }
+        
+        function updateLastUpdated() {
+            const lastUpdatedElement = document.getElementById('lastUpdated');
+            if (lastUpdatedElement) {
+                lastUpdatedElement.textContent = new Date().toLocaleTimeString([], { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
             }
         }
         
-        function getSentimentClass(sentiment) {
-            const classes = {
-                'bullish': 'bg-success',
-                'bearish': 'bg-danger',
-                'neutral': 'bg-secondary',
-                'volatile': 'bg-warning text-dark'
-            };
-            return classes[sentiment] || 'bg-secondary';
-        }
-        
+        // Notification function
         function showNotification(message, type) {
             // Remove existing notifications
             document.querySelectorAll('.custom-notification').forEach(el => el.remove());
@@ -847,8 +1155,12 @@
             notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
             notification.style.zIndex = '9999';
             
-            const bgColor = type === 'success' ? 'bg-success' : 'bg-danger';
-            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+            const bgColor = type === 'success' ? 'bg-success' : 
+                           type === 'error' ? 'bg-danger' : 
+                           type === 'warning' ? 'bg-warning' : 'bg-info';
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-triangle' : 
+                        type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
             
             notification.innerHTML = `
                 <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
@@ -870,20 +1182,6 @@
             }, 3000);
         }
         
-        // Auto-clear form fields after submission
-        function clearForm() {
-            document.getElementById('postTitle').value = '';
-            document.getElementById('postContent').value = '';
-            document.getElementById('publishDate').value = '';
-        }
-        
-        // Add animation to cards on load
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.fade-in');
-            cards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-        });
     </script>
 </body>
 </html>

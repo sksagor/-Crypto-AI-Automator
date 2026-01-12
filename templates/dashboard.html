@@ -539,6 +539,78 @@
         .action-item i {
             color: var(--primary);
         }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.success {
+            background: var(--success);
+            border: 2px solid #a7f3d0;
+        }
+        
+        .notification.error {
+            background: var(--danger);
+            border: 2px solid #fca5a5;
+        }
+        
+        .notification.info {
+            background: var(--primary);
+            border: 2px solid #93c5fd;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
     </style>
 </head>
 <body>
@@ -583,6 +655,12 @@
         </div>
     </nav>
 
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div style="font-weight: 600;">Loading...</div>
+    </div>
+
     <div class="main-container">
         <!-- Dashboard Header -->
         <div class="dashboard-header fade-in">
@@ -595,7 +673,7 @@
                     <i class="fas fa-plus"></i>
                     New Post
                 </a>
-                <button class="btn btn-outline-compact btn-compact" onclick="refreshData()">
+                <button class="btn btn-outline-compact btn-compact" onclick="refreshDashboard()">
                     <i class="fas fa-sync-alt"></i>
                     Refresh
                 </button>
@@ -608,46 +686,46 @@
                 <i class="fas fa-edit"></i>
                 <span>Create Post</span>
             </a>
-            <a href="/analytics" class="action-item">
-                <i class="fas fa-chart-line"></i>
-                <span>View Analytics</span>
-            </a>
             <a href="#" class="action-item" onclick="exportData()">
                 <i class="fas fa-download"></i>
                 <span>Export Data</span>
             </a>
-            <a href="#" class="action-item" onclick="bulkActions()">
-                <i class="fas fa-cogs"></i>
-                <span>Bulk Actions</span>
+            <a href="#" class="action-item" onclick="clearAllData()">
+                <i class="fas fa-trash-alt"></i>
+                <span>Clear All</span>
+            </a>
+            <a href="#" class="action-item" onclick="showHelp()">
+                <i class="fas fa-question-circle"></i>
+                <span>Help</span>
             </a>
         </div>
 
         <!-- Stats Grid -->
         <div class="stats-grid fade-in">
             <div class="stat-item">
-                <div class="stat-value total">{{ posts|length }}</div>
+                <div class="stat-value total" id="totalPosts">0</div>
                 <div class="stat-label">Total Posts</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value published">{{ posts|selectattr('status', 'equalto', 'published')|list|length }}</div>
+                <div class="stat-value published" id="publishedPosts">0</div>
                 <div class="stat-label">Published</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value scheduled">{{ posts|selectattr('status', 'equalto', 'scheduled')|list|length }}</div>
+                <div class="stat-value scheduled" id="scheduledPosts">0</div>
                 <div class="stat-label">Scheduled</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value draft">{{ posts|selectattr('status', 'equalto', 'draft')|list|length }}</div>
+                <div class="stat-value draft" id="draftPosts">0</div>
                 <div class="stat-label">Drafts</div>
             </div>
         </div>
 
         <!-- Filters -->
         <div class="filters-bar fade-in">
-            <button class="filter-btn active" data-filter="all">All Posts</button>
-            <button class="filter-btn" data-filter="published">Published</button>
-            <button class="filter-btn" data-filter="scheduled">Scheduled</button>
-            <button class="filter-btn" data-filter="draft">Drafts</button>
+            <button class="filter-btn active" onclick="filterPosts('all')">All Posts</button>
+            <button class="filter-btn" onclick="filterPosts('published')">Published</button>
+            <button class="filter-btn" onclick="filterPosts('scheduled')">Scheduled</button>
+            <button class="filter-btn" onclick="filterPosts('draft')">Drafts</button>
         </div>
 
         <!-- Posts Container -->
@@ -655,280 +733,463 @@
             <div class="posts-header">
                 <h2>
                     <i class="fas fa-newspaper"></i>
-                    All Content Posts
+                    Content Posts
                 </h2>
-                <div class="posts-count">
-                    {{ posts|length }} posts
-                </div>
+                <div class="posts-count" id="postsCount">0 posts</div>
             </div>
 
-            {% if posts|length > 0 %}
             <div class="posts-grid" id="postsGrid">
-                {% for post in posts %}
-                <div class="post-card-compact" data-status="{{ post.status }}">
-                    <div class="post-header">
-                        <div class="post-title">{{ post.title }}</div>
-                        <span class="post-status status-{{ post.status }}">
-                            {{ post.status|title }}
-                        </span>
-                    </div>
-                    
-                    <div class="post-meta">
-                        <span><i class="far fa-clock me-1"></i>{{ post.publish_date }}</span>
-                        <span><i class="fas fa-hashtag me-1"></i>ID: {{ post.id }}</span>
-                    </div>
-                    
-                    <div class="post-platforms">
-                        {% for platform in post.platforms %}
-                        <span class="platform-tag">
-                            <i class="fab fa-{{ platform }}"></i>
-                            {{ platform|title }}
-                        </span>
-                        {% endfor %}
-                    </div>
-                    
-                    <div class="post-footer">
-                        <div class="post-id">Created: {{ post.created_at[:10] if post.created_at else 'N/A' }}</div>
-                        <div class="post-actions">
-                            <button class="btn-icon btn-edit" onclick="editPost({{ post.id }})" title="Edit">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn-icon btn-delete" onclick="deletePost({{ post.id }})" title="Delete">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
+                <!-- Posts will be loaded dynamically -->
             </div>
-            {% else %}
-            <div class="empty-state">
+
+            <!-- Empty State (initially shown) -->
+            <div id="emptyState" class="empty-state">
                 <i class="fas fa-inbox"></i>
                 <h3>No posts yet</h3>
                 <p>Start creating content to manage your crypto posts across platforms.</p>
                 <a href="/create-post" class="btn btn-primary-compact btn-compact">
-                    <i class="fas fa-plus me-2"></i>
+                    <i class="fas fa-plus"></i>
                     Create First Post
                 </a>
             </div>
-            {% endif %}
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Filter posts by status
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Update active button
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                
-                const filter = this.dataset.filter;
-                const posts = document.querySelectorAll('.post-card-compact');
-                
-                posts.forEach(post => {
-                    if (filter === 'all' || post.dataset.status === filter) {
-                        post.style.display = 'block';
-                        setTimeout(() => {
-                            post.style.opacity = '1';
-                            post.style.transform = 'translateY(0)';
-                        }, 10);
-                    } else {
-                        post.style.opacity = '0';
-                        post.style.transform = 'translateY(10px)';
-                        setTimeout(() => {
-                            post.style.display = 'none';
-                        }, 200);
-                    }
-                });
-                
-                // Update count
-                const visibleCount = document.querySelectorAll(`.post-card-compact${filter === 'all' ? '' : `[data-status="${filter}"]`}`).length;
-                document.querySelector('.posts-count').textContent = `${visibleCount} posts`;
-            });
+        // ========== GLOBAL VARIABLES ==========
+        let allPosts = [];
+        let currentFilter = 'all';
+        
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loaded - Modern Design');
+            loadPosts();
+            
+            // Auto-refresh every 30 seconds
+            setInterval(loadPosts, 30000);
+            
+            // Check for URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('refresh')) {
+                setTimeout(refreshDashboard, 500);
+            }
         });
         
-        function editPost(postId) {
-            // In a real implementation, this would open a modal or redirect to edit page
-            showNotification(`Editing post #${postId}`, 'info');
+        // ========== POST MANAGEMENT FUNCTIONS ==========
+        function loadPosts() {
+            console.log('Loading posts from localStorage...');
             
-            // For demo purposes, we'll just highlight the post
-            const postCard = document.querySelector(`.post-card-compact .post-footer .btn-edit[onclick="editPost(${postId})"]`)?.closest('.post-card-compact');
-            if (postCard) {
-                postCard.style.borderColor = 'var(--primary)';
-                postCard.style.boxShadow = '0 0 0 3px rgba(99, 102, 241, 0.2)';
-                setTimeout(() => {
-                    postCard.style.borderColor = '';
-                    postCard.style.boxShadow = '';
-                }, 2000);
+            // Show loading
+            showLoading(true);
+            
+            try {
+                // Load all posts from localStorage
+                const postsData = localStorage.getItem('allPosts');
+                allPosts = postsData ? JSON.parse(postsData) : [];
+                
+                // Sort posts by creation date (newest first)
+                allPosts.sort((a, b) => {
+                    const dateA = new Date(a.createdAt || a.savedAt || a.publishedAt || a.scheduledAt || 0);
+                    const dateB = new Date(b.createdAt || b.savedAt || b.publishedAt || b.scheduledAt || 0);
+                    return dateB - dateA;
+                });
+                
+                console.log(`Loaded ${allPosts.length} posts`);
+                
+                // Update statistics
+                updateStatistics();
+                
+                // Render posts based on current filter
+                renderPosts();
+                
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                showNotification('Error loading posts: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
             }
         }
         
-        async function deletePost(postId) {
-            if (confirm(`Are you sure you want to delete post #${postId}? This action cannot be undone.`)) {
-                try {
-                    // Show loading state
-                    const deleteBtn = document.querySelector(`.post-card-compact .post-footer .btn-delete[onclick="deletePost(${postId})"]`);
-                    if (deleteBtn) {
-                        deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                        deleteBtn.disabled = true;
+        function updateStatistics() {
+            // Calculate statistics
+            const total = allPosts.length;
+            const published = allPosts.filter(post => post.type === 'published').length;
+            const scheduled = allPosts.filter(post => post.type === 'scheduled').length;
+            const drafts = allPosts.filter(post => post.type === 'draft').length;
+            
+            // Update stats cards
+            document.getElementById('totalPosts').textContent = total;
+            document.getElementById('publishedPosts').textContent = published;
+            document.getElementById('scheduledPosts').textContent = scheduled;
+            document.getElementById('draftPosts').textContent = drafts;
+            
+            console.log(`Stats updated - Total: ${total}, Published: ${published}, Scheduled: ${scheduled}, Drafts: ${drafts}`);
+        }
+        
+        function renderPosts() {
+            const container = document.getElementById('postsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Filter posts based on current filter
+            let filteredPosts = allPosts;
+            if (currentFilter !== 'all') {
+                filteredPosts = allPosts.filter(post => post.type === currentFilter);
+            }
+            
+            // Update posts count
+            document.getElementById('postsCount').textContent = `${filteredPosts.length} posts`;
+            
+            if (filteredPosts.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Render posts
+            let html = '';
+            filteredPosts.forEach((post, index) => {
+                // Determine status class and text
+                let statusClass = '';
+                let statusText = '';
+                switch(post.type) {
+                    case 'published':
+                        statusClass = 'status-published';
+                        statusText = 'Published';
+                        break;
+                    case 'scheduled':
+                        statusClass = 'status-scheduled';
+                        statusText = 'Scheduled';
+                        break;
+                    case 'draft':
+                        statusClass = 'status-draft';
+                        statusText = 'Draft';
+                        break;
+                }
+                
+                // Format date
+                const date = post.publishedAt || post.scheduledAt || post.savedAt || post.createdAt;
+                const formattedDate = formatDate(date);
+                
+                // Get platforms
+                const platforms = post.platforms || [];
+                
+                // Create platform tags
+                let platformTags = '';
+                platforms.forEach(platform => {
+                    let icon = '';
+                    let platformName = '';
+                    
+                    switch(platform) {
+                        case 'wordpress':
+                            icon = 'fa-wordpress';
+                            platformName = 'WordPress';
+                            break;
+                        case 'twitter':
+                            icon = 'fa-twitter';
+                            platformName = 'Twitter';
+                            break;
+                        case 'linkedin':
+                            icon = 'fa-linkedin';
+                            platformName = 'LinkedIn';
+                            break;
+                        case 'facebook':
+                            icon = 'fa-facebook';
+                            platformName = 'Facebook';
+                            break;
+                        default:
+                            icon = 'fa-share-alt';
+                            platformName = platform;
                     }
                     
-                    // In a real implementation, this would call your API
-                    // const response = await fetch(`/posts/${postId}`, { method: 'DELETE' });
-                    // const result = await response.json();
-                    
-                    // For demo, simulate API call
-                    await new Promise(resolve => setTimeout(resolve, 800));
-                    
-                    // Simulate successful deletion
-                    const result = { success: true };
-                    
-                    if (result.success) {
-                        showNotification('Post deleted successfully', 'success');
+                    platformTags += `<span class="platform-tag"><i class="fab ${icon}"></i>${platformName}</span>`;
+                });
+                
+                // Generate post HTML
+                html += `
+                    <div class="post-card-compact" data-status="${post.type}" data-index="${index}">
+                        <div class="post-header">
+                            <div class="post-title" title="${post.title || 'Untitled Post'}">
+                                ${post.title || 'Untitled Post'}
+                            </div>
+                            <span class="post-status ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </div>
                         
-                        // Remove the post card with animation
-                        const postCard = deleteBtn?.closest('.post-card-compact');
-                        if (postCard) {
-                            postCard.style.opacity = '0';
-                            postCard.style.transform = 'scale(0.9)';
-                            setTimeout(() => {
-                                postCard.remove();
-                                updateStats();
-                            }, 300);
-                        }
-                    } else {
-                        showNotification('Failed to delete post', 'error');
-                        if (deleteBtn) {
-                            deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
-                            deleteBtn.disabled = false;
+                        <div class="post-meta">
+                            <span><i class="far fa-clock"></i>${formattedDate}</span>
+                            <span><i class="fas fa-hashtag"></i>${post.id?.substring(0, 8) || 'N/A'}</span>
+                        </div>
+                        
+                        ${platformTags ? `
+                        <div class="post-platforms">
+                            ${platformTags}
+                        </div>
+                        ` : ''}
+                        
+                        <div class="post-footer">
+                            <div class="post-id">
+                                ${post.type === 'published' && post.wpPostId ? 
+                                    `WP ID: ${post.wpPostId}` : 
+                                    post.type === 'scheduled' ? 
+                                    `Scheduled: ${formatDate(post.scheduledFor)}` : 
+                                    'Local Draft'}
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn-icon btn-edit" onclick="editPost(${index})" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-delete" onclick="deletePost(${index})" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                ${post.wpPostUrl ? `
+                                <a href="${post.wpPostUrl}" target="_blank" class="btn-icon" title="View on WordPress">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Add hover animations
+            setTimeout(() => {
+                const cards = container.querySelectorAll('.post-card-compact');
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.05}s`;
+                    card.classList.add('fade-in');
+                });
+            }, 10);
+        }
+        
+        // ========== FILTER FUNCTIONS ==========
+        function filterPosts(filter) {
+            console.log(`Filtering posts by: ${filter}`);
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentFilter = filter;
+            renderPosts();
+        }
+        
+        // ========== POST ACTIONS ==========
+        function editPost(index) {
+            const post = allPosts[index];
+            if (!post) return;
+            
+            console.log('Editing post:', post);
+            
+            // Save post data to temporary storage for editing
+            localStorage.setItem('editPostData', JSON.stringify({
+                ...post,
+                isEditing: true,
+                originalId: post.id
+            }));
+            
+            // Redirect to create page with edit parameter
+            window.location.href = `/create-post?edit=${post.id}`;
+        }
+        
+        function deletePost(index) {
+            const post = allPosts[index];
+            if (!post) return;
+            
+            if (confirm(`Are you sure you want to delete "${post.title || 'Untitled Post'}"?\n\nThis action cannot be undone.`)) {
+                console.log('Deleting post:', post);
+                
+                // Show loading
+                showLoading(true);
+                
+                try {
+                    // Remove from array
+                    allPosts.splice(index, 1);
+                    
+                    // Update localStorage
+                    localStorage.setItem('allPosts', JSON.stringify(allPosts));
+                    
+                    // Also check and remove from specific collections if needed
+                    if (post.type === 'draft') {
+                        const drafts = JSON.parse(localStorage.getItem('postDrafts') || '[]');
+                        const draftIndex = drafts.findIndex(d => d.id === post.id);
+                        if (draftIndex !== -1) {
+                            drafts.splice(draftIndex, 1);
+                            localStorage.setItem('postDrafts', JSON.stringify(drafts));
                         }
                     }
+                    
+                    if (post.type === 'scheduled') {
+                        const scheduled = JSON.parse(localStorage.getItem('scheduledPosts') || '[]');
+                        const scheduledIndex = scheduled.findIndex(s => s.id === post.id);
+                        if (scheduledIndex !== -1) {
+                            scheduled.splice(scheduledIndex, 1);
+                            localStorage.setItem('scheduledPosts', JSON.stringify(scheduled));
+                        }
+                    }
+                    
+                    // Reload the posts
+                    loadPosts();
+                    
+                    // Show notification
+                    showNotification('Post deleted successfully!', 'success');
+                    
                 } catch (error) {
-                    showNotification('Network error. Please try again.', 'error');
-                    const deleteBtn = document.querySelector(`.post-card-compact .post-footer .btn-delete[onclick="deletePost(${postId})"]`);
-                    if (deleteBtn) {
-                        deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
-                        deleteBtn.disabled = false;
-                    }
+                    console.error('Error deleting post:', error);
+                    showNotification('Error deleting post: ' + error.message, 'error');
+                } finally {
+                    showLoading(false);
                 }
             }
         }
         
-        function refreshData() {
-            showNotification('Refreshing data...', 'info');
+        // ========== UTILITY FUNCTIONS ==========
+        function refreshDashboard() {
+            console.log('Refreshing dashboard...');
+            showLoading(true);
+            
             setTimeout(() => {
-                location.reload();
+                loadPosts();
+                showNotification('Dashboard refreshed!', 'success');
             }, 500);
         }
         
         function exportData() {
-            showNotification('Exporting data...', 'info');
-            // In a real implementation, this would trigger a file download
-            setTimeout(() => {
+            if (allPosts.length === 0) {
+                showNotification('No data to export', 'info');
+                return;
+            }
+            
+            try {
+                // Create export data
+                const exportData = {
+                    exportedAt: new Date().toISOString(),
+                    totalPosts: allPosts.length,
+                    posts: allPosts
+                };
+                
+                // Create blob and download
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = `crypto-ai-automator-posts-${new Date().toISOString().split('T')[0]}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
                 showNotification('Data exported successfully!', 'success');
-            }, 1500);
+                
+            } catch (error) {
+                console.error('Error exporting data:', error);
+                showNotification('Error exporting data: ' + error.message, 'error');
+            }
         }
         
-        function bulkActions() {
-            showNotification('Bulk actions modal would open here', 'info');
-        }
-        
-        function updateStats() {
-            // Update the stats counts
-            const allPosts = document.querySelectorAll('.post-card-compact');
-            const publishedCount = document.querySelectorAll('.post-card-compact[data-status="published"]').length;
-            const scheduledCount = document.querySelectorAll('.post-card-compact[data-status="scheduled"]').length;
-            const draftCount = document.querySelectorAll('.post-card-compact[data-status="draft"]').length;
+        function clearAllData() {
+            if (allPosts.length === 0) {
+                showNotification('No data to clear', 'info');
+                return;
+            }
             
-            document.querySelector('.stat-value.total').textContent = allPosts.length;
-            document.querySelector('.stat-value.published').textContent = publishedCount;
-            document.querySelector('.stat-value.scheduled').textContent = scheduledCount;
-            document.querySelector('.stat-value.draft').textContent = draftCount;
-            
-            // Update posts count
-            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
-            const visibleCount = activeFilter === 'all' ? allPosts.length : 
-                document.querySelectorAll(`.post-card-compact[data-status="${activeFilter}"]`).length;
-            document.querySelector('.posts-count').textContent = `${visibleCount} posts`;
+            if (confirm(`Are you sure you want to clear ALL data?\n\nThis will delete all ${allPosts.length} posts, drafts, and scheduled posts. This action cannot be undone.`)) {
+                showLoading(true);
+                
+                try {
+                    // Clear all post-related data
+                    localStorage.removeItem('allPosts');
+                    localStorage.removeItem('postDrafts');
+                    localStorage.removeItem('scheduledPosts');
+                    
+                    // Reload dashboard
+                    setTimeout(() => {
+                        loadPosts();
+                        showNotification('All data cleared successfully!', 'success');
+                    }, 500);
+                    
+                } catch (error) {
+                    console.error('Error clearing data:', error);
+                    showNotification('Error clearing data: ' + error.message, 'error');
+                    showLoading(false);
+                }
+            }
         }
         
-        function showNotification(message, type) {
+        function showHelp() {
+            showNotification('Dashboard Help: Click posts to edit, use filters to sort, export to backup.', 'info');
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return 'No date';
+            
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return 'Invalid date';
+                
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMs / 3600000);
+                const diffDays = Math.floor(diffMs / 86400000);
+                
+                if (diffMins < 1) return 'Just now';
+                if (diffMins < 60) return `${diffMins}m ago`;
+                if (diffHours < 24) return `${diffHours}h ago`;
+                if (diffDays < 7) return `${diffDays}d ago`;
+                
+                return date.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            } catch (error) {
+                return 'Invalid date';
+            }
+        }
+        
+        function showLoading(show) {
+            const loadingEl = document.getElementById('loadingOverlay');
+            loadingEl.style.display = show ? 'flex' : 'none';
+        }
+        
+        function showNotification(message, type = 'info') {
             // Remove existing notifications
-            document.querySelectorAll('.custom-notification').forEach(el => el.remove());
+            document.querySelectorAll('.notification').forEach(el => el.remove());
             
+            // Create notification
             const notification = document.createElement('div');
-            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
-            notification.style.zIndex = '9999';
-            
-            const bgColor = type === 'success' ? 'bg-success' : 
-                            type === 'error' ? 'bg-danger' : 
-                            type === 'info' ? 'bg-primary' : 'bg-secondary';
-            const icon = type === 'success' ? 'fa-check-circle' : 
-                        type === 'error' ? 'fa-exclamation-circle' : 
-                        'fa-info-circle';
-            
+            notification.className = `notification ${type}`;
             notification.innerHTML = `
-                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            <i class="fas ${icon} me-2"></i>
-                            ${message}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                    </div>
-                </div>
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
             `;
             
             document.body.appendChild(notification);
             
-            // Auto remove after 3 seconds
+            // Auto remove after 4 seconds
             setTimeout(() => {
-                notification.remove();
-            }, 3000);
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
         }
         
-        // Add animation to cards on load
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.fade-in');
-            cards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-            
-            // Add hover effect to post cards
-            const postCards = document.querySelectorAll('.post-card-compact');
-            postCards.forEach(card => {
-                card.addEventListener('mouseenter', () => {
-                    card.style.transform = 'translateY(-3px)';
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'translateY(0)';
-                });
-            });
-        });
-        
-        // Search functionality (placeholder)
-        function searchPosts() {
-            const searchInput = document.getElementById('searchInput');
-            if (!searchInput) return;
-            
-            const searchTerm = searchInput.value.toLowerCase();
-            const posts = document.querySelectorAll('.post-card-compact');
-            
-            posts.forEach(post => {
-                const title = post.querySelector('.post-title').textContent.toLowerCase();
-                const content = post.textContent.toLowerCase();
-                
-                if (title.includes(searchTerm) || content.includes(searchTerm)) {
-                    post.style.display = 'block';
-                    post.style.opacity = '1';
-                } else {
-                    post.style.display = 'none';
-                    post.style.opacity = '0';
-                }
-            });
-        }
+        // Initialize posts on load
+        setTimeout(() => {
+            loadPosts();
+        }, 100);
     </script>
 </body>
 </html>

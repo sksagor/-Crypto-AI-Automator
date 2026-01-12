@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* Modern Variables - Keeping all variables */
         :root {
-            --primary: #6366f1;
+            --primary: #3b82f6;
             --primary-light: #818cf8;
             --secondary: #8b5cf6;
             --success: #10b981;
@@ -27,6 +28,7 @@
             --radius-sm: 8px;
             --radius: 12px;
             --radius-lg: 16px;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         
         * {
@@ -37,13 +39,13 @@
         
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--gradient);
             min-height: 100vh;
             color: var(--dark);
             line-height: 1.5;
         }
         
-        /* Compact Navigation */
+        /* Compact Navigation - KEEPING OLD STYLE */
         .nav-compact {
             background: var(--card-bg);
             backdrop-filter: blur(10px);
@@ -92,145 +94,271 @@
             margin-right: 6px;
         }
         
-        /* Main Container */
-        .main-container {
-            max-width: 1000px;
+        /* OLDER CONTAINER STYLE */
+        .container-extended {
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 30px;
         }
         
-        /* Create Card */
-        .create-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            border: 1px solid var(--gray-200);
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
-        }
-        
-        /* Page Header */
-        .page-header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-        
-        .page-header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-        
-        .page-header h1 i {
-            color: var(--primary);
-        }
-        
-        .page-header p {
-            color: #64748b;
-            font-size: 0.95rem;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        
-        /* Form Elements */
-        .form-compact {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        
-        .form-label {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .form-label i {
-            color: var(--primary);
-            font-size: 1rem;
-        }
-        
-        .form-control, .form-select {
-            border-radius: var(--radius-sm);
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            border: 2px solid var(--gray-200);
+        .content-wrapper {
             background: white;
-            transition: all 0.2s ease;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
         }
         
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-            outline: none;
+        /* OLDER HEADER STYLE */
+        .page-header-old {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--gray-200);
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
         }
         
-        .form-control::placeholder {
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-        
-        /* Editor Toolbar */
-        .editor-toolbar {
+        .page-header-old h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
             display: flex;
-            gap: 8px;
-            margin-top: 8px;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .page-header-old .subtitle {
+            color: #94a3b8;
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+        
+        /* TWO COLUMN LAYOUT - OLDER STYLE */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        @media (max-width: 1200px) {
+            .two-column-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .left-column {
+            padding-right: 30px;
+            border-right: 1px solid var(--gray-200);
+        }
+        
+        @media (max-width: 1200px) {
+            .left-column {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--gray-200);
+                padding-bottom: 40px;
+            }
+        }
+        
+        .right-column {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Tab System - OLDER STYLE */
+        .tabs-old {
+            display: flex;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 25px;
             flex-wrap: wrap;
         }
         
-        .editor-btn {
-            padding: 8px 12px;
-            border-radius: var(--radius-sm);
-            background: var(--gray-100);
-            border: none;
-            color: #64748b;
-            font-size: 0.85rem;
+        .tab-old {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
             font-weight: 500;
+            color: var(--dark);
             display: flex;
             align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            gap: 8px;
+            font-size: 0.95rem;
         }
         
-        .editor-btn:hover {
-            background: var(--gray-200);
+        .tab-old:hover {
+            color: var(--primary);
+            background: var(--gray-100);
+        }
+        
+        .tab-old.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            background: linear-gradient(to bottom, rgba(59, 130, 246, 0.05), transparent);
+        }
+        
+        .tab-content-old {
+            display: none;
+        }
+        
+        .tab-content-old.active {
+            display: block;
+        }
+        
+        /* Form Elements - OLDER STYLE */
+        .form-group-old {
+            margin-bottom: 25px;
+        }
+        
+        .form-label-old {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
             color: var(--dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
-        .editor-btn i {
+        .form-input-old, .form-textarea-old, .form-select-old {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .form-input-old:focus, .form-textarea-old:focus, .form-select-old:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-textarea-old {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        /* Button Styles - OLDER STYLE */
+        .btn-old {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-size: 0.9rem;
         }
         
-        /* Platforms Section */
-        .platforms-section {
+        .btn-primary-old {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary-old:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+        
+        .btn-success-old {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+        }
+        
+        .btn-success-old:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+        
+        .btn-outline-old {
+            background: transparent;
+            border: 2px solid var(--gray-300);
+            color: var(--dark);
+        }
+        
+        .btn-outline-old:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Image Upload Area - OLDER STYLE */
+        .image-upload-old {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            margin-bottom: 16px;
+            background: var(--light);
+        }
+        
+        .image-upload-old:hover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .image-preview-old {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: var(--radius);
+            display: none;
+            margin-bottom: 16px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* AI Suggestions - OLDER STYLE */
+        .ai-suggestions-old {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-top: 8px;
+        }
+        
+        .suggestion-item-old {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: background 0.2s;
+            border-bottom: 1px solid rgba(186, 230, 253, 0.5);
+        }
+        
+        .suggestion-item-old:last-child {
+            border-bottom: none;
+        }
+        
+        .suggestion-item-old:hover {
+            background: #e0f2fe;
+        }
+        
+        /* Platforms Section - OLDER STYLE */
+        .platforms-section-old {
             background: var(--gray-100);
             border-radius: var(--radius);
             padding: 20px;
             margin-top: 8px;
         }
         
-        .platforms-grid {
+        .platforms-grid-old {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
             gap: 12px;
         }
         
-        .platform-option {
+        .platform-option-old {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -243,17 +371,18 @@
             transition: all 0.2s ease;
         }
         
-        .platform-option:hover {
+        .platform-option-old:hover {
             border-color: var(--primary-light);
             transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
         }
         
-        .platform-option.active {
+        .platform-option-old.active {
             border-color: var(--primary);
             background: rgba(99, 102, 241, 0.05);
         }
         
-        .platform-icon {
+        .platform-icon-old {
             font-size: 1.5rem;
             height: 40px;
             width: 40px;
@@ -263,211 +392,366 @@
             border-radius: var(--radius-sm);
         }
         
-        .platform-wordpress .platform-icon { color: #21759b; }
-        .platform-twitter .platform-icon { color: #1da1f2; }
-        .platform-linkedin .platform-icon { color: #0077b5; }
-        .platform-facebook .platform-icon { color: #4267b2; }
+        .platform-wordpress .platform-icon-old { color: #21759b; }
+        .platform-twitter .platform-icon-old { color: #1da1f2; }
+        .platform-linkedin .platform-icon-old { color: #0077b5; }
+        .platform-facebook .platform-icon-old { color: #4267b2; }
+        .platform-instagram .platform-icon-old { 
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d); 
+            color: white; 
+        }
         
-        .platform-name {
+        .platform-name-old {
             font-size: 0.85rem;
             font-weight: 600;
             color: var(--dark);
         }
         
-        .platform-type {
-            font-size: 0.75rem;
-            color: #64748b;
+        /* Loading Overlay - OLDER STYLE */
+        .loading-old {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
         }
         
-        /* Schedule Row */
-        .schedule-row {
+        .loading-spinner-old {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Status Messages - OLDER STYLE */
+        .status-message-old {
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.9rem;
+            border-left: 4px solid transparent;
+        }
+        
+        .status-success-old {
+            background: #d1fae5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+        
+        .status-error-old {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left-color: #ef4444;
+        }
+        
+        .status-info-old {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left-color: #3b82f6;
+        }
+        
+        /* Preview Box - OLDER STYLE */
+        .preview-box-old {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .preview-header-old {
+            font-family: 'Georgia', serif;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .preview-content-old {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #334155;
+        }
+        
+        /* Action Buttons - OLDER STYLE */
+        .action-buttons-old {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--gray-200);
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 576px) {
+            .action-buttons-old {
+                flex-direction: column;
+            }
+            
+            .action-buttons-old .btn-old {
+                width: 100%;
+            }
+        }
+        
+        /* Schedule Row - OLDER STYLE */
+        .schedule-row-old {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
         }
         
         @media (max-width: 768px) {
-            .schedule-row {
+            .schedule-row-old {
                 grid-template-columns: 1fr;
             }
         }
         
-        .schedule-hint {
+        .schedule-hint-old {
             font-size: 0.85rem;
             color: #64748b;
-            margin-top: 6px;
+            margin-top: 8px;
+            font-style: italic;
         }
         
-        /* AI Suggestions */
-        .ai-suggestions {
-            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
-            border-radius: var(--radius);
-            padding: 20px;
-            border: 1px solid var(--gray-200);
-        }
-        
-        .ai-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        
-        .ai-header h5 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin: 0;
-        }
-        
-        .ai-header i {
-            color: var(--warning);
-            font-size: 1.1rem;
-        }
-        
-        .ai-buttons {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 12px;
-        }
-        
-        /* Button Styles */
-        .btn-compact {
-            padding: 12px 24px;
-            border-radius: var(--radius);
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: none;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-        
-        .btn-primary-compact {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-        }
-        
-        .btn-primary-compact:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
-            color: white;
-        }
-        
-        .btn-success-compact {
-            background: linear-gradient(135deg, var(--success), #34d399);
-            color: white;
-        }
-        
-        .btn-success-compact:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
-            color: white;
-        }
-        
-        .btn-outline-compact {
-            background: white;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-        
-        .btn-outline-compact:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-        
-        /* Action Buttons */
-        .action-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-top: 32px;
-        }
-        
-        @media (max-width: 576px) {
-            .action-buttons {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Character Counter */
-        .char-counter {
+        /* Character Counter - OLDER STYLE */
+        .char-counter-old {
             text-align: right;
             font-size: 0.85rem;
             color: #64748b;
-            margin-top: 6px;
+            margin-top: 8px;
         }
         
-        .char-counter.warning {
+        .char-counter-old.warning {
             color: var(--warning);
-        }
-        
-        .char-counter.danger {
-            color: var(--danger);
-        }
-        
-        /* Preview Area */
-        .preview-section {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--gray-200);
-        }
-        
-        .preview-toggle {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            color: var(--primary);
-            font-size: 0.9rem;
             font-weight: 500;
         }
         
-        .preview-toggle i {
-            transition: transform 0.2s ease;
+        .char-counter-old.danger {
+            color: var(--danger);
+            font-weight: 600;
         }
         
-        .preview-toggle.active i {
-            transform: rotate(180deg);
+        /* Editor Toolbar - OLDER STYLE */
+        .editor-toolbar-old {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
         }
         
-        .preview-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-            margin-top: 16px;
-        }
-        
-        .preview-content.show {
-            max-height: 300px;
-        }
-        
-        .preview-card {
+        .editor-btn-old {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
             background: var(--gray-100);
-            border-radius: var(--radius);
-            padding: 16px;
             border: 1px solid var(--gray-200);
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
         
-        /* Responsive */
+        .editor-btn-old:hover {
+            background: var(--gray-200);
+            color: var(--dark);
+            border-color: var(--gray-300);
+        }
+        
+        .editor-btn-old i {
+            font-size: 1rem;
+        }
+        
+        /* Social Media Buttons - OLDER STYLE */
+        .social-buttons-old {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .social-btn-old {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--gray-200);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn-old:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .social-btn-old.twitter {
+            border-color: #1da1f2;
+            background: rgba(29, 161, 242, 0.05);
+            color: #1da1f2;
+        }
+        
+        .social-btn-old.linkedin {
+            border-color: #0077b5;
+            background: rgba(0, 119, 181, 0.05);
+            color: #0077b5;
+        }
+        
+        .social-btn-old.facebook {
+            border-color: #4267b2;
+            background: rgba(66, 103, 178, 0.05);
+            color: #4267b2;
+        }
+        
+        .social-btn-old.instagram {
+            border-color: #c13584;
+            background: rgba(193, 53, 132, 0.05);
+            color: #c13584;
+        }
+        
+        .social-btn-old i {
+            font-size: 1.4rem;
+        }
+        
+        /* Compatibility Box - OLDER STYLE */
+        .compatibility-box-old {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 25px;
+        }
+        
+        /* WordPress Configuration Modal */
+        .wp-config-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .wp-config-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .wp-test-status {
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .wp-test-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .wp-test-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        /* Optional fields indicator */
+        .optional-field {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+        
+        /* Debug Panel */
+        .debug-panel {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            display: none;
+        }
+        
+        .debug-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .main-container {
-                padding: 12px;
+            .container-extended {
+                padding: 15px;
             }
             
-            .create-card {
-                padding: 16px;
+            .two-column-layout {
+                padding: 20px;
             }
             
-            .platforms-grid {
+            .tabs-old {
+                flex-direction: column;
+            }
+            
+            .tab-old {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+                text-align: left;
+            }
+            
+            .tab-old.active {
+                border-bottom-color: transparent;
+                border-left-color: var(--primary);
+            }
+            
+            .platforms-grid-old {
                 grid-template-columns: repeat(2, 1fr);
             }
             
-            .ai-buttons {
+            .social-buttons-old {
                 grid-template-columns: 1fr;
             }
         }
@@ -482,67 +766,78 @@
                 font-size: 1.1rem;
             }
             
-            .platforms-grid {
+            .platforms-grid-old {
                 grid-template-columns: 1fr;
             }
-        }
-        
-        /* Animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.3s ease-out;
-        }
-        
-        /* Loading State */
-        .loading {
-            opacity: 0.7;
-            pointer-events: none;
-        }
-        
-        .loading::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255, 255, 255, 0.8);
-            z-index: 10;
-        }
-        
-        /* Scrollbar */
-        textarea {
-            resize: vertical;
-            min-height: 200px;
-            max-height: 400px;
-        }
-        
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: var(--gray-100);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--gray-300);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--gray-400);
         }
     </style>
 </head>
 <body>
-    <!-- Compact Navigation -->
+    <!-- WordPress Configuration Modal -->
+    <div id="wpConfigModal" class="wp-config-modal">
+        <div class="wp-config-content">
+            <h4 style="margin-top: 0; margin-bottom: 20px;">
+                <i class="fab fa-wordpress"></i>
+                WordPress Configuration
+            </h4>
+            
+            <div class="form-group-old">
+                <label class="form-label-old">
+                    <i class="fas fa-globe"></i>
+                    WordPress Site URL
+                </label>
+                <input type="url" id="wpSiteUrl" class="form-input-old" 
+                       placeholder="https://your-wordpress-site.com"
+                       value="https://">
+            </div>
+            
+            <div class="form-group-old">
+                <label class="form-label-old">
+                    <i class="fas fa-user"></i>
+                    Application Password
+                </label>
+                <input type="password" id="wpAppPassword" class="form-input-old" 
+                       placeholder="Your WordPress Application Password">
+                <small style="color: #64748b; display: block; margin-top: 8px;">
+                    <i class="fas fa-info-circle"></i>
+                    Generate in WordPress: Users → Profile → Application Passwords
+                </small>
+            </div>
+            
+            <div class="form-group-old">
+                <label class="form-label-old">
+                    <i class="fas fa-user"></i>
+                    Username
+                </label>
+                <input type="text" id="wpUsername" class="form-input-old" 
+                       placeholder="WordPress Username">
+            </div>
+            
+            <div id="wpTestStatus" class="wp-test-status"></div>
+            
+            <div style="display: flex; gap: 12px; margin-top: 25px;">
+                <button class="btn-old btn-outline-old" onclick="testWPConnection()">
+                    <i class="fas fa-plug"></i>
+                    Test Connection
+                </button>
+                <button class="btn-old btn-primary-old" onclick="saveWPConfig()">
+                    <i class="fas fa-save"></i>
+                    Save Configuration
+                </button>
+                <button class="btn-old btn-outline-old" onclick="closeWPConfig()">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug Toggle Button -->
+    <button class="debug-toggle" onclick="toggleDebug()">
+        <i class="fas fa-bug"></i>
+    </button>
+
+    <!-- Compact Navigation - OLDER STYLE -->
     <nav class="navbar navbar-expand-lg nav-compact">
         <div class="container">
             <a class="navbar-brand nav-brand" href="/">
@@ -583,553 +878,2068 @@
         </div>
     </nav>
 
-    <div class="main-container">
-        <div class="create-card fade-in">
-            <!-- Page Header -->
-            <div class="page-header">
+    <!-- Main Container - OLDER EXTENDED STYLE -->
+    <div class="container-extended">
+        <div class="content-wrapper">
+            <!-- Page Header - OLDER STYLE -->
+            <div class="page-header-old">
                 <h1>
-                    <i class="fas fa-plus-circle"></i>
-                    Create New Content
+                    <i class="fas fa-pen-alt"></i>
+                    Create New Post
                 </h1>
-                <p>Craft and schedule crypto content across multiple platforms</p>
+                <div class="subtitle">Crypto AI Automator - OceanWP Compatible Publishing Platform</div>
             </div>
             
-            <!-- Create Form -->
-            <form id="postForm" class="form-compact">
-                <!-- Title -->
-                <div class="form-group">
-                    <label class="form-label">
-                        <i class="fas fa-heading"></i>
-                        Post Title
-                    </label>
-                    <input type="text" class="form-control" id="postTitle" placeholder="Enter a compelling title..." required>
-                </div>
-                
-                <!-- Content -->
-                <div class="form-group">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <label class="form-label">
-                            <i class="fas fa-align-left"></i>
-                            Content
-                        </label>
-                        <div class="char-counter" id="charCounter">0/5000</div>
-                    </div>
-                    <textarea class="form-control" id="postContent" rows="8" 
-                              placeholder="Write your content here or let AI generate it for you..." 
-                              required
-                              oninput="updateCharCounter()"></textarea>
-                    
-                    <!-- Editor Toolbar -->
-                    <div class="editor-toolbar">
-                        <button type="button" class="editor-btn" onclick="formatText('bold')">
-                            <i class="fas fa-bold"></i>
-                            <span>Bold</span>
+            <!-- Two Column Layout - OLDER STYLE -->
+            <div class="two-column-layout">
+                <!-- Left Column: Form -->
+                <div class="left-column">
+                    <!-- Debug Panel -->
+                    <div class="debug-panel" id="debugPanel">
+                        <h6 style="color: #92400e; margin-bottom: 10px;">
+                            <i class="fas fa-code"></i> Debug Information
+                        </h6>
+                        <div id="debugContent">
+                            Status: Ready
+                        </div>
+                        <button onclick="clearDebug()" class="btn-old btn-outline-old" style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem;">
+                            Clear Debug
                         </button>
-                        <button type="button" class="editor-btn" onclick="formatText('italic')">
-                            <i class="fas fa-italic"></i>
-                            <span>Italic</span>
-                        </button>
-                        <button type="button" class="editor-btn" onclick="formatText('link')">
-                            <i class="fas fa-link"></i>
-                            <span>Link</span>
-                        </button>
-                        <button type="button" class="editor-btn" onclick="formatText('list')">
-                            <i class="fas fa-list"></i>
-                            <span>List</span>
-                        </button>
-                        <button type="button" class="editor-btn" onclick="formatText('code')">
-                            <i class="fas fa-code"></i>
-                            <span>Code</span>
-                        </button>
-                        <button type="button" class="editor-btn btn-outline-compact" onclick="generateWithAI()">
-                            <i class="fas fa-magic"></i>
-                            <span>AI Generate</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Schedule & Category -->
-                <div class="schedule-row">
-                    <div class="form-group">
-                        <label class="form-label">
-                            <i class="fas fa-calendar-alt"></i>
-                            Schedule
-                        </label>
-                        <input type="datetime-local" class="form-control" id="publishDate">
-                        <div class="schedule-hint">Leave empty to publish immediately</div>
                     </div>
                     
-                    <div class="form-group">
-                        <label class="form-label">
-                            <i class="fas fa-tag"></i>
-                            Category
-                        </label>
-                        <select class="form-select" id="postCategory">
-                            <option value="analysis">Market Analysis</option>
-                            <option value="news">News Update</option>
-                            <option value="tutorial">Tutorial</option>
-                            <option value="opinion">Opinion</option>
-                            <option value="research">Research</option>
-                            <option value="technical">Technical Analysis</option>
-                            <option value="educational">Educational</option>
-                        </select>
+                    <!-- Tab System - OLDER STYLE -->
+                    <div class="tabs-old">
+                        <div class="tab-old active" onclick="switchTabOld('basic')">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Basic</span>
+                        </div>
+                        <div class="tab-old" onclick="switchTabOld('advanced')">
+                            <i class="fas fa-cogs"></i>
+                            <span>Advanced</span>
+                        </div>
+                        <div class="tab-old" onclick="switchTabOld('image')">
+                            <i class="fas fa-image"></i>
+                            <span>Image</span>
+                        </div>
+                        <div class="tab-old" onclick="switchTabOld('social')">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Social Media</span>
+                        </div>
                     </div>
-                </div>
-                
-                <!-- Platforms -->
-                <div class="form-group">
-                    <label class="form-label">
-                        <i class="fas fa-share-alt"></i>
-                        Publishing Platforms
-                    </label>
-                    <div class="platforms-section">
-                        <div class="platforms-grid">
-                            <div class="platform-option platform-wordpress active" data-platform="wordpress">
-                                <div class="platform-icon">
-                                    <i class="fab fa-wordpress"></i>
-                                </div>
-                                <div class="platform-name">WordPress</div>
-                                <div class="platform-type">Blog</div>
+                    
+                    <!-- Basic Tab Content -->
+                    <div id="basic-tab-old" class="tab-content-old active">
+                        <!-- Title Suggestions -->
+                        <div class="form-group-old">
+                            <label class="form-label-old">
+                                <i class="fas fa-lightbulb"></i>
+                                AI Title Suggestions
+                            </label>
+                            <div class="ai-suggestions-old" id="title-suggestions-old">
+                                <span class="text-muted small">Loading AI suggestions...</span>
                             </div>
-                            <div class="platform-option platform-twitter active" data-platform="twitter">
-                                <div class="platform-icon">
+                            <button type="button" class="btn-old btn-outline-old mt-3" onclick="loadTitleSuggestionsOld()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh Suggestions
+                            </button>
+                        </div>
+                        
+                        <!-- Title Input -->
+                        <div class="form-group-old">
+                            <label class="form-label-old" for="title-old">
+                                <i class="fas fa-heading"></i>
+                                Post Title *
+                            </label>
+                            <input type="text" id="title-old" class="form-input-old" 
+                                   placeholder="Enter your custom title here..."
+                                   onchange="generateFromTitleOld()">
+                        </div>
+                        
+                        <!-- Content Editor -->
+                        <div class="form-group-old">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label class="form-label-old" for="content-old">
+                                    <i class="fas fa-align-left"></i>
+                                    Content *
+                                </label>
+                                <div class="char-counter-old" id="charCounter-old">0/5000</div>
+                            </div>
+                            <textarea id="content-old" class="form-textarea-old" 
+                                      placeholder="Write your content here or let AI generate it for you..." 
+                                      oninput="updateCharCounterOld()"></textarea>
+                            
+                            <!-- Editor Toolbar -->
+                            <div class="editor-toolbar-old">
+                                <button type="button" class="editor-btn-old" onclick="formatTextOld('bold')">
+                                    <i class="fas fa-bold"></i>
+                                    <span>Bold</span>
+                                </button>
+                                <button type="button" class="editor-btn-old" onclick="formatTextOld('italic')">
+                                    <i class="fas fa-italic"></i>
+                                    <span>Italic</span>
+                                </button>
+                                <button type="button" class="editor-btn-old" onclick="formatTextOld('link')">
+                                    <i class="fas fa-link"></i>
+                                    <span>Link</span>
+                                </button>
+                                <button type="button" class="editor-btn-old" onclick="formatTextOld('list')">
+                                    <i class="fas fa-list"></i>
+                                    <span>List</span>
+                                </button>
+                                <button type="button" class="editor-btn-old" onclick="generateWithAIOld()">
+                                    <i class="fas fa-magic"></i>
+                                    <span>Generate with AI</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Excerpt -->
+                        <div class="form-group-old">
+                            <label class="form-label-old" for="excerpt-old">
+                                <i class="fas fa-quote-right"></i>
+                                Excerpt <span class="optional-field">(Optional)</span>
+                            </label>
+                            <textarea id="excerpt-old" class="form-textarea-old" 
+                                      placeholder="Brief description that will appear in previews..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Tab Content -->
+                    <div id="advanced-tab-old" class="tab-content-old">
+                        <!-- Categories and Tags -->
+                        <div class="schedule-row-old">
+                            <div class="form-group-old">
+                                <label class="form-label-old" for="categories-old">
+                                    <i class="fas fa-tag"></i>
+                                    Categories <span class="optional-field">(Optional)</span>
+                                </label>
+                                <select id="categories-old" class="form-select-old" multiple>
+                                    <option value="">-- No Category --</option>
+                                    <option value="Market Analysis">Market Analysis</option>
+                                    <option value="Technical Analysis">Technical Analysis</option>
+                                    <option value="News">News</option>
+                                    <option value="Beginner Guide">Beginner Guide</option>
+                                    <option value="Trading">Trading</option>
+                                    <option value="Investment">Investment</option>
+                                    <option value="DeFi">DeFi</option>
+                                    <option value="NFT">NFT</option>
+                                </select>
+                                <small style="color: #64748b; display: block; margin-top: 5px;">
+                                    Hold Ctrl (Cmd on Mac) to select multiple categories
+                                </small>
+                            </div>
+                            
+                            <div class="form-group-old">
+                                <label class="form-label-old" for="tags-old">
+                                    <i class="fas fa-hashtag"></i>
+                                    Tags <span class="optional-field">(Optional)</span>
+                                </label>
+                                <input type="text" id="tags-old" class="form-input-old" 
+                                       placeholder="bitcoin, ethereum, trading, crypto...">
+                                <small style="color: #64748b; display: block; margin-top: 5px;">
+                                    Comma separated tags (will be created if they don't exist)
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Type -->
+                        <div class="form-group-old">
+                            <label class="form-label-old" for="content-type-old">
+                                <i class="fas fa-file-alt"></i>
+                                Content Type <span class="optional-field">(Optional)</span>
+                            </label>
+                            <select id="content-type-old" class="form-select-old">
+                                <option value="market_analysis">Market Analysis</option>
+                                <option value="technical_analysis">Technical Analysis</option>
+                                <option value="news_summary">News Summary</option>
+                                <option value="beginner_guide">Beginner Guide</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Table of Contents -->
+                        <div class="form-group-old">
+                            <label class="form-label-old">
+                                <input type="checkbox" id="enable-toc-old" class="me-2" checked>
+                                <i class="fas fa-list-ol"></i>
+                                Enable Table of Contents <span class="optional-field">(Optional)</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Platforms Section -->
+                        <div class="form-group-old">
+                            <label class="form-label-old">
+                                <i class="fas fa-share-alt"></i>
+                                Publishing Platforms *
+                            </label>
+                            <div class="platforms-section-old">
+                                <div class="platforms-grid-old">
+                                    <div class="platform-option-old platform-wordpress active" data-platform="wordpress" onclick="openWPConfig()">
+                                        <div class="platform-icon-old">
+                                            <i class="fab fa-wordpress"></i>
+                                        </div>
+                                        <div class="platform-name-old">WordPress</div>
+                                        <div id="wp-config-status" class="platform-type" style="font-size: 0.7rem; color: #10b981;">
+                                            <i class="fas fa-check-circle"></i> Configured
+                                        </div>
+                                    </div>
+                                    <div class="platform-option-old platform-twitter" data-platform="twitter">
+                                        <div class="platform-icon-old">
+                                            <i class="fab fa-twitter"></i>
+                                        </div>
+                                        <div class="platform-name-old">Twitter</div>
+                                    </div>
+                                    <div class="platform-option-old platform-linkedin" data-platform="linkedin">
+                                        <div class="platform-icon-old">
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                        <div class="platform-name-old">LinkedIn</div>
+                                    </div>
+                                    <div class="platform-option-old platform-facebook" data-platform="facebook">
+                                        <div class="platform-icon-old">
+                                            <i class="fab fa-facebook"></i>
+                                        </div>
+                                        <div class="platform-name-old">Facebook</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedPlatforms-old" value="wordpress">
+                        </div>
+                        
+                        <!-- Schedule -->
+                        <div class="form-group-old">
+                            <label class="form-label-old" for="publishDate-old">
+                                <i class="fas fa-calendar-alt"></i>
+                                Schedule Post <span class="optional-field">(Optional)</span>
+                            </label>
+                            <input type="datetime-local" class="form-input-old" id="publishDate-old">
+                            <div class="schedule-hint-old">Leave empty to publish immediately</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Tab Content -->
+                    <div id="image-tab-old" class="tab-content-old">
+                        <div class="form-group-old">
+                            <label class="form-label-old">
+                                <i class="fas fa-image"></i>
+                                Featured Image Options <span class="optional-field">(Optional)</span>
+                            </label>
+                            
+                            <!-- Image Upload Area -->
+                            <div class="image-upload-old" onclick="document.getElementById('image-upload-old').click()">
+                                <div style="font-size: 48px; margin-bottom: 16px; color: var(--primary);">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div style="font-weight: 600; margin-bottom: 8px;">Upload Image</div>
+                                <div style="color: #6b7280;">Click to browse or drag and drop</div>
+                                <input type="file" id="image-upload-old" accept="image/*" style="display: none;" 
+                                       onchange="handleImageUploadOld(event)">
+                            </div>
+                            
+                            <!-- Image Preview -->
+                            <img id="image-preview-old" class="image-preview-old" src="" alt="Preview">
+                            
+                            <div style="text-align: center; margin: 20px 0; color: #64748b; font-style: italic;">OR</div>
+                            
+                            <!-- Generate AI Image Button -->
+                            <button class="btn-old btn-outline-old" onclick="generateAIImageOld()" style="width: 100%; margin-bottom: 20px;">
+                                <i class="fas fa-robot"></i>
+                                Generate AI Image
+                            </button>
+                            
+                            <!-- Image URL Input -->
+                            <div>
+                                <label class="form-label-old">Or enter image URL:</label>
+                                <input type="text" id="image-url-old" class="form-input-old" 
+                                       placeholder="https://example.com/image.jpg">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Tab Content -->
+                    <div id="social-tab-old" class="tab-content-old">
+                        <div class="form-group-old">
+                            <label class="form-label-old">
+                                <i class="fas fa-share-square"></i>
+                                Create Social Media Posts <span class="optional-field">(Optional)</span>
+                            </label>
+                            <p class="text-muted small mb-3">Generate platform-specific posts from your content</p>
+                            
+                            <!-- Social Media Buttons -->
+                            <div class="social-buttons-old">
+                                <div class="social-btn-old twitter" onclick="generateSocialPostOld('twitter')">
                                     <i class="fab fa-twitter"></i>
+                                    <div>
+                                        <div class="platform-name-old">Twitter Post</div>
+                                        <small>280 characters optimized</small>
+                                    </div>
                                 </div>
-                                <div class="platform-name">Twitter</div>
-                                <div class="platform-type">Micro-blog</div>
-                            </div>
-                            <div class="platform-option platform-linkedin active" data-platform="linkedin">
-                                <div class="platform-icon">
+                                
+                                <div class="social-btn-old linkedin" onclick="generateSocialPostOld('linkedin')">
                                     <i class="fab fa-linkedin"></i>
+                                    <div>
+                                        <div class="platform-name-old">LinkedIn Post</div>
+                                        <small>Professional format</small>
+                                    </div>
                                 </div>
-                                <div class="platform-name">LinkedIn</div>
-                                <div class="platform-type">Professional</div>
-                            </div>
-                            <div class="platform-option platform-facebook active" data-platform="facebook">
-                                <div class="platform-icon">
+                                
+                                <div class="social-btn-old facebook" onclick="generateSocialPostOld('facebook')">
                                     <i class="fab fa-facebook"></i>
+                                    <div>
+                                        <div class="platform-name-old">Facebook Post</div>
+                                        <small>Engaging format</small>
+                                    </div>
                                 </div>
-                                <div class="platform-name">Facebook</div>
-                                <div class="platform-type">Social</div>
+                                
+                                <div class="social-btn-old instagram" onclick="generateSocialPostOld('instagram')">
+                                    <i class="fab fa-instagram"></i>
+                                    <div>
+                                        <div class="platform-name-old">Instagram</div>
+                                        <small>Visual format</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Post Preview -->
+                            <div class="mt-4" id="social-post-preview-old" style="display: none;">
+                                <label class="form-label-old">Generated Social Post:</label>
+                                <textarea id="social-post-content-old" class="form-textarea-old" rows="4"></textarea>
+                                <div class="d-flex gap-2 mt-3">
+                                    <button class="btn-old btn-primary-old btn-sm" onclick="copySocialPostOld()">
+                                        <i class="fas fa-copy"></i> Copy to Clipboard
+                                    </button>
+                                    <button class="btn-old btn-success-old btn-sm" onclick="postToSocialOld()">
+                                        <i class="fas fa-paper-plane"></i> Post Now
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <input type="hidden" id="selectedPlatforms" value="wordpress,twitter,linkedin,facebook">
-                </div>
-                
-                <!-- AI Suggestions -->
-                <div class="ai-suggestions">
-                    <div class="ai-header">
-                        <i class="fas fa-lightbulb"></i>
-                        <h5>AI Content Assistant</h5>
-                    </div>
-                    <div class="ai-buttons">
-                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestTitle()">
-                            <i class="fas fa-heading"></i>
-                            Suggest Title
+                    
+                    <!-- Status Message -->
+                    <div id="status-message-old" class="status-message-old"></div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons-old">
+                        <button class="btn-old btn-outline-old" onclick="saveAsDraftOld()" id="draftBtn">
+                            <i class="fas fa-save"></i>
+                            Save as Draft
                         </button>
-                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestOutline()">
-                            <i class="fas fa-list-ol"></i>
-                            Generate Outline
+                        <button class="btn-old btn-success-old" onclick="publishToWordPressOld()" id="publishBtn">
+                            <i class="fab fa-wordpress"></i>
+                            Publish to WordPress
                         </button>
-                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="suggestTags()">
-                            <i class="fas fa-tags"></i>
-                            Suggest Tags
-                        </button>
-                        <button type="button" class="btn btn-outline-compact btn-compact" onclick="optimizeSEO()">
-                            <i class="fas fa-search"></i>
-                            SEO Optimize
+                        <button class="btn-old btn-primary-old" onclick="schedulePostOld()" id="scheduleBtn">
+                            <i class="fas fa-calendar-check"></i>
+                            Schedule Post
                         </button>
                     </div>
                 </div>
                 
-                <!-- Preview Toggle -->
-                <div class="preview-section">
-                    <div class="preview-toggle" onclick="togglePreview()">
-                        <i class="fas fa-chevron-down"></i>
-                        <span>Preview Post</span>
+                <!-- Right Column: Preview -->
+                <div class="right-column">
+                    <h3 style="margin-top: 0; color: var(--dark);">
+                        <i class="fas fa-eye"></i>
+                        OceanWP Preview
+                    </h3>
+                    
+                    <div class="preview-box-old">
+                        <div class="preview-header-old">
+                            <h2 id="preview-title-old" style="margin: 0; font-size: 24px;">Post Title</h2>
+                            <small id="preview-date-old" style="color: #64748b;">Just now</small>
+                        </div>
+                        
+                        <div class="preview-content-old" id="preview-content-old">
+                            <p>Your content will appear here in OceanWP theme format...</p>
+                        </div>
                     </div>
-                    <div class="preview-content" id="previewContent">
-                        <div class="preview-card">
-                            <h5 id="previewTitle">Post Title Preview</h5>
-                            <div id="previewBody" class="mt-2">
-                                Post content will appear here...
-                            </div>
-                            <div class="d-flex gap-2 mt-3" id="previewPlatforms">
-                                <span class="badge bg-primary">Platforms</span>
-                            </div>
+                    
+                    <!-- Table of Contents Preview -->
+                    <div class="mt-4" id="toc-preview-old">
+                        <h4 style="color: var(--dark); margin-bottom: 15px;">
+                            <i class="fas fa-list"></i>
+                            Table of Contents
+                        </h4>
+                        <div id="preview-toc-old" style="background: white; padding: 15px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200);">
+                            <p style="color: #94a3b8; margin: 0;">Table of contents will generate automatically</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Compatibility Box -->
+                    <div class="compatibility-box-old">
+                        <h4 style="margin-top: 0; color: #065f46;">
+                            <i class="fas fa-check-circle"></i>
+                            OceanWP Compatibility
+                        </h4>
+                        <div id="compatibility-status-old" style="color: #065f46; font-size: 0.9rem;">
+                            ✅ Posts are automatically formatted for OceanWP theme<br>
+                            ✅ Responsive design optimized<br>
+                            ✅ SEO-friendly structure<br>
+                            ✅ Social media ready
                         </div>
                     </div>
                 </div>
-                
-                <!-- Action Buttons -->
-                <div class="action-buttons">
-                    <button type="button" class="btn btn-primary-compact btn-compact" onclick="schedulePost()">
-                        <i class="far fa-calendar-check"></i>
-                        Schedule Post
-                    </button>
-                    <button type="button" class="btn btn-success-compact btn-compact" onclick="publishNow()">
-                        <i class="fas fa-paper-plane"></i>
-                        Publish Now
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-old" class="loading-old">
+        <div class="loading-spinner-old"></div>
+        <div style="font-weight: 600; margin-top: 10px;">Processing...</div>
+        <div style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Please wait</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        let selectedPlatforms = ['wordpress', 'twitter', 'linkedin', 'facebook'];
-        let isLoading = false;
+  <script>
+    // ========== GLOBAL VARIABLES ==========
+    let selectedPlatformsOld = ['wordpress'];
+    let currentImageUrlOld = '';
+    let currentTitleOld = '';
+    let socialPostGeneratedOld = false;
+    let isAIGenerating = false;
+    
+    // WordPress Configuration
+    let wpConfig = {
+        siteUrl: '',
+        username: '',
+        appPassword: '',
+        isConfigured: false
+    };
+    
+    // ========== GLOBAL STATE MANAGEMENT ==========
+    window.isPublishing = false;
+    window.isScheduling = false;
+    window.isSavingDraft = false;
+    
+    // ========== DEBUG FUNCTIONS ==========
+    function toggleDebug() {
+        const debugPanel = document.getElementById('debugPanel');
+        debugPanel.style.display = debugPanel.style.display === 'block' ? 'none' : 'block';
+    }
+    
+    function addDebugLog(message) {
+        const debugContent = document.getElementById('debugContent');
+        const timestamp = new Date().toLocaleTimeString();
+        debugContent.innerHTML = `<div>[${timestamp}] ${message}</div>` + debugContent.innerHTML;
+    }
+    
+    function clearDebug() {
+        document.getElementById('debugContent').innerHTML = 'Debug cleared.';
+    }
+    
+    // ========== WORDPRESS CONFIGURATION FUNCTIONS ==========
+    function openWPConfig() {
+        document.getElementById('wpConfigModal').style.display = 'flex';
         
-        // Platform selection
-        document.querySelectorAll('.platform-option').forEach(option => {
-            option.addEventListener('click', function() {
-                const platform = this.dataset.platform;
-                const index = selectedPlatforms.indexOf(platform);
-                
-                if (index === -1) {
-                    selectedPlatforms.push(platform);
-                    this.classList.add('active');
-                } else {
-                    selectedPlatforms.splice(index, 1);
-                    this.classList.remove('active');
+        // Load saved configuration
+        const savedConfig = localStorage.getItem('wpConfig');
+        if (savedConfig) {
+            wpConfig = JSON.parse(savedConfig);
+            document.getElementById('wpSiteUrl').value = wpConfig.siteUrl || '';
+            document.getElementById('wpUsername').value = wpConfig.username || '';
+            document.getElementById('wpAppPassword').value = wpConfig.appPassword || '';
+            
+            if (wpConfig.isConfigured) {
+                document.getElementById('wp-config-status').innerHTML = '<i class="fas fa-check-circle"></i> Configured';
+                document.getElementById('wp-config-status').style.color = '#10b981';
+            }
+        }
+    }
+    
+    function closeWPConfig() {
+        document.getElementById('wpConfigModal').style.display = 'none';
+        document.getElementById('wpTestStatus').style.display = 'none';
+    }
+    
+    async function testWPConnection() {
+        const siteUrl = document.getElementById('wpSiteUrl').value.trim();
+        const username = document.getElementById('wpUsername').value.trim();
+        const appPassword = document.getElementById('wpAppPassword').value.trim();
+        
+        if (!siteUrl || !username || !appPassword) {
+            showTestStatus('Please fill all fields', 'error');
+            return;
+        }
+        
+        // Normalize URL
+        let normalizedUrl = siteUrl;
+        if (!normalizedUrl.endsWith('/')) {
+            normalizedUrl += '/';
+        }
+        if (!normalizedUrl.includes('wp-json')) {
+            normalizedUrl += 'wp-json/wp/v2/';
+        }
+        
+        showLoadingOld(true, 'Testing WordPress connection...');
+        
+        try {
+            const response = await fetch(`${normalizedUrl}posts?per_page=1`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${username}:${appPassword}`),
+                    'Content-Type': 'application/json'
                 }
-                
-                document.getElementById('selectedPlatforms').value = selectedPlatforms.join(',');
-                updatePreview();
             });
+            
+            showLoadingOld(false);
+            
+            if (response.ok) {
+                showTestStatus('✅ Connection successful! WordPress REST API is accessible.', 'success');
+                
+                // Save temporarily for validation
+                wpConfig.siteUrl = siteUrl;
+                wpConfig.username = username;
+                wpConfig.appPassword = appPassword;
+                wpConfig.isConfigured = true;
+                
+            } else {
+                showTestStatus('❌ Connection failed. Check credentials and ensure REST API is enabled.', 'error');
+            }
+            
+        } catch (error) {
+            showLoadingOld(false);
+            showTestStatus(`❌ Connection error: ${error.message}`, 'error');
+            addDebugLog(`WordPress connection error: ${error.message}`);
+        }
+    }
+    
+    function showTestStatus(message, type) {
+        const statusEl = document.getElementById('wpTestStatus');
+        statusEl.textContent = message;
+        statusEl.className = `wp-test-status wp-test-${type}`;
+        statusEl.style.display = 'block';
+    }
+    
+    function saveWPConfig() {
+        wpConfig.siteUrl = document.getElementById('wpSiteUrl').value.trim();
+        wpConfig.username = document.getElementById('wpUsername').value.trim();
+        wpConfig.appPassword = document.getElementById('wpAppPassword').value.trim();
+        wpConfig.isConfigured = true;
+        
+        // Save to localStorage
+        localStorage.setItem('wpConfig', JSON.stringify(wpConfig));
+        
+        // Update status display
+        document.getElementById('wp-config-status').innerHTML = '<i class="fas fa-check-circle"></i> Configured';
+        document.getElementById('wp-config-status').style.color = '#10b981';
+        
+        closeWPConfig();
+        showStatusOld('WordPress configuration saved successfully!', 'success');
+        addDebugLog('WordPress configuration saved');
+    }
+    
+    // ========== POST MANAGEMENT FUNCTIONS ==========
+    async function saveAsDraftOld() {
+        if (window.isSavingDraft) {
+            showStatusOld('Already saving draft. Please wait...', 'info');
+            return;
+        }
+        
+        window.isSavingDraft = true;
+        addDebugLog('Save as draft clicked');
+        
+        if (!validateFormOld()) {
+            window.isSavingDraft = false;
+            return;
+        }
+        
+        const draftBtn = document.getElementById('draftBtn');
+        const originalText = draftBtn.innerHTML;
+        draftBtn.disabled = true;
+        draftBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        
+        try {
+            const postData = getPostData();
+            postData.id = 'draft_' + Date.now();
+            postData.status = 'draft';
+            postData.savedAt = new Date().toISOString();
+            postData.lastModified = new Date().toISOString();
+            postData.type = 'draft';
+            
+            // Save to drafts section
+            const drafts = JSON.parse(localStorage.getItem('postDrafts') || '[]');
+            drafts.push(postData);
+            localStorage.setItem('postDrafts', JSON.stringify(drafts));
+            
+            // Save to all posts collection
+            saveToPostsCollection(postData);
+            
+            showStatusOld('✅ Draft saved successfully!', 'success');
+            addDebugLog('Draft saved to localStorage');
+            
+            // Clear form after saving
+            setTimeout(() => {
+                if (confirm('Draft saved! Clear form to create new post?')) {
+                    clearFormOld();
+                }
+            }, 1000);
+            
+        } catch (error) {
+            showStatusOld(`❌ Error saving draft: ${error.message}`, 'error');
+            addDebugLog(`Draft save error: ${error.message}`);
+        } finally {
+            draftBtn.disabled = false;
+            draftBtn.innerHTML = originalText;
+            window.isSavingDraft = false;
+        }
+    }
+    
+    // FIXED: Publish button now ONLY publishes immediately to WordPress
+    async function publishToWordPressOld() {
+        if (!validateFormOld()) return;
+        
+        if (!wpConfig.isConfigured) {
+            showStatusOld('Please configure WordPress settings first', 'error');
+            openWPConfig();
+            return;
+        }
+        
+        // Prevent multiple clicks while publishing
+        const publishBtn = document.getElementById('publishBtn');
+        if (publishBtn.disabled) return;
+        
+        publishBtn.disabled = true;
+        const originalText = publishBtn.innerHTML;
+        publishBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+        
+        try {
+            // SIMPLE CONFIRMATION - Just publish immediately
+            if (confirm('Publish this post to WordPress now?')) {
+                // Clear any previous status
+                document.getElementById('status-message-old').style.display = 'none';
+                
+                await publishNow();
+            }
+        } catch (error) {
+            showStatusOld(`❌ Error: ${error.message}`, 'error');
+            console.error('Publish error:', error);
+        } finally {
+            // Re-enable button
+            setTimeout(() => {
+                publishBtn.disabled = false;
+                publishBtn.innerHTML = originalText;
+            }, 2000);
+        }
+    }
+    
+    async function schedulePostOld() {
+        if (window.isScheduling) {
+            showStatusOld('Already scheduling. Please wait...', 'info');
+            return;
+        }
+        
+        window.isScheduling = true;
+        addDebugLog('Schedule post clicked');
+        
+        if (!validateFormOld()) {
+            window.isScheduling = false;
+            return;
+        }
+        
+        const scheduleBtn = document.getElementById('scheduleBtn');
+        const originalText = scheduleBtn.innerHTML;
+        scheduleBtn.disabled = true;
+        scheduleBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scheduling...';
+        
+        try {
+            const publishDate = document.getElementById('publishDate-old').value;
+            if (!publishDate) {
+                showStatusOld('Please select a schedule date', 'error');
+                addDebugLog('Schedule failed: No date selected');
+                return;
+            }
+            
+            const scheduleDate = new Date(publishDate);
+            const now = new Date();
+            
+            if (scheduleDate <= now) {
+                showStatusOld('Schedule date must be in the future', 'error');
+                addDebugLog('Schedule failed: Date in past');
+                return;
+            }
+            
+            if (confirm(`Schedule this post for ${scheduleDate.toLocaleString()}?`)) {
+                await saveAsScheduled();
+            }
+            
+        } catch (error) {
+            showStatusOld(`❌ Error: ${error.message}`, 'error');
+            console.error('Schedule error:', error);
+        } finally {
+            scheduleBtn.disabled = false;
+            scheduleBtn.innerHTML = originalText;
+            window.isScheduling = false;
+        }
+    }
+    
+    async function publishNow() {
+        // Track if we're already publishing
+        if (window.isPublishing) {
+            showStatusOld('Already publishing. Please wait...', 'info');
+            return;
+        }
+        
+        window.isPublishing = true;
+        
+        // Publish immediately to WordPress
+        showLoadingOld(true, 'Publishing to WordPress...');
+        addDebugLog('Publishing immediately...');
+        
+        try {
+            // First publish to WordPress
+            const result = await publishToWordPress();
+            
+            if (result && result.success) {
+                // Save to local storage as published (ONLY ONCE)
+                const postData = getPostData();
+                postData.id = 'pub_' + Date.now();
+                postData.status = 'published';
+                postData.publishedAt = new Date().toISOString();
+                postData.type = 'published';
+                postData.wpPostId = result.postId;
+                postData.wpPostUrl = result.postUrl;
+                
+                // Save to posts collection as published
+                saveToPostsCollection(postData);
+                
+                // Clear the form after successful publishing
+                setTimeout(() => {
+                    if (confirm('Post published successfully! Clear form to create new post?')) {
+                        clearFormOld();
+                    }
+                }, 1500);
+            }
+            
+        } catch (error) {
+            showStatusOld(`❌ Error: ${error.message}`, 'error');
+            console.error('Publish error:', error);
+        } finally {
+            showLoadingOld(false);
+            window.isPublishing = false;
+        }
+    }
+    
+    async function saveAsScheduled() {
+        // Save as scheduled (not publishing immediately)
+        showLoadingOld(true, 'Saving as scheduled post...');
+        addDebugLog('Saving as scheduled post...');
+        
+        try {
+            const postData = getPostData();
+            postData.id = 'sched_' + Date.now();
+            postData.status = 'scheduled';
+            postData.scheduledFor = document.getElementById('publishDate-old').value;
+            postData.scheduledAt = new Date().toISOString();
+            postData.type = 'scheduled';
+            
+            // Save to posts collection as scheduled
+            saveToPostsCollection(postData);
+            
+            // Save to scheduled posts for WordPress
+            const scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts') || '[]');
+            scheduledPosts.push({
+                ...postData,
+                wpPublishData: {
+                    siteUrl: wpConfig.siteUrl,
+                    username: wpConfig.username,
+                    appPassword: wpConfig.appPassword,
+                    shouldPublish: true
+                }
+            });
+            localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
+            
+            showLoadingOld(false);
+            const scheduledDate = new Date(postData.scheduledFor);
+            showStatusOld(`✅ Post scheduled for ${scheduledDate.toLocaleString()}!`, 'success');
+            addDebugLog('Post saved to scheduled section');
+            
+            // Clear form after saving
+            setTimeout(() => {
+                if (confirm('Post scheduled! Clear form to create new post?')) {
+                    clearFormOld();
+                }
+            }, 1000);
+            
+        } catch (error) {
+            showStatusOld(`❌ Error: ${error.message}`, 'error');
+            showLoadingOld(false);
+        }
+    }
+    
+    function saveToPostsCollection(postData) {
+        const posts = JSON.parse(localStorage.getItem('allPosts') || '[]');
+        
+        // Check if post already exists (by ID or by title+content hash)
+        const existingIndex = posts.findIndex(p => 
+            p.id === postData.id || 
+            (p.title === postData.title && p.content === postData.content)
+        );
+        
+        if (existingIndex !== -1) {
+            // Update existing post
+            posts[existingIndex] = {
+                ...posts[existingIndex],
+                ...postData,
+                lastModified: new Date().toISOString()
+            };
+        } else {
+            // Add new post
+            postData.createdAt = new Date().toISOString();
+            postData.platforms = selectedPlatformsOld;
+            postData.featuredImage = currentImageUrlOld || document.getElementById('image-url-old').value.trim();
+            posts.push(postData);
+        }
+        
+        localStorage.setItem('allPosts', JSON.stringify(posts));
+        addDebugLog(`Post saved to ${postData.type} collection (${existingIndex !== -1 ? 'updated' : 'new'})`);
+    }
+    
+    function getPostData() {
+        return {
+            title: document.getElementById('title-old').value.trim(),
+            content: document.getElementById('content-old').value.trim(),
+            excerpt: document.getElementById('excerpt-old').value.trim() || 
+                     document.getElementById('content-old').value.substring(0, 150) + '...',
+            categories: getSelectedCategories(),
+            tags: getTagsArray(),
+            featured_image: currentImageUrlOld || document.getElementById('image-url-old').value.trim(),
+            content_type: document.getElementById('content-type-old').value,
+            enable_toc: document.getElementById('enable-toc-old').checked,
+            publish_date: document.getElementById('publishDate-old').value
+        };
+    }
+    
+    // Function to clear form
+    function clearFormOld() {
+        document.getElementById('title-old').value = '';
+        document.getElementById('content-old').value = '';
+        document.getElementById('excerpt-old').value = '';
+        document.getElementById('categories-old').selectedIndex = 0;
+        document.getElementById('tags-old').value = '';
+        document.getElementById('image-url-old').value = '';
+        document.getElementById('image-preview-old').src = '';
+        document.getElementById('image-preview-old').style.display = 'none';
+        document.getElementById('social-post-content-old').value = '';
+        document.getElementById('social-post-preview-old').style.display = 'none';
+        
+        // Set default datetime to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(12, 0, 0, 0);
+        document.getElementById('publishDate-old').value = tomorrow.toISOString().slice(0, 16);
+        
+        // Clear status
+        document.getElementById('status-message-old').style.display = 'none';
+        
+        // Reset preview
+        updatePreviewOld();
+        updateCharCounterOld();
+        
+        currentImageUrlOld = '';
+        socialPostGeneratedOld = false;
+        
+        addDebugLog('Form cleared');
+    }
+    
+    // Schedule checker function
+    function checkScheduledPosts() {
+        const scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts') || '[]');
+        const now = new Date();
+        
+        scheduledPosts.forEach((post, index) => {
+            const scheduledDate = new Date(post.scheduledFor);
+            
+            if (scheduledDate <= now && post.wpPublishData && post.wpPublishData.shouldPublish) {
+                // Time to publish this scheduled post
+                publishScheduledPost(post, index);
+            }
         });
-        
-        // Character counter
-        function updateCharCounter() {
-            const content = document.getElementById('postContent').value;
-            const counter = document.getElementById('charCounter');
-            const charCount = content.length;
+    }
+    
+    async function publishScheduledPost(post, index) {
+        try {
+            // Update WordPress configuration temporarily
+            const tempConfig = wpConfig;
+            wpConfig = post.wpPublishData;
             
-            counter.textContent = `${charCount}/5000`;
+            // Prepare WordPress post data
+            const wpPostData = {
+                title: post.title,
+                content: post.content,
+                status: 'publish',
+                excerpt: post.excerpt,
+                date: new Date().toISOString()
+            };
             
-            if (charCount > 4500) {
-                counter.classList.add('warning');
-                counter.classList.remove('danger');
-            } else if (charCount > 4900) {
-                counter.classList.add('danger');
-                counter.classList.remove('warning');
-            } else {
-                counter.classList.remove('warning', 'danger');
+            // Publish to WordPress
+            let wpApiUrl = wpConfig.siteUrl;
+            if (!wpApiUrl.endsWith('/')) wpApiUrl += '/';
+            if (!wpApiUrl.includes('wp-json')) {
+                wpApiUrl += 'wp-json/wp/v2/posts';
             }
             
-            updatePreview();
+            const response = await fetch(wpApiUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(wpPostData)
+            });
+            
+            if (response.ok) {
+                // Remove from scheduled posts
+                const scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts') || '[]');
+                scheduledPosts.splice(index, 1);
+                localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
+                
+                // Update in allPosts collection
+                const allPosts = JSON.parse(localStorage.getItem('allPosts') || '[]');
+                const postIndex = allPosts.findIndex(p => p.id === post.id);
+                if (postIndex !== -1) {
+                    allPosts[postIndex].type = 'published';
+                    allPosts[postIndex].publishedAt = new Date().toISOString();
+                    allPosts[postIndex].scheduledFor = undefined;
+                    localStorage.setItem('allPosts', JSON.stringify(allPosts));
+                }
+                
+                addDebugLog(`Scheduled post published: ${post.title}`);
+                
+                // Show notification
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Scheduled Post Published', {
+                        body: `"${post.title}" has been published to WordPress.`,
+                        icon: '/favicon.ico'
+                    });
+                }
+            }
+            
+            // Restore original config
+            wpConfig = tempConfig;
+            
+        } catch (error) {
+            addDebugLog(`Failed to publish scheduled post: ${error.message}`);
         }
+    }
+    
+    // Initialize schedule checker
+    function initializeScheduleChecker() {
+        // Check every minute
+        setInterval(checkScheduledPosts, 60000);
         
-        // Text formatting
-        function formatText(type) {
-            const textarea = document.getElementById('postContent');
-            const start = textarea.selectionStart;
-            const end = textarea.selectionEnd;
-            const selectedText = textarea.value.substring(start, end);
+        // Also check on page load
+        checkScheduledPosts();
+        
+        addDebugLog('Schedule checker initialized');
+    }
+    
+    // ========== WORDPRESS PUBLISHING FUNCTIONS ==========
+    // FIXED: Now always publishes immediately, returns success data
+    async function publishToWordPress() {
+        showLoadingOld(true, 'Publishing to WordPress...');
+        addDebugLog('Starting WordPress publishing...');
+        
+        try {
+            // Prepare basic post data for WordPress - ALWAYS PUBLISH IMMEDIATELY
+            const postData = {
+                title: document.getElementById('title-old').value.trim(),
+                content: document.getElementById('content-old').value.trim(),
+                status: 'publish', // Always publish immediately
+                date: new Date().toISOString() // Current time
+            };
             
-            let formattedText = '';
-            switch(type) {
-                case 'bold':
-                    formattedText = `**${selectedText}**`;
-                    break;
-                case 'italic':
-                    formattedText = `*${selectedText}*`;
-                    break;
-                case 'link':
-                    const url = prompt('Enter URL:', 'https://');
-                    if (url) {
-                        formattedText = `[${selectedText}](${url})`;
-                    }
-                    break;
-                case 'list':
-                    formattedText = `\n• ${selectedText}\n`;
-                    break;
-                case 'code':
-                    formattedText = `\`${selectedText}\``;
-                    break;
+            // Add excerpt if provided
+            const excerpt = document.getElementById('excerpt-old').value.trim();
+            if (excerpt) {
+                postData.excerpt = excerpt;
             }
             
-            if (formattedText) {
-                textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
-                textarea.focus();
-                textarea.selectionStart = textarea.selectionEnd = start + formattedText.length;
-                updateCharCounter();
+            // IGNORE schedule date completely - always publish now
+            
+            addDebugLog(`Post data prepared: ${JSON.stringify({
+                title: postData.title.substring(0, 50) + '...',
+                content_length: postData.content.length,
+                status: postData.status
+            })}`);
+            
+            // Normalize WordPress URL
+            let wpApiUrl = wpConfig.siteUrl;
+            if (!wpApiUrl.endsWith('/')) {
+                wpApiUrl += '/';
             }
-        }
-        
-        // Preview toggle
-        function togglePreview() {
-            const previewToggle = document.querySelector('.preview-toggle');
-            const previewContent = document.getElementById('previewContent');
-            
-            previewToggle.classList.toggle('active');
-            previewContent.classList.toggle('show');
-            
-            if (previewContent.classList.contains('show')) {
-                updatePreview();
-            }
-        }
-        
-        // Update preview
-        function updatePreview() {
-            const title = document.getElementById('postTitle').value || 'Post Title Preview';
-            const content = document.getElementById('postContent').value || 'Post content will appear here...';
-            
-            document.getElementById('previewTitle').textContent = title;
-            document.getElementById('previewBody').textContent = content.length > 200 ? content.substring(0, 200) + '...' : content;
-            
-            // Update platforms preview
-            const platformsPreview = document.getElementById('previewPlatforms');
-            platformsPreview.innerHTML = selectedPlatforms.map(platform => 
-                `<span class="badge bg-primary">${platform.charAt(0).toUpperCase() + platform.slice(1)}</span>`
-            ).join('');
-        }
-        
-        // Loading state
-        function setLoading(state) {
-            isLoading = state;
-            const form = document.getElementById('postForm');
-            const buttons = document.querySelectorAll('.btn-compact');
-            
-            if (state) {
-                form.classList.add('loading');
-                buttons.forEach(btn => {
-                    btn.disabled = true;
-                    const originalHTML = btn.innerHTML;
-                    btn.setAttribute('data-original', originalHTML);
-                    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
-                });
-            } else {
-                form.classList.remove('loading');
-                buttons.forEach(btn => {
-                    btn.disabled = false;
-                    const originalHTML = btn.getAttribute('data-original');
-                    if (originalHTML) {
-                        btn.innerHTML = originalHTML;
-                    }
-                });
-            }
-        }
-        
-        // Schedule post
-        async function schedulePost() {
-            const title = document.getElementById('postTitle').value;
-            const content = document.getElementById('postContent').value;
-            const publishDate = document.getElementById('publishDate').value;
-            const category = document.getElementById('postCategory').value;
-            
-            if (!title || !content) {
-                showNotification('Please enter title and content', 'error');
-                return;
+            if (!wpApiUrl.includes('wp-json')) {
+                wpApiUrl += 'wp-json/wp/v2/posts';
+            } else if (!wpApiUrl.endsWith('posts')) {
+                wpApiUrl = wpApiUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/posts');
             }
             
-            setLoading(true);
+            // Upload featured image if available (optional)
+            let featuredImageId = null;
+            const imageUrl = currentImageUrlOld || document.getElementById('image-url-old').value.trim();
+            if (imageUrl) {
+                featuredImageId = await uploadFeaturedImage(imageUrl);
+            }
             
-            try {
-                const response = await fetch('/api/create-post', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        title, 
-                        content, 
-                        publish_date: publishDate, 
-                        platforms: selectedPlatforms,
-                        category
-                    })
+            if (featuredImageId) {
+                postData.featured_media = featuredImageId;
+            }
+            
+            // Send post to WordPress
+            const response = await fetch(wpApiUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(postData)
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                addDebugLog(`WordPress response: ${JSON.stringify(data)}`);
+                
+                const postId = data.id;
+                
+                // Now handle optional categories and tags if provided (separate calls)
+                await handleOptionalTaxonomies(postId);
+                
+                const postUrl = data.link || `${wpConfig.siteUrl}?p=${postId}`;
+                const message = 'Post published successfully to WordPress!';
+                
+                // Show success modal with post link
+                showSuccessModal({
+                    title: 'Post Published Successfully!',
+                    message: message,
+                    postUrl: postUrl,
+                    postId: postId,
+                    editUrl: data.link ? data.link.replace(/\/$/, '') + '/edit' : null
                 });
                 
-                const result = await response.json();
-                if (result.success) {
-                    showNotification('Post scheduled successfully!', 'success');
-                    setTimeout(() => {
-                        window.location.href = '/dashboard';
-                    }, 1500);
-                } else {
-                    showNotification(result.error || 'Failed to schedule post', 'error');
-                    setLoading(false);
-                }
-            } catch (error) {
-                showNotification('Network error. Please try again.', 'error');
-                setLoading(false);
-            }
-        }
-        
-        // Publish now
-        async function publishNow() {
-            const title = document.getElementById('postTitle').value;
-            const content = document.getElementById('postContent').value;
-            const category = document.getElementById('postCategory').value;
-            
-            if (!title || !content) {
-                showNotification('Please enter title and content', 'error');
-                return;
-            }
-            
-            if (!confirm('Are you sure you want to publish this post immediately?')) {
-                return;
-            }
-            
-            setLoading(true);
-            
-            try {
-                const response = await fetch('/api/publish-now', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        title, 
-                        content, 
-                        platforms: selectedPlatforms,
-                        category
-                    })
-                });
+                // Return success data for local storage
+                return {
+                    success: true,
+                    postId: postId,
+                    postUrl: postUrl
+                };
                 
-                const result = await response.json();
-                if (result.success) {
-                    const successCount = result.results.filter(r => r.success).length;
-                    showNotification(`Published to ${successCount} platforms!`, 'success');
-                    setTimeout(() => {
-                        window.location.href = '/dashboard';
-                    }, 1500);
-                } else {
-                    showNotification(result.error || 'Failed to publish post', 'error');
-                    setLoading(false);
+            } else {
+                throw new Error(data.message || `HTTP ${response.status}: ${response.statusText}`);
+            }
+            
+        } catch (error) {
+            addDebugLog(`WordPress publishing error: ${error.message}`);
+            showStatusOld(`Error publishing to WordPress: ${error.message}`, 'error');
+            
+            // Show detailed error
+            console.error('WordPress Error:', error);
+            console.log('Post Data:', {
+                title: document.getElementById('title-old').value,
+                content_length: document.getElementById('content-old').value.length
+            });
+            throw error;
+        } finally {
+            showLoadingOld(false);
+        }
+    }
+    
+    async function handleOptionalTaxonomies(postId) {
+        try {
+            // Handle categories if selected
+            const categoryNames = getSelectedCategories();
+            if (categoryNames.length > 0) {
+                await assignCategoriesToPost(postId, categoryNames);
+            }
+            
+            // Handle tags if provided
+            const tagNames = getTagsArray();
+            if (tagNames.length > 0) {
+                await assignTagsToPost(postId, tagNames);
+            }
+            
+        } catch (error) {
+            addDebugLog(`Taxonomy assignment error: ${error.message}`);
+            // Don't fail the whole publish if taxonomy assignment fails
+            console.warn('Taxonomy assignment failed:', error);
+        }
+    }
+    
+    async function assignCategoriesToPost(postId, categoryNames) {
+        // First, get or create categories and get their IDs
+        const categoryIds = [];
+        
+        for (const categoryName of categoryNames) {
+            const categoryId = await getOrCreateCategory(categoryName);
+            if (categoryId) {
+                categoryIds.push(categoryId);
+            }
+        }
+        
+        if (categoryIds.length > 0) {
+            // Update post with categories
+            let wpUpdateUrl = wpConfig.siteUrl;
+            if (!wpUpdateUrl.endsWith('/')) {
+                wpUpdateUrl += '/';
+            }
+            if (!wpUpdateUrl.includes('wp-json')) {
+                wpUpdateUrl += 'wp-json/wp/v2/posts/';
+            } else if (!wpUpdateUrl.endsWith('posts/')) {
+                wpUpdateUrl = wpUpdateUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/posts/');
+            }
+            wpUpdateUrl += postId;
+            
+            const response = await fetch(wpUpdateUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    categories: categoryIds
+                })
+            });
+            
+            if (response.ok) {
+                addDebugLog(`Categories assigned: ${categoryIds.join(', ')}`);
+            }
+        }
+    }
+    
+    async function assignTagsToPost(postId, tagNames) {
+        // First, get or create tags and get their IDs
+        const tagIds = [];
+        
+        for (const tagName of tagNames) {
+            const tagId = await getOrCreateTag(tagName);
+            if (tagId) {
+                tagIds.push(tagId);
+            }
+        }
+        
+        if (tagIds.length > 0) {
+            // Update post with tags
+            let wpUpdateUrl = wpConfig.siteUrl;
+            if (!wpUpdateUrl.endsWith('/')) {
+                wpUpdateUrl += '/';
+            }
+            if (!wpUpdateUrl.includes('wp-json')) {
+                wpUpdateUrl += 'wp-json/wp/v2/posts/';
+            } else if (!wpUpdateUrl.endsWith('posts/')) {
+                wpUpdateUrl = wpUpdateUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/posts/');
+            }
+            wpUpdateUrl += postId;
+            
+            const response = await fetch(wpUpdateUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    tags: tagIds
+                })
+            });
+            
+            if (response.ok) {
+                addDebugLog(`Tags assigned: ${tagIds.join(', ')}`);
+            }
+        }
+    }
+    
+    async function getOrCreateCategory(categoryName) {
+        // First, try to find existing category
+        let wpCategoriesUrl = wpConfig.siteUrl;
+        if (!wpCategoriesUrl.endsWith('/')) {
+            wpCategoriesUrl += '/';
+        }
+        if (!wpCategoriesUrl.includes('wp-json')) {
+            wpCategoriesUrl += 'wp-json/wp/v2/categories';
+        } else if (!wpCategoriesUrl.endsWith('categories')) {
+            wpCategoriesUrl = wpCategoriesUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/categories');
+        }
+        
+        // Search for category by name
+        const searchUrl = `${wpCategoriesUrl}?search=${encodeURIComponent(categoryName)}`;
+        
+        try {
+            const searchResponse = await fetch(searchUrl, {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
                 }
-            } catch (error) {
-                showNotification('Network error. Please try again.', 'error');
-                setLoading(false);
-            }
-        }
-        
-        // AI Functions
-        function generateWithAI() {
-            const topics = [
-                "Bitcoin's Market Outlook for 2024",
-                "Ethereum Layer 2 Solutions Comparison",
-                "DeFi Yield Farming Strategies in Bull Market",
-                "NFT Market Trends and Opportunities",
-                "Crypto Regulatory Updates Worldwide",
-                "The Rise of Real-World Assets in DeFi",
-                "Layer 2 Scaling Solutions Battle",
-                "AI and Blockchain Convergence Trends"
-            ];
+            });
             
-            const topic = topics[Math.floor(Math.random() * topics.length)];
-            const intro = "This AI-generated content provides an in-depth analysis of current market trends...";
-            const points = [
-                "• Market analysis and current sentiment",
-                "• Technical insights and price predictions",
-                "• Risk assessment and investment strategies",
-                "• Future predictions and growth opportunities",
-                "• Comparative analysis with traditional finance"
-            ];
-            
-            document.getElementById('postTitle').value = topic;
-            document.getElementById('postContent').value = `${intro}\n\n${points.join('\n')}\n\nGenerated by AI on ${new Date().toLocaleDateString()}.`;
-            updateCharCounter();
-            showNotification('AI content generated! Review and edit as needed.', 'info');
-        }
-        
-        function suggestTitle() {
-            const titles = [
-                "The Future of Decentralized Finance in 2024",
-                "Bitcoin Halving: What to Expect Next",
-                "Ethereum's Roadmap to Mass Adoption",
-                "Top 5 Crypto Projects to Watch This Year",
-                "Navigating Crypto Regulations in 2024",
-                "The Impact of Institutional Adoption on Crypto Markets",
-                "Web3 Gaming: The Next Frontier",
-                "Sustainable Blockchain Solutions"
-            ];
-            
-            const title = titles[Math.floor(Math.random() * titles.length)];
-            document.getElementById('postTitle').value = title;
-            updatePreview();
-            showNotification('Title suggested!', 'info');
-        }
-        
-        function suggestOutline() {
-            const outline = `# Key Points Outline:\n\n1. Introduction & Market Context\n2. Current Trends & Analysis\n3. Technical Insights & Data\n4. Risk Assessment & Mitigation\n5. Future Predictions & Opportunities\n6. Conclusion & Recommendations\n\n*Generated by AI assistant*`;
-            
-            const content = document.getElementById('postContent');
-            content.value = content.value ? content.value + '\n\n' + outline : outline;
-            updateCharCounter();
-            showNotification('Outline generated!', 'info');
-        }
-        
-        function suggestTags() {
-            const tags = "#crypto #blockchain #bitcoin #ethereum #defi #nft #web3 #trading #investment #technology";
-            const content = document.getElementById('postContent');
-            content.value = content.value ? content.value + '\n\n' + tags : tags;
-            updateCharCounter();
-            showNotification('Tags added!', 'info');
-        }
-        
-        function optimizeSEO() {
-            const title = document.getElementById('postTitle').value;
-            if (!title) {
-                showNotification('Please enter a title first', 'warning');
-                return;
+            if (searchResponse.ok) {
+                const categories = await searchResponse.json();
+                // Check if category exists
+                const existingCategory = categories.find(cat => cat.name.toLowerCase() === categoryName.toLowerCase());
+                if (existingCategory) {
+                    return existingCategory.id;
+                }
             }
             
-            // Add SEO improvements
-            const seoTips = `\n\n---\n*SEO Optimized*\n• Primary Keyword: "${title.toLowerCase().split(' ').slice(0, 3).join(' ')}"\n• Meta Description: "${title.substring(0, 120)}..."\n• Keywords: cryptocurrency, blockchain, digital assets\n• Readability: Grade 8 level\n• Internal Links: 3+ recommended`;
+            // Create new category if not found
+            const createResponse = await fetch(wpCategoriesUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: categoryName
+                })
+            });
             
-            const content = document.getElementById('postContent');
-            content.value = content.value ? content.value + '\n' + seoTips : seoTips;
-            updateCharCounter();
-            showNotification('SEO optimization applied!', 'success');
+            if (createResponse.ok) {
+                const newCategory = await createResponse.json();
+                return newCategory.id;
+            }
+            
+        } catch (error) {
+            addDebugLog(`Category creation error for "${categoryName}": ${error.message}`);
         }
         
-        // Notification system
-        function showNotification(message, type) {
-            const notification = document.createElement('div');
-            notification.className = `custom-notification position-fixed top-0 end-0 m-3 fade show`;
-            notification.style.zIndex = '9999';
+        return null;
+    }
+    
+    async function getOrCreateTag(tagName) {
+        // First, try to find existing tag
+        let wpTagsUrl = wpConfig.siteUrl;
+        if (!wpTagsUrl.endsWith('/')) {
+            wpTagsUrl += '/';
+        }
+        if (!wpTagsUrl.includes('wp-json')) {
+            wpTagsUrl += 'wp-json/wp/v2/tags';
+        } else if (!wpTagsUrl.endsWith('tags')) {
+            wpTagsUrl = wpTagsUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/tags');
+        }
+        
+        // Search for tag by name
+        const searchUrl = `${wpTagsUrl}?search=${encodeURIComponent(tagName)}`;
+        
+        try {
+            const searchResponse = await fetch(searchUrl, {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                }
+            });
             
-            const bgColor = type === 'success' ? 'bg-success' : 
-                            type === 'error' ? 'bg-danger' : 
-                            type === 'warning' ? 'bg-warning' : 'bg-primary';
-            const icon = type === 'success' ? 'fa-check-circle' : 
-                        type === 'error' ? 'fa-exclamation-circle' : 
-                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            if (searchResponse.ok) {
+                const tags = await searchResponse.json();
+                // Check if tag exists
+                const existingTag = tags.find(tag => tag.name.toLowerCase() === tagName.toLowerCase());
+                if (existingTag) {
+                    return existingTag.id;
+                }
+            }
             
-            notification.innerHTML = `
-                <div class="toast align-items-center text-white ${bgColor} border-0" role="alert">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            <i class="fas ${icon} me-2"></i>
-                            ${message}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            // Create new tag if not found
+            const createResponse = await fetch(wpTagsUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: tagName
+                })
+            });
+            
+            if (createResponse.ok) {
+                const newTag = await createResponse.json();
+                return newTag.id;
+            }
+            
+        } catch (error) {
+            addDebugLog(`Tag creation error for "${tagName}": ${error.message}`);
+        }
+        
+        return null;
+    }
+    
+    async function uploadFeaturedImage(imageUrl) {
+        try {
+            addDebugLog(`Uploading featured image: ${imageUrl}`);
+            
+            // Normalize media URL
+            let wpMediaUrl = wpConfig.siteUrl;
+            if (!wpMediaUrl.endsWith('/')) {
+                wpMediaUrl += '/';
+            }
+            if (!wpMediaUrl.includes('wp-json')) {
+                wpMediaUrl += 'wp-json/wp/v2/media';
+            } else if (!wpMediaUrl.endsWith('media')) {
+                wpMediaUrl = wpMediaUrl.replace(/wp-json\/wp\/v2\/?$/, 'wp-json/wp/v2/media');
+            }
+            
+            // Create FormData for file upload
+            const formData = new FormData();
+            
+            // If imageUrl is a data URL or blob URL
+            if (imageUrl.startsWith('data:')) {
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                formData.append('file', blob, 'featured-image.jpg');
+            } else {
+                // For external URLs, we need to download first
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                formData.append('file', blob, 'featured-image.jpg');
+            }
+            
+            // Upload to WordPress
+            const response = await fetch(wpMediaUrl, {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Basic ' + btoa(`${wpConfig.username}:${wpConfig.appPassword}`)
+                },
+                body: formData
+            });
+            
+            if (response.ok) {
+                const mediaData = await response.json();
+                addDebugLog(`Featured image uploaded. ID: ${mediaData.id}`);
+                return mediaData.id;
+            } else {
+                addDebugLog('Failed to upload featured image, skipping...');
+                return null;
+            }
+            
+        } catch (error) {
+            addDebugLog(`Image upload error: ${error.message}`);
+            return null;
+        }
+    }
+    
+    function showSuccessModal(details) {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        `;
+        
+        modal.innerHTML = `
+            <div style="
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                max-width: 500px;
+                width: 90%;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            ">
+                <h4 style="margin-top: 0; color: #10b981; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    ${details.title}
+                </h4>
+                
+                <div style="margin: 20px 0; color: #334155;">
+                    <p>${details.message}</p>
+                    
+                    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <strong>Post Details:</strong><br>
+                        ID: ${details.postId}<br>
+                        URL: <a href="${details.postUrl}" target="_blank" style="color: #3b82f6;">${details.postUrl}</a>
                     </div>
                 </div>
-            `;
-            
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                notification.remove();
-            }, 3000);
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button id="closeSuccessModal" class="btn-old btn-outline-old">
+                        <i class="fas fa-times"></i>
+                        Close
+                    </button>
+                    <a href="${details.postUrl}" target="_blank" 
+                       class="btn-old btn-primary-old" style="text-decoration: none;">
+                        <i class="fas fa-external-link-alt"></i>
+                        View Post
+                    </a>
+                    ${details.editUrl ? `
+                    <a href="${details.editUrl}" target="_blank" 
+                       class="btn-old btn-outline-old" style="text-decoration: none;">
+                        <i class="fas fa-edit"></i>
+                        Edit in WordPress
+                    </a>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Add event listener for close button
+        setTimeout(() => {
+            const closeBtn = document.getElementById('closeSuccessModal');
+            if (closeBtn) {
+                closeBtn.onclick = function() {
+                    modal.remove();
+                    // Clear any publishing state
+                    window.isPublishing = false;
+                    const publishBtn = document.getElementById('publishBtn');
+                    if (publishBtn) {
+                        publishBtn.disabled = false;
+                        publishBtn.innerHTML = '<i class="fab fa-wordpress"></i> Publish to WordPress';
+                    }
+                };
+            }
+        }, 100);
+    }
+    
+    // ========== HELPER FUNCTIONS ==========
+    function getSelectedCategories() {
+        const selected = [];
+        const select = document.getElementById('categories-old');
+        Array.from(select.selectedOptions).forEach(option => {
+            if (option.value) { // Skip empty option
+                selected.push(option.value);
+            }
+        });
+        return selected;
+    }
+    
+    function getTagsArray() {
+        const tagsInput = document.getElementById('tags-old').value;
+        return tagsInput.split(',').map(tag => tag.trim()).filter(tag => tag);
+    }
+    
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        addDebugLog('Page loaded');
+        
+        // Reset all button states
+        document.getElementById('publishBtn').disabled = false;
+        document.getElementById('publishBtn').innerHTML = '<i class="fab fa-wordpress"></i> Publish to WordPress';
+        document.getElementById('scheduleBtn').disabled = false;
+        document.getElementById('scheduleBtn').innerHTML = '<i class="fas fa-calendar-check"></i> Schedule Post';
+        document.getElementById('draftBtn').disabled = false;
+        document.getElementById('draftBtn').innerHTML = '<i class="fas fa-save"></i> Save as Draft';
+        
+        // Load title suggestions
+        loadTitleSuggestionsOld();
+        
+        // Set default datetime to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(12, 0, 0, 0);
+        document.getElementById('publishDate-old').value = tomorrow.toISOString().slice(0, 16);
+        
+        // Initialize character counter
+        updateCharCounterOld();
+        
+        // Platform selection
+        document.querySelectorAll('.platform-option-old').forEach(option => {
+            if (!option.dataset.platform || option.dataset.platform !== 'wordpress') {
+                option.addEventListener('click', function() {
+                    const platform = this.dataset.platform;
+                    const index = selectedPlatformsOld.indexOf(platform);
+                    
+                    if (index === -1) {
+                        selectedPlatformsOld.push(platform);
+                        this.classList.add('active');
+                    } else {
+                        selectedPlatformsOld.splice(index, 1);
+                        this.classList.remove('active');
+                    }
+                    
+                    document.getElementById('selectedPlatforms-old').value = selectedPlatformsOld.join(',');
+                    addDebugLog(`Platforms updated: ${selectedPlatformsOld.join(', ')}`);
+                    showStatusOld(`Platforms: ${selectedPlatformsOld.join(', ')}`, 'info');
+                });
+            }
+        });
+        
+        // Load WordPress configuration
+        const savedConfig = localStorage.getItem('wpConfig');
+        if (savedConfig) {
+            wpConfig = JSON.parse(savedConfig);
+            if (wpConfig.isConfigured) {
+                document.getElementById('wp-config-status').innerHTML = '<i class="fas fa-check-circle"></i> Configured';
+                document.getElementById('wp-config-status').style.color = '#10b981';
+            }
         }
         
-        // Auto-update preview when typing
-        document.getElementById('postTitle').addEventListener('input', updatePreview);
-        document.getElementById('postContent').addEventListener('input', updatePreview);
-        document.getElementById('postCategory').addEventListener('change', updatePreview);
-        
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', () => {
-            updateCharCounter();
-            updatePreview();
-            
-            // Set default datetime to tomorrow
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            tomorrow.setHours(12, 0, 0, 0);
-            document.getElementById('publishDate').value = tomorrow.toISOString().slice(0, 16);
+        // Auto-update preview
+        document.getElementById('title-old').addEventListener('input', function() {
+            updatePreviewOld();
+            addDebugLog(`Title changed: ${this.value.substring(0, 50)}...`);
         });
-    </script>
+        
+        document.getElementById('content-old').addEventListener('input', function() {
+            updateCharCounterOld();
+            updatePreviewOld();
+        });
+        
+        // Update date in preview
+        updatePreviewDate();
+        
+        // Add event listeners to action buttons
+        document.getElementById('draftBtn').addEventListener('click', saveAsDraftOld);
+        document.getElementById('publishBtn').addEventListener('click', publishToWordPressOld);
+        document.getElementById('scheduleBtn').addEventListener('click', schedulePostOld);
+        
+        // Initialize schedule checker
+        initializeScheduleChecker();
+        
+        // Request notification permission
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+        
+        addDebugLog('Initialization complete');
+    });
+    
+    // ========== TAB FUNCTIONS ==========
+    function switchTabOld(tabName) {
+        addDebugLog(`Switching to tab: ${tabName}`);
+        
+        // Update tabs
+        document.querySelectorAll('.tab-old').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-content-old').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Activate selected tab
+        document.querySelector(`[onclick="switchTabOld('${tabName}')"]`).classList.add('active');
+        document.getElementById(`${tabName}-tab-old`).classList.add('active');
+        
+        showStatusOld(`Switched to ${tabName} tab`, 'info');
+    }
+    
+    // ========== IMAGE HANDLING ==========
+    function handleImageUploadOld(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        addDebugLog(`Image upload started: ${file.name}`);
+        
+        // Check file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            showStatusOld('Image too large. Maximum size is 5MB.', 'error');
+            addDebugLog('Image upload failed: File too large');
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('image-preview-old');
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+            
+            // Clear other image options
+            document.getElementById('image-url-old').value = '';
+            currentImageUrlOld = e.target.result;
+            
+            addDebugLog('Image uploaded successfully');
+            showStatusOld('Image uploaded successfully!', 'success');
+        };
+        
+        reader.onerror = function() {
+            addDebugLog('Image upload failed: Read error');
+            showStatusOld('Failed to upload image', 'error');
+        };
+        
+        reader.readAsDataURL(file);
+    }
+    
+    // ========== AI CONTENT GENERATION ==========
+    async function loadTitleSuggestionsOld() {
+        try {
+            addDebugLog('Loading title suggestions...');
+            
+            // Simulate API call with better error handling
+            setTimeout(() => {
+                const titles = [
+                    "Bitcoin Market Analysis: Current Trends & Future Predictions",
+                    "Ethereum's Roadmap: What's Next for the Network Upgrade",
+                    "DeFi Revolution: Transforming Traditional Finance in 2024",
+                    "NFT Market Insights: Opportunities and Risks in Current Climate",
+                    "Crypto Regulatory Landscape: Global Updates and Impact",
+                    "Altcoin Season Analysis: Top Contenders for 2024 Growth",
+                    "Smart Contract Security: Best Practices for Developers",
+                    "Crypto Trading Strategies for Bull and Bear Markets"
+                ];
+                
+                const container = document.getElementById('title-suggestions-old');
+                container.innerHTML = '<strong style="color: #0369a1;">AI Title Suggestions:</strong><br><br>';
+                
+                titles.forEach((title, index) => {
+                    const suggestion = document.createElement('div');
+                    suggestion.className = 'suggestion-item-old';
+                    suggestion.innerHTML = `<i class="fas fa-bolt" style="color: #f59e0b; margin-right: 8px;"></i>${title}`;
+                    suggestion.onclick = () => {
+                        addDebugLog(`Title selected: ${title}`);
+                        document.getElementById('title-old').value = title;
+                        currentTitleOld = title;
+                        generateFromTitleOld();
+                    };
+                    container.appendChild(suggestion);
+                });
+                
+                addDebugLog('Title suggestions loaded');
+                showStatusOld('Title suggestions loaded', 'info');
+            }, 1000);
+        } catch (error) {
+            addDebugLog(`Error loading suggestions: ${error.message}`);
+            showStatusOld('Error loading suggestions', 'error');
+        }
+    }
+    
+    async function generateFromTitleOld() {
+        const title = document.getElementById('title-old').value.trim();
+        
+        if (!title) {
+            showStatusOld('Please enter a title first', 'error');
+            addDebugLog('AI generation failed: No title');
+            return;
+        }
+        
+        if (isAIGenerating) {
+            showStatusOld('AI is already generating content. Please wait...', 'info');
+            return;
+        }
+        
+        currentTitleOld = title;
+        isAIGenerating = true;
+        
+        addDebugLog(`Starting AI generation for title: "${title}"`);
+        showLoadingOld(true, 'Generating AI content...');
+        
+        try {
+            // Simulate API response with better content generation
+            setTimeout(() => {
+                const contentTypes = {
+                    'market_analysis': `# ${title}\n\n## Overview\nThis comprehensive analysis examines the current state of the cryptocurrency market, focusing on key trends, technical indicators, and future predictions.\n\n## Current Market Trends\n- Bitcoin dominance hovering around 52%\n- Ethereum showing strength ahead of network upgrades\n- DeFi TVL experiencing steady growth\n- Institutional adoption continues to increase\n\n## Technical Analysis\n### Key Indicators\n- **RSI Levels**: Currently at 58, indicating moderate bullish sentiment\n- **Moving Averages**: 50-day MA providing strong support\n- **Volume Patterns**: Increasing volume on breakout attempts\n\n## Future Predictions\nBased on current data and historical patterns, we anticipate:\n1. Continued growth in institutional investment\n2. Regulatory clarity in major markets\n3. Technological advancements in scalability solutions\n4. Increased mainstream adoption\n\n## Investment Recommendations\n- Maintain a diversified portfolio\n- Consider dollar-cost averaging strategy\n- Implement proper risk management protocols\n- Stay updated on regulatory developments`,
+                    
+                    'technical_analysis': `# ${title}\n\n## Chart Patterns\n### Daily Chart Analysis\n- **Support Level**: $40,000 (strong historical support)\n- **Resistance**: $45,000 (previous rejection zone)\n- **Pattern**: Ascending triangle formation\n\n### Weekly Perspective\n- Long-term trend remains bullish\n- Key moving averages providing dynamic support\n- Volume confirming institutional interest\n\n## Technical Indicators\n### MACD\n- Bullish crossover observed on daily timeframe\n- Histogram showing increasing momentum\n- Signal line trending upwards\n\n### RSI Analysis\n- Current reading: 55 (neutral territory)\n- Room for upward movement before overbought\n- Support at 45, resistance at 70\n\n## Trading Levels\n### Support Levels\n1. $40,000 (Major psychological level)\n2. $38,500 (50-day moving average)\n3. $37,000 (Strong historical support)\n\n### Resistance Levels\n1. $45,000 (Immediate resistance)\n2. $48,000 (Previous high)\n3. $50,000 (Major psychological barrier)`,
+                    
+                    'news_summary': `# ${title}\n\n## Major Developments\n### Regulatory Updates\n- SEC provides new guidance on crypto custody\n- European MiCA regulations moving forward as planned\n- Asian markets showing increased regulatory clarity\n\n### Institutional Activity\n- Major banks expanding cryptocurrency services\n- Hedge funds increasing crypto exposure\n- Corporate treasuries adding Bitcoin to balance sheets\n\n### Technological Advancements\n- Layer-2 solutions gaining significant traction\n- Cross-chain interoperability improvements\n- Enhanced security protocols across major networks\n\n## Market Impact Analysis\n- Increased liquidity across major trading pairs\n- Reduced volatility during Asian trading hours\n- Growing participation in derivatives markets\n- Improved market efficiency and price discovery\n\n## Community Response\n- Positive sentiment across social media platforms\n- Developer activity reaching all-time highs\n- Educational resources and documentation expanding\n- Community governance becoming more sophisticated`,
+                    
+                    'beginner_guide': `# ${title}\n\n## Introduction to Cryptocurrency\nCryptocurrency represents a revolutionary shift in digital finance. This comprehensive guide provides everything beginners need to start their journey safely and effectively.\n\n## Getting Started\n### 1. Education First\n- Understand blockchain technology fundamentals\n- Learn about different cryptocurrency types\n- Research market dynamics and terminology\n\n### 2. Security Basics\n- Use hardware wallets for significant holdings\n- Enable two-factor authentication everywhere\n- Never share private keys or seed phrases\n- Use strong, unique passwords\n\n### 3. First Investment Steps\n- Start with established projects (Bitcoin, Ethereum)\n- Implement dollar-cost averaging strategy\n- Only invest what you can afford to lose\n- Maintain proper portfolio diversification\n\n## Common Mistakes to Avoid\n- **FOMO Trading**: Avoid chasing hype without research\n- **Security Negligence**: Never skip security measures\n- **Emotional Trading**: Stick to your investment plan\n- **Overtrading**: Less is often more in crypto\n\n## Next Steps\n1. Open an account with a reputable exchange\n2. Start with a small, manageable investment\n3. Continue learning and staying updated\n4. Join communities for support and information`
+                };
+                
+                const contentType = document.getElementById('content-type-old').value;
+                const content = contentTypes[contentType] || contentTypes.market_analysis;
+                
+                // Update content
+                document.getElementById('content-old').value = content;
+                updateCharCounterOld();
+                
+                // Generate excerpt if empty
+                if (!document.getElementById('excerpt-old').value.trim()) {
+                    const excerpt = `Comprehensive analysis of ${title.toLowerCase()}. Covering market trends, technical indicators, and investment strategies for informed decision-making.`;
+                    document.getElementById('excerpt-old').value = excerpt;
+                }
+                
+                // Update preview
+                updatePreviewOld();
+                
+                addDebugLog(`AI content generated successfully for: "${title}"`);
+                showStatusOld('AI content generated successfully!', 'success');
+                showLoadingOld(false);
+                isAIGenerating = false;
+            }, 2500);
+            
+        } catch (error) {
+            addDebugLog(`AI generation error: ${error.message}`);
+            showStatusOld('Error generating content: ' + error.message, 'error');
+            showLoadingOld(false);
+            isAIGenerating = false;
+        }
+    }
+    
+    async function generateAIImageOld() {
+        const title = document.getElementById('title-old').value;
+        const content = document.getElementById('content-old').value;
+        
+        if (!title.trim()) {
+            showStatusOld('Please enter a title first', 'error');
+            addDebugLog('AI image generation failed: No title');
+            return;
+        }
+        
+        showLoadingOld(true, 'Generating AI image...');
+        addDebugLog('Starting AI image generation');
+        
+        // Simulate API call
+        setTimeout(() => {
+            const images = [
+                'https://images.unsplash.com/photo-1620336655055-bd87c5d1d73f?w=800&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=800&auto=format&fit=crop'
+            ];
+            
+            const randomImage = images[Math.floor(Math.random() * images.length)];
+            const preview = document.getElementById('image-preview-old');
+            preview.src = randomImage;
+            preview.style.display = 'block';
+            
+            currentImageUrlOld = randomImage;
+            document.getElementById('image-url-old').value = randomImage;
+            
+            addDebugLog('AI image generated successfully');
+            showStatusOld('AI image generated successfully!', 'success');
+            showLoadingOld(false);
+        }, 3000);
+    }
+    
+    function generateWithAIOld() {
+        const title = document.getElementById('title-old').value.trim();
+        
+        if (title) {
+            addDebugLog('Manual AI generation triggered');
+            generateFromTitleOld();
+        } else {
+            addDebugLog('Auto-generating title and content');
+            // Generate a random title first
+            const titles = [
+                "Bitcoin Market Analysis: Current Trends & Future Predictions",
+                "Ethereum's Roadmap: What's Next for the Network",
+                "DeFi Revolution: Transforming Traditional Finance",
+                "NFT Market Insights: Opportunities and Risks",
+                "Crypto Regulatory Landscape 2024"
+            ];
+            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+            document.getElementById('title-old').value = randomTitle;
+            currentTitleOld = randomTitle;
+            generateFromTitleOld();
+        }
+    }
+    
+    // ========== SOCIAL MEDIA FUNCTIONS ==========
+    function generateSocialPostOld(platform) {
+        const title = document.getElementById('title-old').value.trim();
+        const content = document.getElementById('content-old').value.trim();
+        const excerpt = document.getElementById('excerpt-old').value.trim();
+        
+        if (!title || !content) {
+            showStatusOld('Please generate content first', 'error');
+            addDebugLog('Social post generation failed: No content');
+            return;
+        }
+        
+        addDebugLog(`Generating social post for: ${platform}`);
+        
+        let socialPost = '';
+        const baseText = excerpt || content.substring(0, 180) + '...';
+        
+        switch(platform) {
+            case 'twitter':
+                socialPost = `📈 ${title}\n\n${baseText}\n\nRead full analysis: [Link]\n\n#crypto #bitcoin #ethereum #blockchain #trading #investment #DeFi #NFT`;
+                if (socialPost.length > 280) {
+                    socialPost = socialPost.substring(0, 277) + '...';
+                }
+                break;
+                
+            case 'linkedin':
+                socialPost = `${title}\n\n💼 Professional Analysis\n\n${baseText}\n\n🔍 Key Insights:\n• Market trends and analysis\n• Technical indicators breakdown\n• Risk assessment and management\n• Future predictions\n\n💡 Perfect for investors and traders looking to stay ahead in the crypto market.\n\n#Cryptocurrency #Blockchain #Finance #Investment #Trading #CryptoAnalysis #MarketResearch`;
+                break;
+                
+            case 'facebook':
+                socialPost = `🚀 ${title}\n\n${baseText}\n\nWhat's your take on this analysis? Share your thoughts in the comments! 💬\n\n👍 Like if you found this useful\n↪️ Share with fellow crypto enthusiasts\n\n🔗 Full article in comments\n\n#CryptoNews #Bitcoin #Ethereum #CryptoAnalysis #TradingTips #Investing`;
+                break;
+                
+            case 'instagram':
+                socialPost = `📊 ${title}\n\n${baseText}\n\n👇 Tap the link in bio for full detailed analysis\n\n🔗 Read the complete report\n\n💡 Follow for daily crypto insights\n\n#Crypto #Blockchain #Finance #Investing #Bitcoin #Ethereum #DeFi #NFT #CryptoNews #Trading`;
+                break;
+        }
+        
+        document.getElementById('social-post-content-old').value = socialPost;
+        document.getElementById('social-post-preview-old').style.display = 'block';
+        socialPostGeneratedOld = true;
+        
+        addDebugLog(`Social post generated for ${platform}`);
+        showStatusOld(`${platform.charAt(0).toUpperCase() + platform.slice(1)} post generated!`, 'success');
+    }
+    
+    function copySocialPostOld() {
+        const socialContent = document.getElementById('social-post-content-old');
+        socialContent.select();
+        
+        navigator.clipboard.writeText(socialContent.value)
+            .then(() => {
+                addDebugLog('Social post copied to clipboard');
+                showStatusOld('Copied to clipboard!', 'success');
+            })
+            .catch(err => {
+                addDebugLog(`Clipboard error: ${err.message}`);
+                showStatusOld('Failed to copy: ' + err, 'error');
+            });
+    }
+    
+    async function postToSocialOld() {
+        if (!socialPostGeneratedOld) {
+            showStatusOld('Generate a social post first', 'error');
+            return;
+        }
+        
+        const socialContent = document.getElementById('social-post-content-old').value;
+        addDebugLog('Posting to social media...');
+        showLoadingOld(true, 'Posting to social media...');
+        
+        // Simulate API call
+        setTimeout(() => {
+            showLoadingOld(false);
+            addDebugLog('Social post published successfully');
+            showStatusOld('Social post published successfully!', 'success');
+        }, 1500);
+    }
+    
+    // ========== VALIDATION FUNCTION ==========
+    function validateFormOld() {
+        const title = document.getElementById('title-old').value.trim();
+        const content = document.getElementById('content-old').value.trim();
+        
+        addDebugLog('Validating form...');
+        
+        if (!title) {
+            showStatusOld('Title is required', 'error');
+            document.getElementById('title-old').focus();
+            addDebugLog('Validation failed: Empty title');
+            return false;
+        }
+        
+        if (title.length < 5) {
+            showStatusOld('Title must be at least 5 characters', 'error');
+            document.getElementById('title-old').focus();
+            addDebugLog('Validation failed: Title too short');
+            return false;
+        }
+        
+        if (!content) {
+            showStatusOld('Content is required', 'error');
+            document.getElementById('content-old').focus();
+            addDebugLog('Validation failed: Empty content');
+            return false;
+        }
+        
+        if (content.length < 50) {
+            showStatusOld('Content must be at least 50 characters', 'error');
+            document.getElementById('content-old').focus();
+            addDebugLog('Validation failed: Content too short');
+            return false;
+        }
+        
+        if (selectedPlatformsOld.length === 0) {
+            showStatusOld('Please select at least one publishing platform', 'error');
+            addDebugLog('Validation failed: No platforms selected');
+            return false;
+        }
+        
+        // Check if content contains HTML tags but is valid
+        const htmlTagPattern = /<[^>]+>/;
+        if (htmlTagPattern.test(content) && !isValidHTML(content)) {
+            showStatusOld('Content contains invalid HTML. Please fix or remove HTML tags.', 'error');
+            addDebugLog('Validation failed: Invalid HTML');
+            return false;
+        }
+        
+        addDebugLog('Form validation passed');
+        return true;
+    }
+    
+    function isValidHTML(str) {
+        // Simple HTML validation
+        const div = document.createElement('div');
+        div.innerHTML = str;
+        return div.innerHTML === str;
+    }
+    
+    // ========== EDITOR FUNCTIONS ==========
+    function formatTextOld(type) {
+        const textarea = document.getElementById('content-old');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selectedText = textarea.value.substring(start, end);
+        
+        addDebugLog(`Formatting text: ${type}, selected: "${selectedText}"`);
+        
+        let formattedText = '';
+        switch(type) {
+            case 'bold':
+                formattedText = `<strong>${selectedText}</strong>`;
+                break;
+            case 'italic':
+                formattedText = `<em>${selectedText}</em>`;
+                break;
+            case 'link':
+                const url = prompt('Enter URL:', 'https://');
+                if (url) {
+                    // Validate URL
+                    try {
+                        new URL(url);
+                        formattedText = `<a href="${url}" target="_blank" rel="noopener noreferrer">${selectedText || url}</a>`;
+                    } catch (e) {
+                        showStatusOld('Please enter a valid URL', 'error');
+                        return;
+                    }
+                }
+                break;
+            case 'list':
+                const listItems = selectedText.split('\n').filter(item => item.trim());
+                if (listItems.length > 0) {
+                    formattedText = '\n<ul>\n' + listItems.map(item => `  <li>${item.trim()}</li>`).join('\n') + '\n</ul>\n';
+                } else {
+                    formattedText = '\n<ul>\n  <li>List item</li>\n</ul>\n';
+                }
+                break;
+        }
+        
+        if (formattedText) {
+            textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = start + formattedText.length;
+            updateCharCounterOld();
+            updatePreviewOld();
+            
+            addDebugLog('Text formatting applied');
+        }
+    }
+    
+    function updateCharCounterOld() {
+        const content = document.getElementById('content-old').value;
+        const counter = document.getElementById('charCounter-old');
+        const charCount = content.length;
+        
+        counter.textContent = `${charCount}/5000`;
+        
+        if (charCount > 4500) {
+            counter.classList.add('warning');
+            counter.classList.remove('danger');
+        } else if (charCount > 4900) {
+            counter.classList.add('danger');
+            counter.classList.remove('warning');
+        } else {
+            counter.classList.remove('warning', 'danger');
+        }
+    }
+    
+    // ========== PREVIEW FUNCTIONS ==========
+    function updatePreviewOld() {
+        const previewTitle = document.getElementById('title-old').value || 'Post Title';
+        const previewContent = document.getElementById('content-old').value || 'Your content will appear here...';
+        
+        document.getElementById('preview-title-old').textContent = previewTitle;
+        document.getElementById('preview-content-old').innerHTML = formatPreviewContentOld(previewContent);
+        
+        // Show/hide TOC preview
+        const tocEnabled = document.getElementById('enable-toc-old').checked;
+        const tocPreview = document.getElementById('toc-preview-old');
+        if (tocEnabled) {
+            const toc = generateTOCold(previewContent);
+            document.getElementById('preview-toc-old').innerHTML = toc;
+            tocPreview.style.display = 'block';
+        } else {
+            tocPreview.style.display = 'none';
+        }
+        
+        // Update date
+        updatePreviewDate();
+        
+        addDebugLog('Preview updated');
+    }
+    
+    function updatePreviewDate() {
+        const now = new Date();
+        const options = { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric', 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        };
+        const formattedDate = now.toLocaleDateString('en-US', options);
+        document.getElementById('preview-date-old').textContent = formattedDate;
+    }
+    
+    function formatPreviewContentOld(content) {
+        // Convert markdown-style headers to HTML
+        let formatted = content
+            .replace(/^# (.*$)/gm, '<h3 style="color: #1e293b; margin-top: 20px; font-size: 24px;">$1</h3>')
+            .replace(/^## (.*$)/gm, '<h4 style="color: #334155; margin-top: 16px; font-size: 20px;">$1</h4>')
+            .replace(/^### (.*$)/gm, '<h5 style="color: #475569; margin-top: 12px; font-size: 18px;">$1</h5>');
+        
+        // Handle existing HTML tags
+        formatted = formatted
+            .replace(/<ul>/g, '<ul style="padding-left: 20px; color: #475569; margin: 10px 0;">')
+            .replace(/<li>/g, '<li style="margin-bottom: 8px; padding-left: 5px;">')
+            .replace(/<p>/g, '<p style="margin-bottom: 15px; color: #475569; line-height: 1.6;">')
+            .replace(/<strong>/g, '<strong style="color: #1e293b; font-weight: 600;">')
+            .replace(/<em>/g, '<em style="color: #334155; font-style: italic;">')
+            .replace(/<a /g, '<a style="color: #3b82f6; text-decoration: none; font-weight: 500;" ')
+            .replace(/\n\n/g, '<br><br>');
+        
+        return formatted;
+    }
+    
+    function generateTOCold(content) {
+        const headings = content.match(/^#{2,3} .+$/gm) || 
+                       content.match(/<h[2-3][^>]*>.*?<\/h[2-3]>/g) || [];
+        
+        if (headings.length === 0) {
+            return '<p style="color: #94a3b8; margin: 0; font-style: italic;">No headings found in content</p>';
+        }
+        
+        let tocHtml = '<ul style="list-style: none; padding-left: 10px;">';
+        
+        headings.forEach((heading, index) => {
+            const text = heading.replace(/^#{2,3} /, '').replace(/<[^>]+>/g, '');
+            const level = heading.startsWith('###') || heading.includes('<h3') ? 3 : 2;
+            const indent = level === 3 ? '15px' : '0';
+            
+            tocHtml += `<li style="margin-bottom: 6px; padding-left: ${indent}">
+                <a href="#section-${index + 1}" style="color: #3b82f6; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center;">
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px; color: #94a3b8;"></i>
+                    ${text}
+                </a>
+            </li>`;
+        });
+        
+        tocHtml += '</ul>';
+        return tocHtml;
+    }
+    
+    // ========== UTILITY FUNCTIONS ==========
+    function showLoadingOld(show, message = 'Processing...') {
+        const loadingEl = document.getElementById('loading-old');
+        if (show) {
+            loadingEl.style.display = 'flex';
+            loadingEl.innerHTML = `
+                <div class="loading-spinner-old"></div>
+                <div style="font-weight: 600; margin-top: 15px;">${message}</div>
+                <div style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">This may take a few seconds</div>
+            `;
+        } else {
+            loadingEl.style.display = 'none';
+        }
+    }
+    
+    function showStatusOld(message, type = 'info') {
+        const statusEl = document.getElementById('status-message-old');
+        statusEl.textContent = message;
+        statusEl.className = `status-message-old status-${type}-old`;
+        statusEl.style.display = 'block';
+        
+        addDebugLog(`Status: ${type.toUpperCase()} - ${message}`);
+        
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            if (statusEl.textContent === message) {
+                statusEl.style.display = 'none';
+            }
+        }, 5000);
+    }
+</script>
 </body>
 </html>

@@ -20,8 +20,6 @@ from ai_research.content_generator import ContentGenerator
 from content_management.post_builder import PostBuilder
 from config import Config
 from utils.helpers import format_datetime, validate_url, sanitize_html
-from flask import Blueprints
-from . import routes
 
 # Create blueprint
 dashboard_bp = Blueprint('dashboard', __name__, template_folder='templates',
@@ -445,6 +443,168 @@ def ai_generate():
     except Exception as e:
         logger.error(f"Error generating AI content: {e}")
         return jsonify({'error': str(e)}), 500
+
+@dashboard_bp.route('/api/generate-ai-content', methods=['POST'])
+def generate_ai_content():
+    """Generate AI content based on title"""
+    try:
+        data = request.json
+        title = data.get('title', '').strip()
+        content_type = data.get('type', 'market_analysis')
+        
+        if not title:
+            return jsonify({'error': 'Title is required'}), 400
+        
+        # Initialize AI components
+        trend_analyzer = TrendAnalyzer()
+        content_generator = ContentGenerator()
+        post_builder = PostBuilder()
+        
+        # 1. Get market trends for context
+        trends = trend_analyzer.analyze_market_sentiment()
+        
+        # 2. Get relevant news if API key is available
+        news_summary = None
+        if Config.NEWSAPI_KEY:
+            from ai_research.news_collector import NewsCollector
+            news_collector = NewsCollector(Config.NEWSAPI_KEY)
+            news = news_collector.get_crypto_news(limit=3)
+            if news:
+                news_summary = news_collector.summarize_news(news)
+        
+        # 3. Generate AI content
+        if news_summary:
+            content_data = content_generator.generate_from_news(news_summary, trends)
+        else:
+            # Create topic-based content if no news
+            research_data = trend_analyzer.research_topic(title)
+            content_data = content_generator.generate_article(
+                topic=title,
+                research_data=research_data,
+                tone='professional',
+                length='medium'
+            )
+        
+        # 4. Update title if AI generated a better one
+        if content_data and content_data.get('title'):
+            title = content_data['title']
+        
+        # 5. Build complete post
+        post = post_builder.build_post(
+            topic=title,
+            ai_content=content_data,
+            research_data={'trends': trends, 'news': news_summary},
+            tone='professional'
+        )
+        
+        # 6. Generate image suggestions (optional - handle if module exists)
+        image_url = None
+        try:
+            from ai_research.image_generator import ImageGenerator
+            image_generator = ImageGenerator()
+            image_url = image_generator.generate_relevant_image_url(
+                title, 
+                content_data.get('content', '') if isinstance(content_data, dict) else str(content_data),
+                'featured'
+            )
+        except ImportError:
+            logger.warning("ImageGenerator module not available")
+        
+        return jsonify({
+            'success': True,
+            'title': title,
+            'content': post['content'],
+            'excerpt': post.get('excerpt', ''),
+            'categories': post.get('categories', ['Cryptocurrency', 'Analysis']),
+            'image_suggestion': image_url,
+            'reading_time': post.get('reading_time', '2 min read'),
+            'word_count': post.get('word_count', 0)
+        })
+        
+    except Exception as e:
+        logger.error(f"Error generating AI content: {e}")
+        return jsonify({'error': str(e)}), 500
+
+@dashboard_bp.route('/api/generate-titles', methods=['GET'])
+def generate_titles():
+    """Generate trending titles for suggestions"""
+    try:
+        trend_analyzer = TrendAnalyzer()
+        
+        # Get current trends
+        trends = trend_analyzer.analyze_market_sentiment()
+        
+        # Generate title suggestions
+        content_generator = ContentGenerator()
+        
+        titles = []
+        
+        # Market analysis titles
+        market_titles = [
+            f"{trends.get('sentiment', 'Market')} Outlook: {datetime.now().strftime('%B %d')} Analysis",
+            f"Crypto Market Update: {trends.get('top_trends', [{'name': 'Bitcoin'}])[0].get('name', 'Bitcoin')} Leads {trends.get('sentiment', 'market').lower()} Move",
+            f"Trading Insights: Navigating {trends.get('sentiment', 'Current')} Market Conditions",
+            f"Daily Crypto Analysis: Key Trends and Predictions",
+            f"Blockchain Market Report: {datetime.now().strftime('%Y')} Outlook"
+        ]
+        
+        # News-based titles (if news API is available)
+        if Config.NEWSAPI_KEY:
+            try:
+                from ai_research.news_collector import NewsCollector
+                news_collector = NewsCollector(Config.NEWSAPI_KEY)
+                news = news_collector.get_crypto_news(limit=2)
+                
+                if news:
+                    for item in news[:2]:
+                        news_title = item.get('title', '').split('-')[0].strip()
+                        if news_title and len(news_title) > 10:
+                            titles.append(f"Breaking: {news_title}")
+            except Exception as e:
+                logger.warning(f"Could not fetch news for titles: {e}")
+        
+        # Combine all titles and add some general ones
+        all_titles = [
+            *titles,
+            *market_titles,
+            "How to Navigate Volatile Crypto Markets",
+            "Top Altcoins to Watch This Week",
+            "Bitcoin Price Analysis and Future Predictions",
+            "DeFi Trends: What's Next for Decentralized Finance",
+            "NFT Market Update: Latest Trends and Opportunities"
+        ]
+        
+        # Ensure we have at least 5 titles
+        if len(all_titles) < 5:
+            all_titles.extend([
+                "Crypto Investment Strategies for 2024",
+                "Understanding Blockchain Technology Fundamentals",
+                "Smart Contract Security Best Practices",
+                "Web3 Development: Latest Tools and Frameworks",
+                "Metaverse and Crypto: The Future Connection"
+            ])
+        
+        return jsonify({
+            'success': True,
+            'titles': all_titles[:10],  # Return top 10 titles
+            'sentiment': trends.get('sentiment', 'Neutral')
+        })
+        
+    except Exception as e:
+        logger.error(f"Error generating titles: {e}")
+        # Return default titles in case of error
+        default_titles = [
+            "Crypto Market Analysis: Latest Trends and Predictions",
+            "Bitcoin and Altcoins: Weekly Price Analysis",
+            "Blockchain Technology: Future Applications",
+            "DeFi Protocols: Risk and Reward Analysis",
+            "NFT Market: Current Trends and Investment Opportunities"
+        ]
+        return jsonify({
+            'success': True,
+            'titles': default_titles,
+            'sentiment': 'Neutral'
+        })
 
 @dashboard_bp.route('/trending-topics', methods=['GET'])
 def get_trending_topics():
